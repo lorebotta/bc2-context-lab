@@ -81,6 +81,27 @@ jobs:
           tests/fastpath-json-grammar.test.ts
           tests/issue7884-egress-envelope-gate.test.ts
           tests/egress-authority-pinned.test.ts
+      - name: Check Responses text calls and cancellation
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/bc2-compress-surface.test.ts
+          tests/fix-1439-responses-json-triggers.test.ts
+          tests/fix-responses-guard.test.ts
+          tests/proxy-responses-review.test.ts
+          tests/issue1494-compress-params.test.ts
+          tests/issue1495-partial-compress-drop.test.ts
+          tests/issue5161-compress-scan-log-noise.test.ts
+          tests/compress-reject-reasons.test.ts
+          tests/compress-observability.test.ts
+          tests/visibility-markers.test.ts
+          tests/wire-contract-golden.test.ts
+          tests/wire-contract.test.ts
+          tests/bc2-responses-cancel.test.ts
+          tests/fix-15-abort-lifetime.test.ts
+          tests/preflight-client-abort.test.ts
+          tests/apig-resign.test.ts
+          tests/issue2260-inert-resign-passthrough.test.ts
       - name: Check tool calls and session routing
         working-directory: engine
         run: >-

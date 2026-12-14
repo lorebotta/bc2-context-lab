@@ -10,6 +10,7 @@
  *    (The #603 single-quote salvage lives in the kernel ladder since 0.0.59;
  *    this wrapper only surfaces its diagnostics.)
  */
+import { randomUUID } from "node:crypto";
 import {
     parseCompressArgs,
     ABSORB_TOOL,
@@ -596,6 +597,9 @@ function decodeContentStringEntries(c: unknown): unknown | undefined {
 // carried a real break is left untouched, so nothing that parses today can be
 // mangled). Returns undefined when there is nothing to decode.
 function decodeDoubleEscapedContent(input: unknown): Record<string, unknown> | undefined {
+    // Chat and Responses can deliver the whole arguments object as JSON.
+    // Use the same envelope decoder as normalization only after a failed parse.
+    if (typeof input === "string") input = decodeCompressObject(input);
     if (!isPlainObject(input)) return undefined;
     const c = input["content"];
     if (typeof c !== "string") return undefined;
@@ -662,34 +666,62 @@ interface ResponsesTextTriggerCall {
     callId: string;
     arguments: string;
 }
+// JSON strings can themselves describe a protocol tag. Locate the delimiter
+// without decoding or rewriting the argument. An incomplete JSON envelope
+// owns the remaining text, so never interpret its tail as a separate call.
+function jsonTriggerEnd(text: string, from: number, close: string): number {
+    let quoted = false;
+    for (let i = from; i < text.length; i++) {
+        if (quoted && text[i] === "\\") { i++; continue; }
+        if (text[i] === '"') quoted = !quoted;
+        else if (!quoted && text[i] === "<" && text.startsWith(close, i)) return i;
+    }
+    return -1;
+}
+
 export function extractResponsesTextTriggers(
     text: string,
 ): { clean: string; calls: ResponsesTextTriggerCall[] } {
     const calls: ResponsesTextTriggerCall[] = [];
-    let clean = text;
-    let hadTrigger = false;
+    const pieces: string[] = [];
+    let cursor = 0;
+    let batch: string | undefined;
     const triggers = [
         { name: "compress", open: ACP_TEXT_OPEN, close: ACP_TEXT_CLOSE, requirePayload: true },
         { name: "acp_status", open: ACP_STATUS_OPEN, close: ACP_STATUS_CLOSE, requirePayload: false },
         { name: "search_context", open: ACP_SEARCH_OPEN, close: ACP_SEARCH_CLOSE, requirePayload: true },
         { name: "decompress", open: ACP_DECOMPRESS_OPEN, close: ACP_DECOMPRESS_CLOSE, requirePayload: true },
     ];
-    for (const t of triggers) {
-        let start = clean.indexOf(t.open);
-        while (start >= 0) {
-            const end = clean.indexOf(t.close, start + t.open.length);
-            if (end < 0) break;
-            hadTrigger = true;
-            const payload = clean.slice(start + t.open.length, end).trim();
-            if (payload.length > 0 || !t.requirePayload) {
-                const stamp = `${Date.now()}-${calls.length}`;
-                calls.push({ name: t.name, callId: `call_text_${stamp}`, arguments: payload.length > 0 ? payload : "{}" });
-            }
-            clean = clean.slice(0, start) + clean.slice(end + t.close.length);
-            start = clean.indexOf(t.open);
+    // Scan the original bytes in order. Never run a second pass over an
+    // argument or over tokens newly joined by removing an earlier call.
+    const missing = new Set<string>();
+    let pos = 0;
+    while (pos < text.length) {
+        const start = text.indexOf("<", pos);
+        if (start < 0) break;
+        pos = start + 1;
+        const t = triggers.find(t => text.startsWith(t.open, start));
+        if (!t || missing.has(t.close)) continue;
+        const from = start + t.open.length;
+        let first = from;
+        while (first < text.length && /\s/.test(text[first])) first++;
+        const json = text[first] === "{" || text[first] === "[" || text[first] === '"';
+        const end = json ? jsonTriggerEnd(text, first, t.close) : text.indexOf(t.close, from);
+        if (end < 0) {
+            if (json) break;
+            // A missing closer rules out later opens of the same kind too.
+            missing.add(t.close);
+            continue;
+        }
+        pieces.push(text.slice(cursor, start));
+        cursor = pos = end + t.close.length;
+        const payload = text.slice(from, end).trim();
+        if (payload.length > 0 || !t.requirePayload) {
+            batch ??= randomUUID();
+            calls.push({ name: t.name, callId: `call_text_${batch}-${calls.length}`, arguments: payload || "{}" });
         }
     }
-    return { clean: hadTrigger ? clean : text, calls };
+    return { clean: cursor ? pieces.join("") + text.slice(cursor) : text, calls };
 }
 
 // #189 staged-compression / prefix-survival guidance, appended to the nudge

@@ -72,6 +72,10 @@ node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baselin
 
 See [engine compatibility](engine/audit/compatibility.md), [host contracts](engine/docs/bc2/13-api-integrazioni.md) and [benchmark methodology](engine/docs/bc2/16-benchmark-test.md). Archived numbers in the engine refer to particular development revisions. Some comparisons require separate upstream checkouts, optional toolchains, authorization or external datasets.
 
+### Responses and cancellation
+
+The [Responses checks](.github/workflows/checks.yml) cover the order of textual tool calls, quoted delimiters inside JSON, the tool schemas and the behavior of mixed rounds. The [cancellation tests](engine/tests/bc2-responses-cancel.test.ts) exercise a waiting writer, a mixed round, payload transformation, signing, transport and a late response. A client disconnect stops further replay at the next cancellation check. Work already committed and bytes already sent cannot be recalled.
+
 ### Pi
 
 The embedded extension and the standalone Pi component only add delegation instructions after registering the tools for the current session. Closing the session invalidates pending configuration reads. The regression tests cover a different session ID, an unsupported host, shutdown during startup and a disposed session manager.

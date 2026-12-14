@@ -3,7 +3,7 @@ import {
     type Config,
     type CoreMessage,
 } from "acp-kernel";
-import { lastCompressSuffix, withSessionLock, type Session } from "./session.js";
+import { lastCompressSuffix, queueSessionLock, withSessionLock, type Session } from "./session.js";
 import { extractResponsesTextTriggers, PROXY_TOOL_NAMES, MUTATING_PROXY_TOOLS } from "./compress-tool.js";
 import { log as loggerLog } from "./logger.js";
 import { drainPendingRetrievals, imageRescaleToolArmed } from "./store.js";
@@ -95,6 +95,20 @@ function replaceResponsesJsonText(parts: Array<Record<string, unknown>>, text: s
     });
 }
 
+// Cancel only our wait. The shared queue still orders later writers behind
+// the previous owner, and an active mutation keeps its lock until it settles.
+async function runLocked<T>(ctx: CompressLoopResponsesCtx, execute: () => Promise<T>): Promise<T> {
+    if (!ctx.signal) return withSessionLock(ctx.session, execute);
+    const slot = queueSessionLock(ctx.session);
+    try {
+        await slot.wait(ctx.signal);
+        ctx.signal.throwIfAborted();
+        return await execute();
+    } finally {
+        slot.release();
+    }
+}
+
 // #1459: executes + surfaces EVERY proxy call in a round that does not
 // re-request — read-only AND mutating. Mirrors the streaming loop
 // (loop/core.ts), which executes proxy tools before its `realCalls === 0`
@@ -109,6 +123,7 @@ async function surfaceProxyJson(
 ): Promise<Record<string, unknown>> {
     const markers: string[] = [];
     for (const call of proxyCalls) {
+        ctx.signal?.throwIfAborted();
         const mutating = MUTATING_PROXY_TOOLS.has(call.name);
         let args: Record<string, unknown> = {};
         let rawArgs: string | undefined;
@@ -121,17 +136,22 @@ async function surfaceProxyJson(
         }
         let result: string;
         try {
-            const toolResult = mutating
-                ? await withSessionLock(ctx.session, () => executeProxyToolAsync(call.name, args, ctx, call.callId, rawArgs, ctx.signal))
-                : await executeProxyToolAsync(call.name, args, ctx, call.callId, rawArgs, ctx.signal);
+            const execute = () => {
+                ctx.signal?.throwIfAborted();
+                return executeProxyToolAsync(call.name, args, ctx, call.callId, rawArgs, ctx.signal);
+            };
+            const toolResult = mutating ? await runLocked(ctx, execute) : await execute();
+            ctx.signal?.throwIfAborted();
             result = toolResult.text;
             ctx.log(`[acp-proxy: responses JSON ${call.name}${mutating ? "" : " (read-only)"} → ${result.slice(0, 120).replace(/\n/g, " ")}]`);
         } catch (e) {
+            ctx.signal?.throwIfAborted();
             result = `\u274c [ACP] ${call.name} FAILED: ${String(e)}`;
             ctx.log(`[acp-proxy: responses JSON ${call.name}${mutating ? "" : " (read-only)"} FAILED: ${String(e)}]`);
         }
         if (ctx.visibilityMarkers !== false) markers.push(buildVisibilityMarker(call.name, result));
     }
+    ctx.signal?.throwIfAborted();
     if (markers.length === 0) return current;
     const out = Array.isArray(current.output) ? [...(current.output as unknown[])] : [];
     const markerItem = { type: "message", id: `msg_acp_proxy_${Date.now()}_${markers.length}`, role: "assistant", content: [{ type: "output_text", text: markers.join("\n") }] };
@@ -155,6 +175,7 @@ export async function compressLoopResponsesJson(
 ): Promise<Record<string, unknown>> {
     let current = initialResponse;
     for (let loopCount = 1; loopCount <= MAX_LOOP_ROUNDS; loopCount++) {
+        ctx.signal?.throwIfAborted();
         current = stripResponsesText(current);
         const output = responsesJsonOutput(current);
         const extracted = extractResponsesTextTriggers(output.text);
@@ -190,6 +211,7 @@ export async function compressLoopResponsesJson(
             inputItems.push({ type: "message", role: "assistant", content: [{ type: "output_text", text: extracted.clean }] });
         }
         for (const call of proxyCalls) {
+            ctx.signal?.throwIfAborted();
             let args: Record<string, unknown> = {};
             let rawArgs: string | undefined;
             try {
@@ -199,13 +221,16 @@ export async function compressLoopResponsesJson(
                 loggerLog("warn", `[acp-compress-args] ${call.name} JSON.parse failed: ${String(error)} (len=${call.arguments.length}, head=${safePrefix(call.arguments, 200)}, tail=${safeSuffix(call.arguments, 200)})`);
                 rawArgs = call.arguments;
             }
-                const toolResult = await withSessionLock(ctx.session, () => executeProxyToolAsync(call.name, args, ctx, call.callId, rawArgs, ctx.signal));
+            const toolResult = await runLocked(ctx, () =>
+                executeProxyToolAsync(call.name, args, ctx, call.callId, rawArgs, ctx.signal));
+            ctx.signal?.throwIfAborted();
             ctx.log(`[acp-proxy: responses JSON ${call.name} → ${toolResult.text.slice(0, 120).replace(/\n/g, " ")}]`);
             if (ctx.visibilityMarkers !== false) inputItems.push({ type: "message", role: "user", content: buildVisibilityMarker(call.name, toolResult.text) });
         }
         // #1097: retrieval injections ride the re-request after their ack —
         // as user items (bili's own artifacts take the #377-sanctioned user
         // voice from birth; input_text is the user-side part convention).
+        ctx.signal?.throwIfAborted();
         for (const injection of drainPendingRetrievals(ctx.session)) {
             inputItems.push({ type: "message", role: "user", content: [{ type: "input_text", text: injection.text }] });
         }
@@ -220,14 +245,17 @@ export async function compressLoopResponsesJson(
         let roundBody: string | Buffer = JSON.stringify(requestOptions.wireTransform ? requestOptions.wireTransform(requestBody) : requestBody);
         // #6003 phase 2: user egress-transform pipeline before the re-sign so the
         // signature covers the shipped bytes.
+        ctx.signal?.throwIfAborted();
         if (requestOptions.egress) roundBody = await requestOptions.egress(roundBody);
+        ctx.signal?.throwIfAborted();
         requestOptions.resign?.(requestOptions.headers, roundBody);
+        ctx.signal?.throwIfAborted();
         const result = await fetchWithRetry(requestOptions.url, {
             method: "POST",
             headers: requestOptions.headers,
             body: roundBody,
             ...(ctx.proxyUrl ? { dispatcher: proxyDispatcher(ctx.proxyUrl) } : {}),
-        }, undefined, undefined, (info) => {
+        }, undefined, ctx.signal, (info) => {
             // #189: correlate the rejection with the rewrite that preceded it.
             const lc = lastCompressSuffix(ctx.session.lastCompress);
             ctx.log(`[acp-proxy: responses upstream rejected replay (HTTP ${info.status}: ${info.detail.slice(0, 120)}); likely provider risk-control — retrying in ${info.delayMs}ms (attempt ${info.attempt}/${info.maxAttempts})${lc}]`);
@@ -242,6 +270,7 @@ export async function compressLoopResponsesJson(
         });
         try {
             current = await result.response.json() as Record<string, unknown>;
+            ctx.signal?.throwIfAborted();
         } finally {
             result.clearTimer();
         }
