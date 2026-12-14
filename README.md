@@ -121,7 +121,7 @@ Choose an actual task with an answer you can verify. Keep the model, version, se
 
 Run `npm test` at the root for isolated memory, MCP and retrieval tests. `npm run check:clients` exercises both installed CLIs in temporary profiles, including direct Codex tool calls with a synthetic note. No model prompt is submitted. The clients are native processes. For development, `npm ci --ignore-scripts` at the root provides TypeScript for `npm run typecheck`.
 
-Early testing on Windows x64 includes Node 24 and 26, Codex CLI 0.171.0, Claude Code 2.1.329 and 239 targeted engine tests. The client checks cover tool discovery and the Codex write/search/load sequence. [Test details](TESTING.md) · [Compatibility](engine/audit/compatibility.md) · [Roadmap](engine/docs/bc2/17-roadmap.md). Live model quality, cost savings, large-scale performance and parity across all clients remain open.
+Early testing on Windows x64 includes Node 24 and 26, Codex CLI 0.171.0, Claude Code 2.1.329 and 239 targeted engine tests. The clients saved, searched and retrieved notes in controlled runs. Claude Code recovered the exact note in a separate read-only session using a simulated provider. [Test details](TESTING.md) · [Compatibility](engine/audit/compatibility.md) · [Roadmap](engine/docs/bc2/17-roadmap.md). Live model quality, cost savings, large-scale performance and parity across all clients remain open.
 
 ## Credits and licensing
 

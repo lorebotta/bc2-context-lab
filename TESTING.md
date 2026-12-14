@@ -8,7 +8,7 @@ These results cover specific paths. They do not measure the effect on a particul
 | TypeScript strict | Passed in root and engine | Separate packages. Root development dependencies are optional for users of the memory server. |
 | Project memory, CLI and stdio | 6/6 on Node 24.24.0 and 26.13.1 | Process restart, separate directories, deletion, two clients, rejected writes and stale reads, corruption and linked storage checks. |
 | Codex CLI 0.171.0 | Five memory tools discovered, note appended, searched, loaded and verified | App server and ephemeral thread. No model turn. |
-| Claude Code 2.1.329 | Five memory tools discovered | Control channel in an isolated profile. No model turn. |
+| Claude Code 2.1.329 | Five tools discovered. One client saved a random note and a second read-only client recovered the exact text. | Isolated profiles and a local simulated Messages provider. |
 | Engine retrieval | 10 requests, five pages, byte-exact recovery | Synthetic read-only index. |
 | Targeted proxy and storage tests | 239/239 on Node 26 | Four wire formats, local providers, SQLite, queue ordering, handover and usage tests. |
 | Codex end to end | 11 passed, one skipped | Installed CLI and fake local provider, including compression and an under-window control. The external Docker proxy case was excluded. |
@@ -16,6 +16,8 @@ These results cover specific paths. They do not measure the effect on a particul
 ## Reproduce
 
 From the repository root, `npm test` runs the six offline tests without installing dependencies. For the native client checks use `npm run check:clients`. The latter requires both CLIs and starts them under temporary profiles with synthetic credentials and disabled provider endpoints. Temporary test directories may remain. This is not OS-level network isolation.
+
+To exercise the full Claude Code memory loop separately, run `node audit/verify-claude-mcp.mjs` with the CLI installed. It starts a temporary local provider on 127.0.0.1 and supplies synthetic credentials. Only the memory tools needed for the test are allowed. The first process saves a randomized note. The second searches and retrieves it without write access. The fixture controls the tool choices, so this measures integration and persistence. A real model may make different choices.
 
 After `npm run setup:engine`, run the following in `engine` for the targeted engine selection.
 
