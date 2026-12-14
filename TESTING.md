@@ -88,6 +88,8 @@ Earlier builds used a shared path per reference. Two sessions could reuse a numb
 
 The [file tests](engine/tests/bc2-retrieval-files.test.ts) cover retries, changed contents, linked files and directories, and a new generation of the same session. The [plugin test](engine/tests/ccr-plugin.test.ts) checks the bytes on disk after parallel retrievals in two sessions.
 
+The [storage counters](engine/tests/bc2-store-bytes.test.ts) measure unique original text in UTF-8 bytes when the store grows. Estimated savings compare the size of each newly stored original to its placeholder. They exclude transport framing, retries, later reads and cache pricing. Older sessions keep their accumulated estimate. Compare provider usage and total cost separately.
+
 ### Pi
 
 The embedded extension and the standalone Pi component only add delegation instructions after registering the tools for the current session. Closing the session invalidates pending configuration reads. The regression tests cover a different session ID, an unsupported host, shutdown during startup and a disposed session manager.

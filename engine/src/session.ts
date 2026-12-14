@@ -672,7 +672,8 @@ export type Session = {
         retrieveDelivered?: number;
         /** #1097: cumulative bytes of unique originals held in the store. */
         storedBytes: number;
-        /** #1097: cumulative wire bytes saved by placeholder substitution. */
+        /** #1097: estimated UTF-8 reduction from replacing newly stored
+         *  originals with placeholders, before wire encoding and framing. */
         storeBytesSaved: number;
         /** #1179 CCR v2: range-level decompress restores served (ephemeral channel). */
         rangeRestores: number;

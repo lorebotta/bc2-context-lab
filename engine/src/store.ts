@@ -1,7 +1,6 @@
 import {
     applyRetrieve,
     buildStoredPlaceholder,
-    contentStoreStats,
     createContentStore,
     DEFAULT_CCR_CONFIG,
     hashContent,
@@ -130,6 +129,34 @@ export function contentStoreOf(session: Session): MessageContentStore {
     return session.contentStore;
 }
 
+// UTF-8 byte lengths are not JS string lengths. Remember just one number per
+// immutable hash table. A cold table is measured once, then append-only
+// turns only encode new payloads. Historical aliases may share a payload.
+type Originals = MessageContentStore["byHash"];
+const originalBytes = new WeakMap<Originals, number>();
+
+function storedUtf8Bytes(current: Originals, previous?: MessageContentStore): number {
+    const known = originalBytes.get(current);
+    if (known !== undefined) return known;
+    let total = 0;
+    let base: Originals | undefined;
+    try {
+        const table = previous?.byHash;
+        const bytes = table && originalBytes.get(table);
+        if (table && bytes !== undefined && Object.keys(table).every(hash => Object.hasOwn(current, hash))) {
+            base = table;
+            total = bytes;
+        }
+    } catch {
+        // #4788: an evicted previous table is optional. Measure the new one.
+    }
+    for (const hash of Object.keys(current)) {
+        if (!base || !Object.hasOwn(base, hash)) total += Buffer.byteLength(current[hash]!, "utf8");
+    }
+    originalBytes.set(current, total);
+    return total;
+}
+
 /** Adopt the store returned by kernel processTurn (append-only, first write
  *  wins — refs are never rewritten). Stats and the persist dirty flag move
  *  only when new entries appeared, so a no-growth turn costs nothing. */
@@ -162,11 +189,15 @@ export function adoptContentStore(session: Session, store: MessageContentStore):
             kind: entry.kind,
             tokens: entry.tokens,
             head: entry.head,
+            command: entry.command,
             retrieveToolName: retrieveToolName(session),
         });
-        saved += Math.max(0, entry.chars - Buffer.byteLength(placeholder, "utf8"));
+        const original = store.byHash[entry.hash];
+        if (typeof original === "string") {
+            saved += Math.max(0, Buffer.byteLength(original, "utf8") - Buffer.byteLength(placeholder, "utf8"));
+        }
     }
-    session.stats.storedBytes = contentStoreStats(store).totalChars;
+    session.stats.storedBytes = storedUtf8Bytes(store.byHash, prevRefs ? prev : undefined);
     session.stats.storeBytesSaved = (session.stats.storeBytesSaved ?? 0) + saved;
     session.contentStoreDirty = true;
 }

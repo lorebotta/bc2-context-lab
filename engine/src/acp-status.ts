@@ -475,7 +475,7 @@ export function handleAcpStatus(args: Record<string, unknown>, ctx: AcpStatusCtx
         const rangeRestores = st.rangeRestores ?? 0;
         const delivered = st.retrieveDelivered ?? 0;
         const dropped = st.retrieveDropped ?? 0;
-        extra.push(`STORE (CCR) — ${storeCount} item(s) · ${fmtBytes(st.storedBytes ?? 0)} stored · ${fmtBytes(st.storeBytesSaved ?? 0)} saved on wire · retrieved ${hits}/${calls}${calls > 0 ? ` (${rate}%)` : ""}${delivered > 0 ? ` · delivered ${delivered}` : ""}${dropped > 0 ? ` · dropped ${dropped}` : ""}${rangeRestores > 0 ? ` · range-restored ${rangeRestores}` : ""}`);
+        extra.push(`STORE (CCR) — ${storeCount} item(s) · ${fmtBytes(st.storedBytes ?? 0)} stored · ${fmtBytes(st.storeBytesSaved ?? 0)} estimated placeholder savings · retrieved ${hits}/${calls}${calls > 0 ? ` (${rate}%)` : ""}${delivered > 0 ? ` · delivered ${delivered}` : ""}${dropped > 0 ? ` · dropped ${dropped}` : ""}${rangeRestores > 0 ? ` · range-restored ${rangeRestores}` : ""}`);
     }
     // #1336: retrieve-quality proxy — whole-block restores where a cheaper
     // precise path existed at restore time. Independent of CCR arming (the
