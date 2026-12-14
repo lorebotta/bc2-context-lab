@@ -171,7 +171,9 @@ export function mayResolveTunnel(endpoint: string): boolean {
 export function boundedAttempts(configured: number) {
     const state = scope.getStore();
     if (!state) return configured;
-    return state.responseStarted?.() ? 1 : Math.min(configured, 3);
+    // Transport retry would use the same bytes. Once a size rejection is
+    // known, leave recovery to the caller that can render a smaller request.
+    return state.rejected || state.responseStarted?.() ? 1 : Math.min(configured, 3);
 }
 
 export function enforceWireBudget(url: string, options: Omit<RequestInit, "dispatcher">) {
@@ -270,8 +272,11 @@ export function enforceWireBudget(url: string, options: Omit<RequestInit, "dispa
             target.firstText = observer.firstText;
             target.protocol = measured.protocol;
         }
-        if (response.status === 413) state.rejected = { input, fingerprint, url, deployment, output };
-        if (response.status !== 400 || !response.body) return response.body;
+        const status = response.status;
+        if (status === 413) state.rejected = { input, fingerprint, url, deployment, output };
+        // A gateway can relay a model's context verdict under 5xx. Keep the
+        // original status and bytes, and never retry before classification.
+        if ((status !== 400 && status !== 413 && status < 500) || !response.body) return response.body;
         state.pending++;
         const prefix = Buffer.alloc(16384);
         let length = 0;
@@ -287,7 +292,7 @@ export function enforceWireBudget(url: string, options: Omit<RequestInit, "dispa
                 },
                 flush() {
                     const confirmed =
-                        !truncated && inspectContextOverflow(400, prefix.toString("utf8", 0, length)).isOverflow;
+                        !truncated && inspectContextOverflow(status, prefix.toString("utf8", 0, length)).isOverflow;
                     if (truncated || confirmed) state.rejected = { input, fingerprint, url, deployment, output };
                     if (confirmed && session && deployment) rememberRejection(meter, session, deployment, historyKey);
                     state.pending--;

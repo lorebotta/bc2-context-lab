@@ -2186,67 +2186,70 @@ test(
     },
 );
 
-test("BC2 HTTP client retry cannot resend identical bytes after a confirmed provider overflow", async (t) => {
-    _resetStoreForTest();
-    registry({});
-    const seen: string[] = [];
-    const rejection = JSON.stringify({ error: { code: "context_length_exceeded", message: "prompt is too long" } });
-    const provider = createServer(async (req, res) => {
-        let wire = "";
-        for await (const chunk of req) wire += chunk;
-        seen.push(wire);
-        res.writeHead(400, { "content-type": "application/json" });
-        res.end(rejection);
-    });
-    provider.listen(0, "127.0.0.1");
-    await once(provider, "listening");
-    t.after(() => {
-        provider.close();
-        provider.closeAllConnections();
-    });
-    const origin = "http://127.0.0.1:" + (provider.address() as AddressInfo).port;
-    const endpoint = origin + "/v1/chat/completions";
-    const measured: string[] = [];
-    const app = createContextOrchestrator([{
-        endpoint, wire: "openai", model: "bc2-test", revision: "replay", window: 262144,
-        maxOutput: 32768, maxInput: 262144, margin: 0,
-        count: (wire) => {
-            measured.push(wire);
-            return { upper: Buffer.byteLength(wire) };
-        },
-    }]);
-    const proxy = await app.listen(options(origin));
-    await once(proxy, "listening");
-    t.after(() => {
-        proxy.close();
-        proxy.closeAllConnections();
+for (const status of [400, 413, 502, 503]) {
+    test(`BC2 HTTP client retry cannot resend identical bytes after a confirmed provider overflow (${status})`, async (t) => {
+        _resetSessionsForTest();
         _resetStoreForTest();
+        registry({});
+        const seen: string[] = [];
+        const rejection = JSON.stringify({ error: { code: "context_length_exceeded", message: "prompt is too long" } });
+        const provider = createServer(async (req, res) => {
+            let wire = "";
+            for await (const chunk of req) wire += chunk;
+            seen.push(wire);
+            res.writeHead(status, { "content-type": "application/json" });
+            res.end(rejection);
+        });
+        provider.listen(0, "127.0.0.1");
+        await once(provider, "listening");
+        t.after(() => {
+            provider.close();
+            provider.closeAllConnections();
+        });
+        const origin = "http://127.0.0.1:" + (provider.address() as AddressInfo).port;
+        const endpoint = origin + "/v1/chat/completions";
+        const measured: string[] = [];
+        const app = createContextOrchestrator([{
+            endpoint, wire: "openai", model: "bc2-test", revision: "replay", window: 262144,
+            maxOutput: 32768, maxInput: 262144, margin: 0,
+            count: (wire) => {
+                measured.push(wire);
+                return { upper: Buffer.byteLength(wire) };
+            },
+        }]);
+        const proxy = await app.listen(options(origin));
+        await once(proxy, "listening");
+        t.after(() => {
+            proxy.close();
+            proxy.closeAllConnections();
+            _resetStoreForTest();
+        });
+        const address = "http://127.0.0.1:" + (proxy.address() as AddressInfo).port + "/bili/" + endpoint;
+        const send = () => fetch(address, {
+            method: "POST",
+            headers: { "content-type": "application/json", "x-acp-session": "bc2-rejected-repeat-" + status },
+            body: JSON.stringify({
+                model: "bc2-test", stream: false, max_tokens: 1024,
+                messages: [{ role: "user", content: "REPEAT_ONLY_THIS_PROMPT" }],
+            }),
+            signal: AbortSignal.timeout(10000),
+        });
+        const first = await send();
+        assert.equal(first.status, status);
+        assert.equal(await first.text(), rejection);
+        assert.equal(seen.length, 1);
+        measured.length = 0;
+        const second = await send();
+        const result = await second.text();
+        t.diagnostic(JSON.stringify({ initial: first.status, repeated: second.status, exact: measured.includes(seen[0]), sends: seen.length }));
+        assert.equal(second.status, 413);
+        assert.equal(JSON.parse(result).error.code, "PROVIDER_LIMIT");
+        assert.equal(second.headers.get("x-bili-retryable"), "false");
+        assert.doesNotMatch(result, /REPEAT_ONLY_THIS_PROMPT|prompt is too long/);
+        assert.ok(measured.includes(seen[0]));
+        assert.equal(seen.length, 1);
     });
-    const address = "http://127.0.0.1:" + (proxy.address() as AddressInfo).port + "/bili/" + endpoint;
-    const send = () => fetch(address, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-acp-session": "bc2-rejected-repeat" },
-        body: JSON.stringify({
-            model: "bc2-test", stream: false, max_tokens: 1024,
-            messages: [{ role: "user", content: "REPEAT_ONLY_THIS_PROMPT" }],
-        }),
-        signal: AbortSignal.timeout(10000),
-    });
-    const first = await send();
-    assert.equal(first.status, 400);
-    assert.equal(await first.text(), rejection);
-    assert.equal(seen.length, 1);
-    measured.length = 0;
-    const second = await send();
-    const result = await second.text();
-    t.diagnostic(JSON.stringify({ initial: first.status, repeated: second.status, exact: measured.includes(seen[0]), sends: seen.length }));
-    assert.equal(second.status, 413);
-    assert.equal(JSON.parse(result).error.code, "PROVIDER_LIMIT");
-    assert.equal(second.headers.get("x-bili-retryable"), "false");
-    assert.doesNotMatch(result, /REPEAT_ONLY_THIS_PROMPT|prompt is too long/);
-    assert.ok(measured.includes(seen[0]));
-    assert.equal(seen.length, 1);
-});
+}
 
 test("BC2 HTTP proxy denies an unapproved remote deployment before dialing it", async (t) => {
     _resetStoreForTest();

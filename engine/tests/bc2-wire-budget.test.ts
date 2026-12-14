@@ -121,6 +121,7 @@ test("ordinary 400 is preserved and does not arm context recovery", async () => 
 test("oversized error and HTTP 413 close replay without leaking errors or changing bytes", async () => {
     for (const [status, text] of [
         [400, "x".repeat(20000)],
+        [503, "x".repeat(16384) + "maximum context length exceeded"],
         [413, "opaque"],
     ] as const) {
         const meter = () => ({ input: 10, limits: { window: 200, margin: 1, output: 10 } });

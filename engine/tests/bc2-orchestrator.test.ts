@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { strict as assert } from "node:assert";
 import test from "node:test";
 import { createContextOrchestrator } from "../src/index.js";
-import { fetchWithTimeout } from "../src/fetch-util.js";
+import { fetchWithRetry, fetchWithTimeout } from "../src/fetch-util.js";
 import { withFetchTransport } from "../src/fetch-transport.js";
 
 const endpoint = "http://127.0.0.1:9/v1/responses";
@@ -525,6 +525,53 @@ test("confirmed context rejection survives a new dispatch for the same live sess
     );
 });
 
+for (const status of [400, 413, 500, 502, 503, 504]) {
+    test(`M01: a context marker on HTTP ${status} stops transient retries and preserves the original verdict`, async t => {
+        const app = engine();
+        const session = {};
+        const error = JSON.stringify({ error: { message: "maximum context length exceeded", retryable: true } });
+        const wire = serialize("a sufficiently long request");
+        const seen: string[] = [];
+        const retries: number[] = [];
+        const prior = process.env.BILI_REPLAY_RETRY_BASE_MS;
+        process.env.BILI_REPLAY_RETRY_BASE_MS = "0";
+        t.after(() => {
+            if (prior === undefined) delete process.env.BILI_REPLAY_RETRY_BASE_MS;
+            else process.env.BILI_REPLAY_RETRY_BASE_MS = prior;
+        });
+        await withFetchTransport(async (_, opts) => {
+            seen.push(String(opts.body));
+            if (opts.body !== wire) return new Response("shortened");
+            const bytes = Buffer.from(error);
+            return new Response(new ReadableStream({
+                start(controller) {
+                    controller.enqueue(bytes.subarray(0, 29));
+                    controller.enqueue(bytes.subarray(29));
+                    controller.close();
+                },
+            }), { status });
+        }, async () => {
+            const send = async (value: string) => {
+                const r = await fetchWithRetry(endpoint, { method: "POST", body: value }, 1000, undefined,
+                    e => retries.push(e.status));
+                try { return await r.response.text(); } finally { r.clearTimer(); }
+            };
+            await app.run(async () => {
+                bindUsageSession(session);
+                await assert.rejects(send(wire), { status, body: error, attempts: 1 });
+                assert.deepEqual(retries, []);
+                assert.equal(await send(small), "shortened");
+                await assert.rejects(send(serialize("x")), { code: "PROVIDER_LIMIT" });
+            });
+            await app.run(async () => {
+                bindUsageSession(session);
+                await assert.rejects(send(wire), { code: "PROVIDER_LIMIT" });
+            });
+            assert.deepEqual(seen, [wire, small]);
+        });
+    });
+}
+
 test("rejection memory does not cross unbound requests, profiles, or unconfirmed error responses", async () => {
     const session = {};
     const app = engine();
@@ -542,6 +589,8 @@ test("rejection memory does not cross unbound requests, profiles, or unconfirmed
         [400, "unknown field"],
         [400, "x".repeat(17000)],
         [413, "gateway limit"],
+        [502, "temporary backend failure"],
+        [503, "x".repeat(17000)],
         [200, "maximum context length exceeded"],
     ] as const) {
         await ack(app, status, message);
