@@ -84,3 +84,17 @@ jobs:
           tests/session-gc.test.ts
           tests/storage-json-writer-off.test.ts
           tests/storage-json-writer-off-json-writes.test.ts
+          tests/bc2-budget.test.ts
+          tests/bc2-orchestrator.test.ts
+          tests/bc2-queue.test.ts
+      - name: Check legacy preflight and emergency folding
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/preflight-emergency-fold.test.ts
+          tests/preflight-fold-accounting.test.ts
+          tests/preflight-round-budget.test.ts
+          tests/preflight-summary-length-budget.test.ts
+          tests/preflight-zero-fold-calibration.test.ts
+          tests/issue2678-preflight-batch-fold.test.ts
+          tests/preflight-image-budget.test.ts

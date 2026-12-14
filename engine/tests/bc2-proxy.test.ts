@@ -675,6 +675,236 @@ test("Chat, Responses, Messages and generateContent meter the exact outbound JSO
     assert.equal(cache.writeReports, 1);
     assert.equal(cache.writeTokens, 500);
 });
+
+// The Chat case below also exercises staged conflicts, retries and continuation.
+// On each other protocol, verify the real send and the archived inputs at scale.
+for (const wire of ["responses", "anthropic", "google"] as const) {
+    test("#8536 backlog on " + wire + " preserves original history across restart", { timeout: 40000 }, async (t) => {
+        _resetSessionsForTest();
+        _resetStoreForTest();
+        registry({});
+        const previous = process.env.BILI_PREFLIGHT_EMERGENCY_DIGEST;
+        const controller = new AbortController();
+        const leases: Promise<(() => void) | null>[] = [];
+        const verdicts: JudgeVerdict[] = [];
+        _setInvariantJudgeForTest(true, (v) => verdicts.push(v));
+        t.after(async () => {
+            _setInvariantJudgeForTest(false);
+            controller.abort();
+            for (const lease of leases) (await lease)?.();
+            if (previous === undefined) delete process.env.BILI_PREFLIGHT_EMERGENCY_DIGEST;
+            else process.env.BILI_PREFLIGHT_EMERGENCY_DIGEST = previous;
+            _resetSessionsForTest();
+            _resetStoreForTest();
+            assert.equal(summaryPool.stats.jobs, 0);
+        });
+        const sid = "backlog-" + wire;
+        const queue = (session: string, id: string, tokens: number) =>
+            summaryPool.acquire({ scope: "preflight", session, id, tokens, bytes: 4 * tokens }, controller.signal);
+        leases.push(queue(sid, "first", 50000));
+        for (let pending = 1035318 - 50000; pending > 0; pending -= 50000)
+            assert.equal(await queue(sid, String(pending), Math.min(pending, 50000)), null);
+        for (let i = 0; i < 3; i++) leases.push(queue("fill-" + i, "other", 50000));
+        assert.deepEqual(summaryPool.stats, { jobs: 4, tokens: 200000, bytes: 800000, running: 2 });
+
+        const messages = Array.from({ length: 120 }, (_, i) => ({
+            role: i % 2 ? "assistant" : "user",
+            content: "SEALED_" + i + "_" + "a".repeat(45833),
+        }));
+        messages.push({ role: "user", content: "PRESERVE_FINAL_TURN" });
+        const model = "bc2-test";
+        const body = JSON.stringify(
+            wire === "google"
+                ? {
+                      contents: messages.map((m) => ({
+                          role: m.role === "assistant" ? "model" : "user",
+                          parts: [{ text: m.content }],
+                      })),
+                      generationConfig: { maxOutputTokens: 1024 },
+                  }
+                : wire === "responses"
+                  ? {
+                        model,
+                        stream: false,
+                        max_output_tokens: 1024,
+                        input: messages.map((m, i) => ({ ...m, type: "message", id: "msg_" + i })),
+                    }
+                  : { model, stream: false, max_tokens: 1024, messages },
+        );
+        assert.ok(Buffer.byteLength(body) >= 5500000);
+        const sent: string[] = [];
+        // Simulate deployment readings on either side of the input limit.
+        // The fixed-price control must reject even a visibly smaller body.
+        const count = (text: string) =>
+            Buffer.byteLength(text) > 1044480 || text.includes("FIXED_BATCH_COST") ? 362186 : 230401;
+        const provider = createServer(async (req, res) => {
+            const parts = [];
+            for await (const chunk of req) parts.push(chunk);
+            const payload = Buffer.concat(parts).toString();
+            sent.push(payload);
+            const input = count(payload);
+            const text = "accepted";
+            res.writeHead(input + 1024 > 262144 ? 400 : 200, { "content-type": "application/json" });
+            res.end(
+                JSON.stringify(
+                    wire === "google"
+                        ? {
+                              candidates: [{ content: { role: "model", parts: [{ text }] }, finishReason: "STOP" }],
+                              usageMetadata: { promptTokenCount: input, candidatesTokenCount: 2 },
+                          }
+                        : wire === "responses"
+                          ? {
+                                id: "resp_test",
+                                object: "response",
+                                model,
+                                status: "completed",
+                                output: [
+                                    { type: "message", role: "assistant", content: [{ type: "output_text", text }] },
+                                ],
+                                usage: { input_tokens: input, output_tokens: 2 },
+                            }
+                          : {
+                                id: "msg_test",
+                                type: "message",
+                                role: "assistant",
+                                model,
+                                stop_reason: "end_turn",
+                                content: [{ type: "text", text }],
+                                usage: { input_tokens: input, output_tokens: 2 },
+                            },
+                ),
+            );
+        });
+        provider.listen(0, "127.0.0.1");
+        await once(provider, "listening");
+        t.after(() => {
+            provider.close();
+            provider.closeAllConnections();
+        });
+        const origin = "http://127.0.0.1:" + (provider.address() as AddressInfo).port;
+        const endpoint =
+            origin +
+            (wire === "google"
+                ? "/v1beta/models/bc2-test:generateContent"
+                : wire === "responses"
+                  ? "/v1/responses"
+                  : "/v1/messages");
+        let projected: string | undefined;
+        let sourceSeq: number | undefined;
+        const readings: number[] = [];
+        const app = createContextOrchestrator([
+            {
+                endpoint,
+                wire,
+                model,
+                revision: "backlog",
+                window: 262144,
+                maxInput: 262144,
+                maxOutput: 32768,
+                margin: 0,
+                count(text) {
+                    const upper = count(text);
+                    readings.push(upper);
+                    if (readings.length === 1) sourceSeq = getStore().egressOpLogStore()?.egressStateMaxSeq(sid);
+                    if (text.includes("deterministic digest")) projected ??= text;
+                    return { upper };
+                },
+            },
+        ]);
+        const proxy = await app.listen(options(origin));
+        await once(proxy, "listening");
+        t.after(() => {
+            proxy.close();
+            proxy.closeAllConnections();
+        });
+        const url = "http://127.0.0.1:" + (proxy.address() as AddressInfo).port + "/bili/" + endpoint;
+        const send = (id: string, value: string) =>
+            fetch(url, {
+                method: "POST",
+                headers: { "content-type": "application/json", "x-acp-session": id },
+                body: value,
+                signal: AbortSignal.timeout(32000),
+            });
+        process.env.BILI_PREFLIGHT_EMERGENCY_DIGEST = "1";
+        const denied = await send("plateau-" + sid, body.replace("PRESERVE_FINAL_TURN", "FIXED_BATCH_COST"));
+        const reason = await denied.text();
+        assert.equal(denied.status, 413);
+        assert.doesNotMatch(reason, /SEALED_|FIXED_BATCH_COST/);
+        assert.match(reason, /BUDGET_EXCEEDED/);
+        assert.equal(sent.length, 0);
+        assert.ok(projected?.includes("FIXED_BATCH_COST"));
+        const unchanged = listSessions().find((s) => s.id === "plateau-" + sid);
+        assert.ok(unchanged);
+        assert.equal(unchanged.state.blocks.length, 0);
+        assert.deepEqual(readings, [362186, 362186]);
+        readings.length = 0;
+        verdicts.length = 0;
+        projected = undefined;
+        const response = await send(sid, body);
+        const result = await response.text();
+        t.diagnostic(
+            JSON.stringify({
+                wire,
+                bytes: Buffer.byteLength(body),
+                status: response.status,
+                readings,
+                sends: sent.length,
+            }),
+        );
+        assert.equal(response.status, 200, result.slice(0, 120));
+        assert.equal(sent.length, 1);
+        assert.ok(readings.includes(362186) && count(sent[0]) + 1024 <= 262144);
+        assert.ok(sent[0].includes("PRESERVE_FINAL_TURN") && projected === sent[0]);
+        assert.equal(summaryPool.stats.jobs, 4);
+        assert.ok(verdicts.length && verdicts.every((v) => v.ok));
+        const session = listSessions().find((s) => s.id === sid);
+        assert.ok(session?.state.blocks.length);
+        assert.equal(session.stats.lastInputTokens, 230401);
+        const expected = session.state.blocks.map((b) => b.blockId);
+        assert.ok(expected.length > 32 && expected.length <= 4 * 32);
+        assert.equal(new Set(expected).size, expected.length);
+        assert.equal((await getStore().flushSessionNow(session)).ok, true);
+        _resetSessionsForTest();
+        _resetStoreForTest();
+        const cold = await getStore().loadReadOnlyAsync(session.id, session.meta);
+        assert.deepEqual(
+            cold?.state.blocks.map((b) => b.blockId),
+            expected,
+        );
+        const db = getStore().egressOpLogStore()!;
+        assert.equal(db.egressUsageRows(unchanged.id).filter((r) => r.rowType === "F").length, 0);
+        assert.deepEqual(
+            db
+                .egressUsageRows(session.id)
+                .filter((r) => r.rowType === "F")
+                .map((r) => JSON.parse(r.payloadText).bid),
+            expected,
+        );
+        assert.ok(sourceSeq);
+        const history = db.egressStateViewAt(session.id, sourceSeq);
+        assert.ok(history);
+        assert.equal(history.filter((r) => r.rid !== undefined && r.rid > 0).length, messages.length);
+        for (const [i, m] of messages.entries()) {
+            const row = history.find((r) => r.rid === i + 1);
+            assert.ok(row);
+            const archived = JSON.parse(row.bytes);
+            if (wire === "responses") assert.equal(row.msgid, "msg_" + i);
+            assert.equal(archived.role, m.role);
+            const label = /^<acp tokens="[^"]+" type="text">(m[0-9]+)<\/acp>\n/.exec(archived.text);
+            if (label) assert.equal(label[1], "m" + String(i + 1).padStart(5, "0"));
+            assert.ok(archived.text.slice(label?.[0].length ?? 0) === m.content, "lost source " + i);
+        }
+        t.diagnostic(
+            JSON.stringify({
+                wire,
+                folds: expected.length,
+                bytesSent: Buffer.byteLength(sent[0]),
+                verified: messages.length,
+            }),
+        );
+    });
+}
+
 test("#8536: 5.5 MB history and 1035318 pending tokens survive a full summary pool", { timeout: 40000 }, async (t) => {
     _resetSessionsForTest();
     _resetStoreForTest();
@@ -1016,8 +1246,22 @@ test("#8536: 5.5 MB history and 1035318 pending tokens survive a full summary po
         assert.match(direct.text, query === "deterministic" ? /^Found / : /^\[No blocks matched /);
     }
     assert.equal(calls.mock.callCount(), 1, "only the cold hit needs historical rows");
-    assert.equal(calls.mock.calls[0].arguments[1].size, 91);
-    assert.equal(calls.mock.calls[0].result?.size, 91);
+    // The local batch covers the former gaps too. Verify every recovered
+    // pointer against the pre-fold ledger, including its original ordinal.
+    const wanted = new Set(cold.state.blocks.flatMap(b => b.effectiveMessageIds));
+    const archivedRefs = new Map<string, string>();
+    for (const row of history) {
+        if (row.rid === 0) continue; // System prompt, stored as plain text.
+        const raw = JSON.parse(row.bytes).id;
+        if (wanted.has(raw)) archivedRefs.set(raw, "m" + String(row.rid).padStart(5, "0"));
+    }
+    assert.equal(archivedRefs.size, 100);
+    // The first user turn remains a live anchor after reopening.
+    const anchor = JSON.parse(history.find(r => r.rid === 1)!.bytes).id;
+    assert.equal(beforeRefs.byRaw[anchor], "m00001");
+    assert.ok(archivedRefs.delete(anchor));
+    assert.deepEqual(calls.mock.calls[0].arguments[1], new Set(archivedRefs.keys()));
+    assert.deepEqual(calls.mock.calls[0].result, archivedRefs);
     calls.mock.restore();
     assert.deepEqual(cold.state.messageRefs, beforeRefs);
     assert.equal(getStore().hasPending(session.id), false);

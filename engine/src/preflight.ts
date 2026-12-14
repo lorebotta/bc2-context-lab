@@ -4003,9 +4003,17 @@ export async function preflightCompress(deps: PreflightDeps, messages: CoreMessa
                     skipSet.add(skipKey);
                     break;
                 }
-                commitFold(skipKey, startRef, endRef, summary, planned.effectiveMessageIds, outcome?.external || externalFold, targetKey, emergencyFold);
+                const applied = commitFold(skipKey, startRef, endRef, summary, planned.effectiveMessageIds, outcome?.external || externalFold, targetKey, emergencyFold);
+                // #8536: a local digest can leave a second span in every
+                // offered range. Process its disjoint remainder before the
+                // next turn coalesces those gaps across already folded blocks.
+                // Each new span still goes through preview and the staged
+                // batch must shrink on the serialized deployment counter.
+                if (planning && emergencyFold && applied && appliedThisRound < maxFoldsPerRound &&
+                    currentTokens >= textTarget + imageReserve && spans.length > 0) continue;
                 break;
             }
+            if (planning && emergencyFold && currentTokens < textTarget + imageReserve) break;
             if (appliedThisRound >= maxFoldsPerRound) break;
             if (failure || budgetHit) break;
         }

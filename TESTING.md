@@ -2,6 +2,8 @@
 
 These results cover specific paths. They do not measure the effect on a particular model's answer quality.
 
+[GitHub Actions](https://github.com/lorebotta/bc2-context-lab/actions/workflows/checks.yml) runs the offline checks on Windows and Ubuntu with Node 24 and 26. The [first passing matrix](https://github.com/lorebotta/bc2-context-lab/actions/runs/49210712209) covered 429 tests per combination. The installed-client checks below run separately.
+
 | Check | Result | Scope |
 |---|---|---|
 | Clean clone, locked engine setup and build | Passed with Node 26.13.1 on Windows x64 | Root `npm run setup:engine` with a populated offline npm cache. Proxy, kernel, Pi subagents and declarations built. |
@@ -11,7 +13,8 @@ These results cover specific paths. They do not measure the effect on a particul
 | Codex CLI 0.171.0 | Five memory tools discovered, note appended, searched, loaded and verified | App server and ephemeral thread. No model turn. |
 | Claude Code 2.1.329 | Five tools discovered. One client saved a random note and a second read-only client recovered the exact text. | Isolated profiles and a local simulated Messages provider. |
 | Engine retrieval | 10 requests, five pages, byte-exact recovery | Synthetic read-only index. |
-| Targeted proxy and storage tests | 239/239 on Node 26 | Four wire formats, local providers, SQLite, queue ordering, handover and usage tests. |
+| Targeted proxy, storage and budget tests | 280/280 on Node 24 and 26 locally | Four wire formats, SQLite, queue ordering, handover and usage. [A 5.5 MB fixture](engine/docs/bc2/07-budget-overflow.md#adr-092--segmenti-residui-nella-compressione-locale) checks all 121 originals after reopening the database. The deployment readings are simulated. |
+| Legacy preflight | 39/39 on Node 24 and 26 locally | Emergency digests, budget limits, image reserves, calibration and batch retries. |
 | Responses replay and marker handling | 178/178 on Node 24 and 26 | Empty status echoes, tool payloads, signed content, position-sensitive inputs and refusal to commit when an actual answer lacks a required ID. |
 | Codex end to end | 11 passed, one skipped | Installed CLI and fake local provider, including compression and an under-window control. The external Docker proxy case was excluded. |
 
@@ -43,7 +46,8 @@ For the targeted engine selections run the following in `engine`.
 ```sh
 node --import ./audit/preload-local.mjs audit/mcp-smoke.mjs
 node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000 tests/bc2-responses-replay.test.ts tests/identity-codex-wire-ids.test.ts tests/marker-lane-coverage.test.ts tests/acp-status-marker-block.test.ts tests/responses-proxy-id-replay.test.ts tests/responses-empty-messages.test.ts tests/pi-omp-fork-adopt.test.ts tests/pins-wire-id-mints.test.ts tests/responses-tool-images.test.ts tests/egress-identity-floor.test.ts tests/egress-orphan-reconcile.test.ts tests/preflight-responses-wire.test.ts tests/fastpath.test.ts tests/fastpath-json-grammar.test.ts tests/issue7884-egress-envelope-gate.test.ts tests/egress-authority-pinned.test.ts
-node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000 tests/bc2-proxy.test.ts tests/cache-fold-registration.test.ts tests/egress-fold-atomic.test.ts tests/server-issued-identity.test.ts tests/bc2-fold-wal.test.ts tests/session-lock-concurrency.test.ts tests/egress-usage.test.ts tests/egress-state.test.ts tests/egress-block.test.ts tests/egress-block-coord-carryforward.test.ts tests/issue3918-resident-eviction-refusal.test.ts tests/issue4788-resident-minimal.test.ts tests/issue7857-egress7table-nonpinned-persist.test.ts tests/session-gc.test.ts tests/storage-json-writer-off.test.ts tests/storage-json-writer-off-json-writes.test.ts
+node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000 tests/bc2-proxy.test.ts tests/cache-fold-registration.test.ts tests/egress-fold-atomic.test.ts tests/server-issued-identity.test.ts tests/bc2-fold-wal.test.ts tests/session-lock-concurrency.test.ts tests/egress-usage.test.ts tests/egress-state.test.ts tests/egress-block.test.ts tests/egress-block-coord-carryforward.test.ts tests/issue3918-resident-eviction-refusal.test.ts tests/issue4788-resident-minimal.test.ts tests/issue7857-egress7table-nonpinned-persist.test.ts tests/session-gc.test.ts tests/storage-json-writer-off.test.ts tests/storage-json-writer-off-json-writes.test.ts tests/bc2-budget.test.ts tests/bc2-orchestrator.test.ts tests/bc2-queue.test.ts
+node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000 tests/preflight-emergency-fold.test.ts tests/preflight-fold-accounting.test.ts tests/preflight-round-budget.test.ts tests/preflight-summary-length-budget.test.ts tests/preflight-zero-fold-calibration.test.ts tests/issue2678-preflight-batch-fold.test.ts tests/preflight-image-budget.test.ts
 ```
 
 See [engine compatibility](engine/audit/compatibility.md), [host contracts](engine/docs/bc2/13-api-integrazioni.md) and [benchmark methodology](engine/docs/bc2/16-benchmark-test.md). Archived numbers in the engine refer to particular development revisions. Some comparisons require separate upstream checkouts, optional toolchains, authorization or external datasets.

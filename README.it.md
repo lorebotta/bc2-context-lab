@@ -9,6 +9,7 @@
 
 <p align="center">
 <a href="TESTING.md"><img src="https://img.shields.io/badge/stato-test%20iniziali-6366f1?style=flat-square" alt="Fase iniziale di test"></a>
+<a href="https://github.com/lorebotta/bc2-context-lab/actions/workflows/checks.yml"><img src="https://github.com/lorebotta/bc2-context-lab/actions/workflows/checks.yml/badge.svg?branch=main" alt="Controlli su Windows e Linux"></a>
 <a href="#installazione"><img src="https://img.shields.io/badge/Node.js-24%20%7C%2026-388050?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 24 / 26"></a>
 <a href="NOTICE"><img src="https://img.shields.io/badge/BC2-Apache%202.0-2868b2?style=flat-square" alt="BC2 · Apache 2.0"></a>
 <a href="https://github.com/lorebotta"><img src="https://img.shields.io/badge/GitHub-lorebotta-181717?style=flat-square&amp;logo=github" alt="GitHub · lorebotta"></a>
