@@ -70,11 +70,15 @@ function screened(text: string) {
 export function projectMemory(folder: string, writable: boolean) {
     const { db, scope } = openArchive(folder);
     let closed = false;
-    const revision = () => Number(db.prepare("SELECT coalesce(max(seq),0) AS rev FROM events").get()!.rev);
+    const revision = db.prepare("SELECT coalesce(max(seq),0) AS rev FROM events");
+    // Connection-local counter for commits from another SQLite handle, even
+    // when the journal length stays constant. Own writes advance seq instead.
+    const dataVersion = db.prepare("PRAGMA data_version");
+    const version = () => Number(dataVersion.get()!.data_version);
     const check = () => { if (closed) fail("SCOPE_DENIED"); };
-    function current(rev: number) {
+    function current(rev: number, epoch: number) {
         check();
-        if (rev !== revision()) fail("STALE_REVISION");
+        if (rev !== Number(revision.get()!.rev) || epoch !== version()) fail("STALE_REVISION");
     }
     const link = (prior: string, n: Note, removed: number) =>
         hash(JSON.stringify([scope, prior, n.seq, n.id, n.stamp, n.digest, removed]));
@@ -146,11 +150,13 @@ export function projectMemory(folder: string, writable: boolean) {
     async function read(kind: "search" | "load" | "pack", args: PageRequest | PackRequest | { query: string }, signal: AbortSignal) {
         const start = performance.now();
         try {
+            check();
+            const epoch = version();
             const { rev, notes } = snapshot();
             const guard = () => {
                 if (signal.aborted) fail("CANCELLED");
                 if (performance.now() - start > 3000) fail("BUDGET_EXCEEDED");
-                current(rev);
+                current(rev, epoch);
             };
             signals.set(signal, guard);
             if ("revision" in args && args.revision !== undefined && args.revision !== rev) fail("STALE_REVISION");
@@ -209,7 +215,8 @@ export function projectMemory(folder: string, writable: boolean) {
         remember: writable ? async (text: string, signal: AbortSignal) => {
             try {
                 const saved = change({ text }, signal);
-                signals.set(signal, () => current(saved.revision));
+                const epoch = version();
+                signals.set(signal, () => current(saved.revision, epoch));
                 return ok(saved);
             } catch (e) { return failure(e); }
         } : undefined,

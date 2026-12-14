@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { readdirSync, symlinkSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+import { connect, isolatedProject } from "./project-fixture.ts";
 
 const script = fileURLToPath(new URL("../memory.mjs", import.meta.url));
 const project = () => {
@@ -132,3 +133,45 @@ test("local archive refuses altered notes and linked storage", async () => {
     symlinkSync(root, join(second.home, ".bc2-context-lab"), process.platform === "win32" ? "junction" : "dir");
     assert.equal(list(second).status, 1);
 });
+
+for (const action of ["forget", "modify", "cancel", "append"] as const) {
+    test("active project reads recheck before delivery on " + action, async t => {
+        const p = isolatedProject();
+        const r = p.reader();
+        const reader = await connect(r);
+        t.after(() => { reader.close(); r.close(); p.restore(); });
+        const note = p.writer.remember("Glacier offline cache");
+        const query = "Glacier";
+        const initial = await reader.call("bc2_search", { query });
+        const [{ ref, revision }] = initial.value;
+        const pending = [
+            reader.call("bc2_load", { ref, revision }),
+            reader.call("bc2_pack", { query, maxTokens: 4096 }),
+            reader.call("bc2_search", { query }),
+        ];
+        if (action === "forget") p.writer.forget(note.id);
+        if (action === "append") p.writer.remember("Glacier update");
+        if (action === "modify") {
+            const external = new DatabaseSync(p.file);
+            try { external.exec("UPDATE events SET body='Invalid' WHERE seq=1"); }
+            finally { external.close(); }
+        }
+        if (action === "cancel") await reader.cancel();
+        const results = await Promise.all(pending);
+        if (action === "cancel") {
+            assert.equal(results[2], undefined);
+            assert.equal(results[0].value.text, "Glacier offline cache");
+            assert.equal(results[1].ok, true);
+        } else {
+            for (const result of results) {
+                assert.equal(result.code, "STALE_REVISION");
+                assert.equal(result.value, undefined);
+            }
+        }
+        const next = await reader.call("bc2_search", { query });
+        if (action === "forget") assert.equal(next.code, "NO_MATCH");
+        if (action === "modify") assert.equal(next.code, "INTEGRITY_ERROR");
+        if (action === "append") assert.equal(next.value.length, 2);
+        if (action === "cancel") assert.equal(next.value[0].ref, ref);
+    });
+}
