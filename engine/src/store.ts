@@ -237,7 +237,16 @@ export function executeRetrieve(args: Record<string, unknown>, session: Session)
         return toolFail(`[${retrieveToolName(session)} FAILED: ref (an mNNNNN id) is required]`);
     }
     const store = contentStoreOf(session);
-    const dir = exportDirectory(session.id, ref, store.byRef[ref]?.hash ?? "");
+    const entry = store.byRef[ref];
+    if (entry && Object.hasOwn(store.byRef, ref)) {
+        const text = store.byHash[entry.hash];
+        if (typeof text !== "string" || hashContent(text) !== entry.hash) {
+            session.stats.retrieveMisses = (session.stats.retrieveMisses ?? 0) + 1;
+            loggerLog("warn", "[ccr] retrieve: original unavailable or corrupt");
+            return toolFail(`[${retrieveToolName(session)} FAILED: stored original is missing or corrupt]`);
+        }
+    }
+    const dir = exportDirectory(session.id, ref, entry?.hash ?? "");
     const result = applyRetrieve({ store, ref, exportDir: dir });
     if (!result.ok) {
         session.stats.retrieveMisses = (session.stats.retrieveMisses ?? 0) + 1;

@@ -2,6 +2,8 @@ import { boundContextSession, inContextScope } from "./bc2/wire-budget.js";
 import {
     blockDocs,
     collectBlockContent,
+    hashContent,
+    parseStoredPlaceholder,
     markBlockRestoredInline,
     matchToolMessagePattern,
     parseBoundary,
@@ -425,22 +427,37 @@ function resolveDecompressRange(args: Record<string, unknown>, ctx: ProxyToolCtx
     }
     for (const { raw, num } of cov.raws) {
         if (!pickedSet.has(raw)) continue;
-        const r = retrieveByRef(store, `m${String(num).padStart(5, "0")}`);
+        const ref = `m${String(num).padStart(5, "0")}`;
+        const r = retrieveByRef(store, ref);
         // #4733: a ref whose stored entry belongs to a DIFFERENT raw id is a
         // post-restamp frozen alias — serving it here would silently restore
         // another message's original under this one's citation. Treat as
         // not-found and fall through to the view text.
-        if (r.ok && r.entry.rawId === raw) {
+        if (r.ok && r.entry.rawId === raw && typeof r.text === "string" && hashContent(r.text) === r.entry.hash) {
             parts.push(r.entry.toolName ? `[${r.entry.toolName} • stored]\n${r.text}` : `[${r.entry.kind} • stored]\n${r.text}`);
             restoredFromStore++;
             continue;
         }
         const m = viewById.get(raw);
-        if (!m) continue;
-        parts.push(m.toolName && m.contentType !== "text" ? `[${m.role} • ${m.toolName}]\n${m.text ?? ""}` : `[${m.role}]\n${m.text ?? ""}`);
+        if (!m || typeof m.text !== "string" || parseStoredPlaceholder(m.text)?.ref === ref) continue;
+        // A matching view can recover a missing payload. A frozen alias
+        // (#4733) belongs to another raw id and cannot attest this one.
+        const expected = store.byRef[ref];
+        let text = m.text;
+        if (expected?.rawId === raw) {
+            // Fold-time storage excludes the leading render tag. The saved
+            // character count locates the candidate, the digest attests it.
+            if (!Number.isSafeInteger(expected.chars) || expected.chars < 0 || expected.chars > text.length) continue;
+            text = text.slice(text.length - expected.chars);
+            if (hashContent(text) !== expected.hash) continue;
+        }
+        parts.push(m.toolName && m.contentType !== "text" ? `[${m.role} • ${m.toolName}]\n${text}` : `[${m.role}]\n${text}`);
     }
     if (parts.length === 0) {
         return toolFail(`[decompress FAILED: originals for ${startRaw}–${endRaw} are neither in this request's view nor in the content store (pre-CCR fold) — whole-block decompress may still work from cache]`);
+    }
+    if (parts.length !== pickedSet.size) {
+        return toolFail("[decompress FAILED: some originals are missing or corrupt. Try a smaller range or restore the whole block.]");
     }
     const header = `[Block ${block.blockId} content — ${startRaw}–${endRaw} — ${parts.length} item(s)]`;
     let injText: string;

@@ -256,13 +256,15 @@ jobs:
           tests/bc2-ast.test.ts
           tests/bc2-dag.test.ts
           tests/bc2-temporal.test.ts
-      # This fixture makes 1,100 durable writes and vectorizations. Keep
-      # application deadlines intact and run it without competing suites.
       - name: Check stored originals and file exports
         working-directory: engine
         run: >-
           node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
           tests/bc2-retrieval-files.test.ts
+          tests/bc2-original-integrity.test.ts
+          tests/issue2204-decompress-to-file-outcome.test.ts
+          tests/decompress-empty-range.test.ts
+          tests/fix-decompress-tofile.test.ts
           tests/store.test.ts
           tests/ccr-plugin.test.ts
           tests/ccr-v2.test.ts
@@ -283,6 +285,8 @@ jobs:
           tests/web-i18n.test.ts
           tests/web-sessions.test.ts
           tests/memory-contentstore-lazy.test.ts
+      # This fixture makes 1,100 durable writes and vectorizations. Keep
+      # application deadlines intact and run it without competing suites.
       - name: Check persistent retrieval and ANN recovery
         working-directory: engine
         run: >-

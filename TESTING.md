@@ -96,6 +96,8 @@ The [file tests](engine/tests/bc2-retrieval-files.test.ts) cover retries, change
 
 The [storage counters](engine/tests/bc2-store-bytes.test.ts) measure unique original text in UTF-8 bytes when the store grows. Estimated savings compare the size of each newly stored original to its placeholder. They exclude transport framing, retries, later reads and cache pricing. Older sessions keep their accumulated estimate. Compare provider usage and total cost separately.
 
+The [integrity tests](engine/tests/bc2-original-integrity.test.ts) change a stored original without changing its size. Retrieval checks the text against the saved SHA-256 digest. Range restoration can use a matching copy from the current conversation. If a selected message cannot be recovered, try a narrower range or the whole block. The digest cannot detect edits to both the index and the content.
+
 ### Kernel checks
 
 The [kernel jobs](.github/workflows/checks.yml) use the separate lockfile in `engine/kernel`. Each runs the kernel's source typecheck and discovers the full set of `tests/*.test.ts` files in that package. Runtime tests use TypeScript transpilation. The upstream compiler configuration excludes the test fixtures from source typechecking. Some older fixtures have type errors when checked separately, including references to the removed `SessionState` type. The kernel sources and fixtures retain the upstream revision.
