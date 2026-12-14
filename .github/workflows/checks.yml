@@ -126,7 +126,6 @@ jobs:
         run: >-
           node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
           tests/bc2-index.test.ts
-          tests/bc2-index-disk.test.ts
           tests/bc2-vector.test.ts
           tests/bc2-reranker.test.ts
           tests/bc2-literal-cache.test.ts
@@ -136,6 +135,13 @@ jobs:
           tests/bc2-ast.test.ts
           tests/bc2-dag.test.ts
           tests/bc2-temporal.test.ts
+      # This fixture makes 1,100 durable writes and vectorizations. Keep
+      # application deadlines intact and run it without competing suites.
+      - name: Check persistent retrieval and ANN recovery
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=1 --test-timeout=90000
+          tests/bc2-index-disk.test.ts
       - name: Check legacy preflight and emergency folding
         working-directory: engine
         run: >-
