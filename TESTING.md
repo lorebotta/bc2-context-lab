@@ -80,6 +80,14 @@ The [mixed response tests](engine/tests/bc2-responses-parts.test.ts) exercise a 
 
 The [diagnostic tests](engine/tests/bc2-responses-diagnostics.test.ts) look for synthetic private text in log messages before masking. They cover JSON tag filtering on all four formats, Responses tool calls and selected HTTP errors. Review any log before sharing it. These cases do not establish that every logging path is free of conversation data.
 
+### Large tool results
+
+When enabled, the engine can replace a large tool result with a reference. Calling `acp_retrieve` returns the original inline or gives the agent a file path for larger results. File exports use `retrieve/<snapshot>/<ref>.txt` under the [proxy state directory](engine/docs/lifecycle.md). Each snapshot name depends on the session ID, reference and content hash. These plaintext files are separate from the MCP note database. Closing a chat or deleting a project note leaves them in place. Keep the state directory local, private and protected by OS permissions, including Windows ACLs.
+
+Earlier builds used a shared path per reference. Two sessions could reuse a number, so an older path could point at a different original. Rebuild the engine with `npm run setup:engine` and retrieve the original again from the correct session. Existing files are left untouched. If an export fails, check the permissions and integrity of the directory before relying on a preview.
+
+The [file tests](engine/tests/bc2-retrieval-files.test.ts) cover retries, changed contents, linked files and directories, and a new generation of the same session. The [plugin test](engine/tests/ccr-plugin.test.ts) checks the bytes on disk after parallel retrievals in two sessions.
+
 ### Pi
 
 The embedded extension and the standalone Pi component only add delegation instructions after registering the tools for the current session. Closing the session invalidates pending configuration reads. The regression tests cover a different session ID, an unsupported host, shutdown during startup and a disposed session manager.

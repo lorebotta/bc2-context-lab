@@ -186,6 +186,8 @@ These are available adapters. Client versions and features differ. Without `--co
 
 To return to normal use, close the launched client and start your usual client directly. Consult [lifecycle and storage](engine/docs/lifecycle.md) for existing proxy sessions and [project memory](#manage-your-notes) for the separate notes. Installing `billion-context` from npm selects the original upstream package.
 
+With the optional `acp_retrieve` tool, large originals may be saved as plaintext files under the proxy’s state directory. Keep that directory private. After upgrading, retrieve older files again to get a session-specific path. [Storage details](TESTING.md#large-tool-results)
+
 ## Feedback
 
 **Did your agent get the decision right?**

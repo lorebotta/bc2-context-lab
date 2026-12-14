@@ -14,9 +14,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import { once } from "node:events";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { rmrf } from "./tmp-rm.ts";
+import { postPluginFixture } from "./plugin-http-fixture.js";
 
 process.env.NODE_ENV = "test";
 process.env.BILI_PERSIST = "0";
@@ -179,7 +180,7 @@ async function startRig(mode?: "route-scoped" | "name-divergent" | "enabled-dive
 // already-known instead of storing them fresh.
 async function postOpenai(rig: Rig, messages: unknown[], convId = "ccr-e2e-conv"): Promise<void> {
     const url = `http://127.0.0.1:${rig.proxyPort}/bili/http://127.0.0.1:${rig.upstreamPort}/v1/chat/completions`;
-    const res = await fetch(url, {
+    const res = await postPluginFixture(url, {
         method: "POST",
         headers: { "content-type": "application/json", "x-bili-plugin": "test-agent", "x-acp-session": convId },
         // max_tokens must exceed SIDE_REQUEST_MAX_TOKENS or the side-request
@@ -194,7 +195,7 @@ async function postOpenai(rig: Rig, messages: unknown[], convId = "ccr-e2e-conv"
 // the upstream status back verbatim, so a 500 must be observable, not fatal.
 async function postRaw(rig: Rig, apiPath: string, body: Record<string, unknown>, convId: string): Promise<{ status: number; text: string }> {
     const url = `http://127.0.0.1:${rig.proxyPort}/bili/http://127.0.0.1:${rig.upstreamPort}${apiPath}`;
-    const res = await fetch(url, {
+    const res = await postPluginFixture(url, {
         method: "POST",
         headers: { "content-type": "application/json", "x-bili-plugin": "test-agent", "x-acp-session": convId },
         body: JSON.stringify(body),
@@ -285,7 +286,11 @@ test("native retrieval exports preserve each session's original when refs collid
             assert.equal(results[i].ok, true);
             assert.equal(results[i].retrievalExport?.text, originals[i], "export snapshot retains exact CRLF bytes from its own session");
             assert.ok(results[i].result.includes(results[i].retrievalExport?.path ?? "MISSING"));
+            const file = results[i].retrievalExport!.path;
+            assert.deepEqual(readFileSync(file), Buffer.from(originals[i]), "the pointer still resolves to this session's bytes after both calls");
+            assert.ok(!file.includes(identities[i]));
         }
+        assert.notEqual(results[0].retrievalExport!.path, results[1].retrievalExport!.path);
         assert.ok(listSessions().filter(ccrEnabled).every(session => session.metadata.pluginAgent === undefined));
     } finally {
         await closeRig(rig);

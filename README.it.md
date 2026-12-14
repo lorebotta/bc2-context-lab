@@ -168,6 +168,8 @@ Per lavorare in un altro progetto, apri il terminale nella sua cartella e indica
 
 Il motore può leggere richieste e risposte, salvare conversazioni ed effettuare chiamate di compressione. Alcuni client passano per un proxy HTTPS locale con certificato, altri usano un URL alternativo. Usa il proxy solo dove autorizzato. Chiudi il client avviato e riapri quello abituale per tornare all'uso ordinario. Senza `--compress`, `memory.mjs` attiva solo la memoria. Con `bili.mjs` avvii il motore senza dare accesso alle note. Le funzioni avanzate richiedono un host configurato. La finestra nativa del modello resta quella del provider.
 
+Lo strumento facoltativo `acp_retrieve` può salvare gli originali più lunghi in chiaro nella cartella di stato del proxy. Mantieni privata la cartella. Dopo l’aggiornamento, recupera di nuovo i vecchi file per ottenere un percorso specifico per la sessione. [Dettagli](TESTING.md#large-tool-results)
+
 ## Feedback
 
 **Il tuo agente ha recuperato la decisione giusta?**

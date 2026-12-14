@@ -4,6 +4,7 @@ import {
     contentStoreStats,
     createContentStore,
     DEFAULT_CCR_CONFIG,
+    hashContent,
     noteRetrieval,
     RETRIEVE_TOOL_NAME,
     type Config as KernelConfig,
@@ -11,8 +12,8 @@ import {
     type MessageContentStore,
     type RetrievalExport,
 } from "acp-kernel";
-import { randomUUID } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { createHash, randomUUID } from "node:crypto";
+import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { log as loggerLog } from "./logger.js";
 import { stateDir } from "./paths.js";
@@ -193,7 +194,7 @@ export function cloneStoreForRefs(store: MessageContentStore, refs: Iterable<str
  *  count hit/miss, and return the framed original IN THE TOOL RESULT ITSELF
  *  (GHSA jc6g v2: untrusted data rides back at the trust tier it came from,
  *  never as a host-synthesized system message). Originals at or above the
- *  inline threshold are exported to <stateDir>/retrieve/<ref>.txt and the
+ *  inline threshold are exported to a session and content specific file. The
  *  tool result carries a file pointer the model reads with its file tool.
  *  A hallucinated ref costs one tool call by design. */
 export function executeRetrieve(args: Record<string, unknown>, session: Session): ProxyToolResult {
@@ -204,44 +205,96 @@ export function executeRetrieve(args: Record<string, unknown>, session: Session)
         session.stats.retrieveMisses = (session.stats.retrieveMisses ?? 0) + 1;
         return toolFail(`[${retrieveToolName(session)} FAILED: ref (an mNNNNN id) is required]`);
     }
-    const result = applyRetrieve({ store: contentStoreOf(session), ref, exportDir: retrievalExportDir() });
+    const store = contentStoreOf(session);
+    const dir = exportDirectory(session.id, ref, store.byRef[ref]?.hash ?? "");
+    const result = applyRetrieve({ store, ref, exportDir: dir });
     if (!result.ok) {
         session.stats.retrieveMisses = (session.stats.retrieveMisses ?? 0) + 1;
-        loggerLog("info", `[ccr] retrieve ${ref}: miss (${result.reason})`);
+        loggerLog("info", `[ccr] retrieve: miss (${result.reason})`);
         return toolFail(result.toolResultText);
     }
     session.stats.retrieveHits = (session.stats.retrieveHits ?? 0) + 1;
     session.state = noteRetrieval(session.state);
     recordRetrieveHit(session, ref);
-    if (result.export !== undefined && !writeRetrievalExport(result.export)) {
+    if (result.export !== undefined && !writeRetrievalExport(result.export, dir, ref, result.entry.hash)) {
         // The pointer names a file we could not write — degrade to a bounded
         // head preview instead of handing the model a dead path.
-        return toolFail(`[${retrieveToolName(session)} FAILED: could not write ${result.export.path} — head preview follows]\n${result.entry.head}`);
+        loggerLog("warn", "[ccr] retrieve export unavailable");
+        return toolFail(`[${retrieveToolName(session)} FAILED: could not write private export — head preview follows]\n${result.entry.head}`);
     }
     // Delivery is the tool result itself (the #1343 queued-injection
     // lifecycle is retired for CCR): the hit is delivered the moment this
     // returns, so it counts as delivered now — nothing left to queue.
     session.stats.retrieveDelivered = (session.stats.retrieveDelivered ?? 0) + 1;
-    loggerLog("info", `[ccr] retrieve ${ref} (${result.entry.tokens} tok, ${result.entry.chars} chars${result.export ? `, exported ${result.export.path}` : ""})`);
-    return toolOk(result.toolResultText);
+    loggerLog("info", `[ccr] retrieve (${result.entry.tokens} tok, ${result.entry.chars} chars${result.export ? ", exported" : ""})`);
+    const receipt = toolOk(result.toolResultText);
+    if (result.export) nativeExports.set(receipt, result.export);
+    return receipt;
 }
 
-/** Host side of the kernel RetrievalExport effect: exports land under
- *  <stateDir>/retrieve/<ref>.txt with 0600 (folded conversation content is
- *  not world-readable on multi-user hosts), parents created on demand.
- *  Content-addressed by ref, so a repeated retrieve rewrites identical
- *  bytes (idempotent; the kernel already deduped by content). */
-function retrievalExportDir(): string {
-    return join(stateDir(), "retrieve");
+// The native caller needs the same snapshot as the file pointer. Keep it
+// off the enumerable result (logs, other hosts and history see only the
+// pointer), and avoid a second lookup after releasing the session lock.
+const nativeExports = new WeakMap<ProxyToolResult, RetrievalExport>();
+
+export function takeRetrievalExport(result: ProxyToolResult): RetrievalExport | undefined {
+    const snapshot = nativeExports.get(result);
+    nativeExports.delete(result);
+    return snapshot;
 }
 
-function writeRetrievalExport(exported: RetrievalExport): boolean {
+function exportDirectory(sessionId: string, ref: string, hash: string): string {
+    const key = createHash("sha256").update(JSON.stringify([1, sessionId, ref, hash])).digest("hex");
+    return join(stateDir(), "retrieve", key);
+}
+
+function ensureExportDirectory(path: string, privateDirectory: boolean): void {
+    mkdirSync(path, { mode: 0o700, recursive: true });
+    const stat = lstatSync(path);
+    if (!stat.isDirectory() || stat.isSymbolicLink() ||
+        (process.platform !== "win32" && (stat.uid !== process.getuid?.() ||
+            (stat.mode & (privateDirectory ? 0o077 : 0o022)) !== 0))) {
+        throw new Error("unsafe retrieval directory");
+    }
+}
+
+// A message ref is local to one generation of one session. Never overwrite
+// another file. An identical retry can reuse a private, byte-exact snapshot.
+function writeRetrievalExport(exported: RetrievalExport, dir: string, ref: string, hash: string): boolean {
     try {
-        mkdirSync(dirname(exported.path), { recursive: true });
-        writeFileSync(exported.path, exported.text, { encoding: "utf8", mode: 0o600 });
-        return true;
-    } catch (e) {
-        loggerLog("warn", `[ccr] retrieve export write failed (${exported.path}): ${String(e)}`);
+        if (!/^m[0-9]+$/.test(ref) || exported.path !== join(dir, ref + ".txt") ||
+            hashContent(exported.text) !== hash) return false;
+        ensureExportDirectory(stateDir(), false);
+        ensureExportDirectory(dirname(dir), false);
+        ensureExportDirectory(dir, true);
+        try {
+            writeFileSync(exported.path, exported.text, { encoding: "utf8", mode: 0o600, flag: "wx" });
+            return true;
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+        }
+        const file = lstatSync(exported.path);
+        if (!file.isFile() || file.isSymbolicLink() || file.nlink !== 1 ||
+            file.size !== Buffer.byteLength(exported.text) || (process.platform !== "win32" &&
+            (file.uid !== process.getuid?.() || (file.mode & 0o077) !== 0))) return false;
+        const fd = openSync(exported.path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+        try {
+            const opened = fstatSync(fd);
+            if (!opened.isFile() || opened.dev !== file.dev || opened.ino !== file.ino ||
+                opened.nlink !== 1 || opened.size !== file.size || opened.mode !== file.mode) return false;
+            const digest = createHash("sha256");
+            const buffer = Buffer.allocUnsafe(64 * 1024);
+            for (let left = opened.size; left > 0;) {
+                const n = readSync(fd, buffer, 0, Math.min(buffer.length, left), null);
+                if (n === 0) return false;
+                digest.update(buffer.subarray(0, n));
+                left -= n;
+            }
+            return digest.digest("hex") === hash && fstatSync(fd).size === file.size;
+        } finally {
+            closeSync(fd);
+        }
+    } catch {
         return false;
     }
 }
