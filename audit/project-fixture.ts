@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, readdirSync, rmdirSync, unlinkSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readdirSync, realpathSync, rmdirSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { projectMemory } from "../src/project-memory.ts";
@@ -6,7 +6,9 @@ import assert from "node:assert/strict";
 
 // Only for a standalone benchmark process or an isolated node:test worker.
 export function isolatedProject() {
-  const home = mkdtempSync(join(tmpdir(), "bc2-archive-"));
+  // Match the native path used by the archive even when TEMP uses a
+  // different case or an abbreviated Windows user directory.
+  const home = mkdtempSync(join(realpathSync.native(tmpdir()), "bc2-archive-"));
   const cwd = join(home, "project");
   mkdirSync(cwd);
   const previous = { HOME: process.env.HOME, USERPROFILE: process.env.USERPROFILE };
