@@ -90,6 +90,10 @@ The [file tests](engine/tests/bc2-retrieval-files.test.ts) cover retries, change
 
 The [storage counters](engine/tests/bc2-store-bytes.test.ts) measure unique original text in UTF-8 bytes when the store grows. Estimated savings compare the size of each newly stored original to its placeholder. They exclude transport framing, retries, later reads and cache pricing. Older sessions keep their accumulated estimate. Compare provider usage and total cost separately.
 
+### Kernel checks
+
+The [kernel jobs](.github/workflows/checks.yml) use the separate lockfile in `engine/kernel`. Each runs the kernel's source typecheck and discovers the full set of `tests/*.test.ts` files in that package. Runtime tests use TypeScript transpilation. The upstream compiler configuration excludes the test fixtures from source typechecking. Some older fixtures have type errors when checked separately, including references to the removed `SessionState` type. The kernel sources and fixtures retain the upstream revision.
+
 ### Pi
 
 The embedded extension and the standalone Pi component only add delegation instructions after registering the tools for the current session. Closing the session invalidates pending configuration reads. The regression tests cover a different session ID, an unsupported host, shutdown during startup and a disposed session manager.

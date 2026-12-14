@@ -13,6 +13,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  kernel:
+    name: Kernel · ${{ matrix.os }} · Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [24, 26]
+    defaults:
+      run:
+        working-directory: engine/kernel
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Install kernel dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Typecheck kernel source
+        run: npm run typecheck
+      - name: Run kernel tests
+        run: node --import ../audit/preload-local.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000 "tests/*.test.ts"
+
   verify:
     name: ${{ matrix.os }} · Node ${{ matrix.node }}
     runs-on: ${{ matrix.os }}
