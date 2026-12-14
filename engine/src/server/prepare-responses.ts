@@ -138,6 +138,7 @@ export async function prepareResponses(
     // the next turn's anchor (a previous tail id) never resolved →
     // envelope_reanchor 400.
     let incomingTailIds: string[] | undefined;
+    const hasSeqField = MSG_SEQS_BODY_FIELD in parsed;
     const incomingSeqsRaw = incomingSeqsOf(parsed);
     delete (parsed as unknown as Record<string, unknown>)[MSG_SEQS_BODY_FIELD];
     delete (parsed as unknown as Record<string, unknown>)[MSG_IDS_BODY_FIELD];
@@ -194,7 +195,10 @@ export async function prepareResponses(
         }
     }
 
-    const markerCounts = stripRawStage(parsed, "responses");
+    // The positional fields have already been peeled off parsed. An empty
+    // display item still owns a slot when the host supplies those arrays.
+    const markerCounts = stripRawStage(parsed, "responses",
+        incomingMsgIds !== undefined || hasSeqField || envRaw !== undefined);
     logRawStripCounts(markerCounts, log, sessionId);
 
     // zed cloud wire: the response is NDJSON byte-passthrough, so an in-stream

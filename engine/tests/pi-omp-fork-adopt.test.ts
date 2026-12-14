@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { postPluginFixture } from "./plugin-http-fixture.js";
 import http from "node:http";
 import { once } from "node:events";
 import { createHash } from "node:crypto";
@@ -324,7 +325,7 @@ async function harness() {
 }
 
 async function seedParent(h: Awaited<ReturnType<typeof harness>>, conversationId: string) {
-    const seed = await fetch(`${h.origin}/bili/${h.upstreamUrl}/v1/chat/completions`, {
+    const seed = await postPluginFixture(`${h.origin}/bili/${h.upstreamUrl}/v1/chat/completions`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-bili-plugin": "dsh", "x-bili-plugin-conversation": conversationId },
         body: JSON.stringify({ model: "claude-test", max_tokens: 1024, stream: false, messages: [
@@ -396,7 +397,7 @@ test("full chain: omp lane adopts behind its own identity register (#2399 stage 
         const childBody = JSON.parse(childSnapshotText) as { orderedMessages: unknown[] };
         assert.equal(childBody.orderedMessages.length, 3, "child inherited the parent prefix");
 
-        const replay = await fetch(`${h.origin}/bili/${h.upstreamUrl}/v1/chat/completions`, {
+        const replay = await postPluginFixture(`${h.origin}/bili/${h.upstreamUrl}/v1/chat/completions`, {
             method: "POST",
             headers: { "content-type": "application/json", "x-bili-plugin": "omp", "x-bili-plugin-conversation": "child-sid" },
             body: JSON.stringify(body),

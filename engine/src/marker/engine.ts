@@ -188,9 +188,24 @@ function stripGoogleContents(parsed: unknown, counts: RawStripCounts): void {
 }
 
 // Responses `input` walk: message items (plus the type-less omp wire form).
-function stripResponsesInput(input: unknown, counts: RawStripCounts): void {
+// Codex can echo a proxy status display as its own idless assistant item.
+// Once the marker walk has consumed its only output, the blank placeholder
+// would invalidate the entire wire id list. Keep any host data or extra part.
+function emptyDisplayEcho(rec: Record<string, unknown>): boolean {
+    if (rec.role !== "assistant" || rec.type !== "message" || !Array.isArray(rec.content) || rec.content.length !== 1) return false;
+    const part = rec.content[0];
+    if (!isPlainRecord(part) || part.type !== "output_text" || part.text !== " " || Object.keys(part).length !== 2) return false;
+    if (Object.keys(rec).some(k => k !== "type" && k !== "role" && k !== "content" && k !== "internal_chat_message_metadata_passthrough")) return false;
+    const meta = rec.internal_chat_message_metadata_passthrough;
+    if (meta === undefined) return true;
+    return isPlainRecord(meta) && Object.keys(meta).length === 2 && typeof meta.turn_id === "string"
+        && Array.isArray(meta.content_item_kinds) && meta.content_item_kinds.length === 1 && meta.content_item_kinds[0] === "unknown";
+}
+
+function stripResponsesInput(input: unknown, counts: RawStripCounts, positional: boolean): void {
     if (!Array.isArray(input)) return;
     counts.panels += stripAcpPanelResponsesInput(input);
+    let retired: Set<number> | undefined;
     // #2815 review: same latest-user-turn paste guard as the messages walk.
     let lastUserIdx = -1;
     for (let i = 0; i < input.length; i++) {
@@ -208,10 +223,11 @@ function stripResponsesInput(input: unknown, counts: RawStripCounts): void {
         if (typeof rec.content === "string") {
             rec.content = stripTextSlot(rec.content, counts, { latestUserTurn });
             if (role === "user" && isNudgeEchoText(rec.content as string)) {
-                input.splice(i, 1);
+                (retired ??= new Set()).add(i);
                 counts.nudges++;
             }
         } else if (Array.isArray(rec.content)) {
+            const before = counts.statusBodies + counts.markerLines;
             for (const part of rec.content) {
                 if (!isPlainRecord(part)) continue;
                 // KDD #10 symmetry with the anthropic/openai walk: signed
@@ -219,7 +235,16 @@ function stripResponsesInput(input: unknown, counts: RawStripCounts): void {
                 if (part.type === "thinking" || part.type === "redacted_thinking" || part.type === "reasoning") continue;
                 if (typeof part.text === "string") part.text = stripTextSlot(part.text, counts, { latestUserTurn });
             }
+            if (!positional && counts.statusBodies + counts.markerLines > before && emptyDisplayEcho(rec)) {
+                (retired ??= new Set()).add(i);
+            }
         }
+    }
+    // Compact once even when every other item is a replayed status.
+    if (retired) {
+        let kept = 0;
+        for (let i = 0; i < input.length; i++) if (!retired.has(i)) input[kept++] = input[i];
+        input.length = kept;
     }
 }
 
@@ -229,7 +254,7 @@ function stripResponsesInput(input: unknown, counts: RawStripCounts): void {
 // after the text-slot pass would hide its strict semantics behind the
 // lenient tag stripper (whitespace zombies instead of message splices,
 // #1542's log line starved).
-export function stripRawStage(parsed: unknown, wire: WireProtocol): RawStripCounts {
+export function stripRawStage(parsed: unknown, wire: WireProtocol, preserveResponsePositions = false): RawStripCounts {
     const counts = emptyCounts();
     if (!isPlainRecord(parsed)) return counts;
     const t0 = performance.now();
@@ -237,7 +262,8 @@ export function stripRawStage(parsed: unknown, wire: WireProtocol): RawStripCoun
     if (wire === "google") {
         stripGoogleContents(parsed, counts);
     } else if (wire === "responses") {
-        stripResponsesInput(parsed.input, counts);
+        stripResponsesInput(parsed.input, counts, preserveResponsePositions ||
+            "biliMsgIds" in parsed || "biliLedgerSeqs" in parsed || "x_bili_env" in parsed);
     } else {
         stripMessagesArray(parsed.messages, counts);
     }

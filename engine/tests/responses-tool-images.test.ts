@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { postPluginFixture } from "./plugin-http-fixture.js";
 import http from "node:http";
 import { once } from "node:events";
 import test from "node:test";
@@ -346,7 +347,8 @@ test("host Responses path forwards tool screenshots without false preflight, in 
     await testProxy(40_000, async (url, forwarded, summaries) => {
         for (const plugin of [false, true]) {
             const input = screenshotItems();
-            const response = await fetch(url, {
+            const post = plugin ? postPluginFixture : fetch;
+            const response = await post(url, {
                 method: "POST",
                 headers: { "content-type": "application/json", ...(plugin ? { "x-bili-plugin": "test-agent" } : {}) },
                 body: JSON.stringify({ model: "image-test", stream: true, session_id: `tool-image-forward-${plugin}`, input }),

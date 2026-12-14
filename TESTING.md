@@ -12,6 +12,7 @@ These results cover specific paths. They do not measure the effect on a particul
 | Claude Code 2.1.329 | Five tools discovered. One client saved a random note and a second read-only client recovered the exact text. | Isolated profiles and a local simulated Messages provider. |
 | Engine retrieval | 10 requests, five pages, byte-exact recovery | Synthetic read-only index. |
 | Targeted proxy and storage tests | 239/239 on Node 26 | Four wire formats, local providers, SQLite, queue ordering, handover and usage tests. |
+| Responses replay and marker handling | 178/178 on Node 24 and 26 | Empty status echoes, tool payloads, signed content, position-sensitive inputs and refusal to commit when an actual answer lacks a required ID. |
 | Codex end to end | 11 passed, one skipped | Installed CLI and fake local provider, including compression and an under-window control. The external Docker proxy case was excluded. |
 
 ## Reproduce
@@ -31,14 +32,17 @@ node --import ./engine/audit/preload-local.mjs audit/project-scale.ts
 
 The first two checks run Codex → Claude Code and Claude Code → Codex. The third uses two Claude Code sessions. Each uses the combined launcher. The fixture scripts the model replies, checks the tool list and verifies the recovered text. The Codex harness checks each request against the expected tool and exact synthetic arguments before accepting it for that call. No global client settings change. These short conversations exercise routing and memory. They do not measure summarization accuracy or force a context overflow.
 
-The combined launcher uses native MCP for both clients. It requires a provider that accepts the client's tool format, including Codex namespaces. It rejects `BILI_LAUNCHER_PLUGIN=0` and Codex direct URL mode. In a separate Codex wire-mode run a proxy status call followed by a memory write triggered an identity check. The engine rejected the request. That path remains under investigation. Use separate proxy ports if pinning `ACP_PORT` across clients.
+The combined launcher uses native MCP for both clients. It requires a provider that accepts the client's tool format, including Codex namespaces. It rejects `BILI_LAUNCHER_PLUGIN=0` and Codex direct URL mode. Use separate proxy ports if pinning `ACP_PORT` across clients.
+
+A separate Codex wire-mode run exposed an identity fault after the client replayed a proxy status report without an ID. The engine now removes the empty display item left after stripping that report. A real answer without a required ID still fails before forwarding. [Regression tests](engine/tests/bc2-responses-replay.test.ts) cover both outcomes.
 
 The final command measures 512 synthetic 4,096-byte notes in a temporary project and emits JSON. It checks full pages, cited excerpts, duplicate handling, capacity and five reader restarts. On Windows x64 with Node 26 the median first search was 318 ms over five restarts. The next 20 searches had a median of 18.5 ms. An inactive in-memory index can be reused for three seconds after a successful read. Each read still checks the journal. Results depend on local storage and query timing.
 
-For the targeted engine selection run the following in `engine`.
+For the targeted engine selections run the following in `engine`.
 
 ```sh
 node --import ./audit/preload-local.mjs audit/mcp-smoke.mjs
+node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000 tests/bc2-responses-replay.test.ts tests/identity-codex-wire-ids.test.ts tests/marker-lane-coverage.test.ts tests/acp-status-marker-block.test.ts tests/responses-proxy-id-replay.test.ts tests/responses-empty-messages.test.ts tests/pi-omp-fork-adopt.test.ts tests/pins-wire-id-mints.test.ts tests/responses-tool-images.test.ts tests/egress-identity-floor.test.ts tests/egress-orphan-reconcile.test.ts tests/preflight-responses-wire.test.ts tests/fastpath.test.ts tests/fastpath-json-grammar.test.ts tests/issue7884-egress-envelope-gate.test.ts tests/egress-authority-pinned.test.ts
 node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000 tests/bc2-proxy.test.ts tests/cache-fold-registration.test.ts tests/egress-fold-atomic.test.ts tests/server-issued-identity.test.ts tests/bc2-fold-wal.test.ts tests/session-lock-concurrency.test.ts tests/egress-usage.test.ts tests/egress-state.test.ts tests/egress-block.test.ts tests/egress-block-coord-carryforward.test.ts tests/issue3918-resident-eviction-refusal.test.ts tests/issue4788-resident-minimal.test.ts tests/issue7857-egress7table-nonpinned-persist.test.ts tests/session-gc.test.ts tests/storage-json-writer-off.test.ts tests/storage-json-writer-off-json-writes.test.ts
 ```
 
