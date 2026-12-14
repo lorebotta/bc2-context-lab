@@ -4,7 +4,7 @@ import { dedupeAdjacentOutputConfig } from "../dedupe-adjacent-output-config.js"
 import { appendSystemText, declaredInclusiveFromUsage, lastIterationContext } from "../util.js";
 import { stampAnthropicSystemCacheControl } from "./cache-control.js";
 import { buildVisibilityMarker } from "./core.js";
-import { composeStreamFilters, createBiliArtifactFilter, createMarkerLineFilter, createTagEchoFilter } from "./tag-echo-filter.js";
+import { composeStreamFilters, createBiliArtifactFilter, createMarkerLineFilter, createTagEchoFilter, echoDiagnostic } from "./tag-echo-filter.js";
 import { degenerateTurnWarning } from "../degenerate-turn.js";
 import { log as loggerLog } from "../logger.js";
 import { createSseFramer, sseEventData, replaceSseEventData } from "../sse-util.js";
@@ -328,17 +328,17 @@ export function createAnthropicAdapter(requestBody: Record<string, unknown>, ori
                 composeStreamFilters(
                     createTagEchoFilter((snippet, duringDrain) => {
                         const what = duringDrain === true ? "held head dropped during drain" : "stripped model-emitted render tag";
-                        loggerLog("warn", `[tag-echo] ${what}: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                        loggerLog("warn", `[tag-echo] ${what}: ${echoDiagnostic(snippet, duringDrain)}`);
                     }, (snippet) => {
                         // #2190: residue audit — log-only, see plugin.ts twins.
-                        loggerLog("warn", `[tag-echo] filter released echo-residue-shaped bytes (#2190): ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                        loggerLog("warn", `[tag-echo] filter released echo-residue-shaped bytes (#2190): ${echoDiagnostic(snippet)}`);
                     }, absorbArmedLocal, requestText),
                     createMarkerLineFilter((snippet) => {
-                        loggerLog("warn", `[marker-echo] stripped model-emitted ACP confirmation marker: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                        loggerLog("warn", `[marker-echo] stripped model-emitted ACP confirmation marker: ${echoDiagnostic(snippet)}`);
                     }),
                 ),
                 createBiliArtifactFilter((snippet) => {
-                    loggerLog("warn", `[bili-artifact] stripped model-emitted internal artifact: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                    loggerLog("warn", `[bili-artifact] stripped model-emitted internal artifact: ${echoDiagnostic(snippet)}`);
                 }),
             );
             const tagFilter = makeFilter();

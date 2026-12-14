@@ -141,6 +141,44 @@ jobs:
           tests/proxy-noinject-tag-strip.test.ts
           tests/e2e-tag-echo.test.ts
           tests/tag-echo-chunking-determinism.test.ts
+      - name: Check streaming diagnostics
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/bc2-stream-diagnostics.test.ts
+          tests/issue1453-rerequest-transport.test.ts
+          tests/issue1502-raw-args-salvage.test.ts
+          tests/issue3661-malformed-proxy-args-replay.test.ts
+          tests/issue1455-truncation-ping.test.ts
+          tests/loop-degenerate-retry.test.ts
+          tests/loop-stream-cleanup.test.ts
+          tests/loop-truncation.test.ts
+          tests/loop-truncation-continuation.test.ts
+          tests/loop-truncation-reasoning.test.ts
+          tests/anthropic-thinking-replay.test.ts
+          tests/anthropic-truncation-unsigned-thinking.test.ts
+          tests/issue7666-degenerate-retry-multi-attempts.test.ts
+          tests/issue5981-truncated-upstream-compress.test.ts
+          tests/google-stream-errors.test.ts
+          tests/proxy-stream-error.test.ts
+      - name: Check streaming filters
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/bc2-echo-diagnostics.test.ts
+          tests/issue5192-drain-head-audit.test.ts
+          tests/issue2248-exit-audit.test.ts
+          tests/tag-echo.test.ts
+          tests/e2e-tag-echo.test.ts
+          tests/adapter-commandcode.test.ts
+          tests/commandcode-plugin-pipe.test.ts
+          tests/issue2023-refs-residue.test.ts
+          tests/issue6034-pure-echo-latch.test.ts
+          tests/issue6557-tool-typed-echo-span.test.ts
+          tests/marker-echo.test.ts
+          tests/bili-artifact-strip.test.ts
+          tests/tag-echo-chunking-determinism.test.ts
+          tests/verif-tag-echo-filter.test.ts
       - name: Check tool calls and session routing
         working-directory: engine
         run: >-

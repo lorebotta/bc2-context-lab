@@ -38,7 +38,7 @@ import { toolFail, toolOk, type ProxyToolResult } from "../proxy-tool-result.js"
 import { fetchWithRetry, UpstreamHttpError } from "../fetch-util.js";
 import { noteUpstreamThrottle429, noteUpstreamThrottleResolved, throttle429ModelScope } from "../upstream-throttle.js";
 import { classifyUpstreamFailure, type SkippedProxyInfo, type UpstreamFailureKind } from "../upstream-fail.js";
-import { formatUpstreamError, proxyDispatcher } from "../upstream-proxy.js";
+import { proxyDispatcher } from "../upstream-proxy.js";
 import { warnCacheCollapse } from "../cache-warn.js";
 import { dumpRejectedBody } from "../error-dump.js";
 import { DUMP_PLAINTEXT_BANNER } from "../dump-banner.js";
@@ -49,7 +49,7 @@ import { log as loggerLog } from "../logger.js";
 import { promptInputTotal, type WireProtocol } from "../util.js";
 import { DEGENERATE_RETRY_NUDGE } from "../degenerate-retry.js";
 import { endsWithAnnouncement, endsWithDraftClose, lastUserSummaryInstruction, requestExpectsProseSummary } from "../degenerate-turn.js";
-import { safePrefix, safeSuffix, scrubLoneSurrogateEscapesOnJson } from "../text-safe.js";
+import { safeSuffix, scrubLoneSurrogateEscapesOnJson } from "../text-safe.js";
 
 export const MAX_LOOP_ROUNDS = 10;
 
@@ -204,8 +204,7 @@ function proxyToolResultFailed(result: string): boolean {
 
 // #1453 client-facing labels for transport failures that end the turn in-band.
 // Deliberately kind-level only: raw error text can embed endpoint hostnames/IPs,
-// which must never reach the client stream (the full masked chain goes to the
-// server log via formatUpstreamError instead).
+// which must never reach the client stream or ordinary retry diagnostics.
 const TRANSPORT_FAILURE_LABELS: Record<UpstreamFailureKind, string> = {
     "client-abort": "aborted",
     "upstream-timeout": "upstream timeout",
@@ -220,6 +219,33 @@ const TRANSPORT_FAILURE_LABELS: Record<UpstreamFailureKind, string> = {
     unknown: "network error",
 };
 
+function retryFailureLabel(error: unknown, ctx: LoopCtx): string {
+    if (error instanceof UpstreamHttpError) return `HTTP ${error.status}`;
+    return classifyUpstreamFailure(error, { viaProxy: ctx.proxyUrl !== undefined });
+}
+
+// #6629: retain known Google status labels, never arbitrary status or message text.
+function streamFailureLabel(protocol: LoopCtx["protocol"], message: string): string {
+    const status = protocol === "google"
+        ? /^(?:UNAVAILABLE|RESOURCE_EXHAUSTED|INVALID_ARGUMENT|PERMISSION_DENIED|UNAUTHENTICATED|NOT_FOUND|DEADLINE_EXCEEDED|INTERNAL|CANCELLED|FAILED_PRECONDITION) \([45]\d\d\)(?=:|$)/.exec(message)?.[0]
+        : undefined;
+    return `${status ? status + " " : ""}(len=${message.length})`;
+}
+
+// Keep the #1502 boundary hints without copying user text into logs.
+function jsonBoundary(value: string | undefined): string {
+    switch (value) {
+        case "{": return "object-open";
+        case "}": return "object-close";
+        case "[": return "array-open";
+        case "]": return "array-close";
+        case '"': return "quote";
+        case ",": return "comma";
+        case undefined: return "empty";
+        default: return "other";
+    }
+}
+
 function activeAbsorbToolName(session: Session, config: Config): string | undefined {
     const a = effectiveAbsorbConfig(session, config);
     return a?.enabled === true ? a.toolName ?? ABSORB_TOOL_NAME : undefined;
@@ -231,7 +257,7 @@ function activeAbsorbToolName(session: Session, config: Config): string | undefi
 // rejection receipt — which also strands every recovery mechanism (#2146 breaker, nudge
 // gating) behind a dead round until the session deadlocks. Unparseable args replay this
 // valid-JSON placeholder instead; the raw bytes stay in `arguments` for #156 repeat
-// detection and the log above.
+// detection. Diagnostics record only the length and delimiter classes.
 const MALFORMED_PROXY_TOOL_ARGS_REPLAY = '{"_bili":"model produced non-JSON tool-call arguments; replaced with this valid placeholder so the continuation request stays parseable — see the tool result"}';
 
 export interface LoopCtx {
@@ -685,7 +711,7 @@ export async function* runCompressLoop(
                 // #189: correlate the rejection with the rewrite that
                 // preceded it (shrink ratio + fold point), if any.
                 const lc = lastCompressSuffix(ctx.session.lastCompress);
-                ctx.log(`[acp-proxy: upstream rejected replay (HTTP ${info.status}: ${info.detail.slice(0, 120)}); likely provider risk-control — retrying in ${info.delayMs}ms (attempt ${info.attempt}/${info.maxAttempts})${lc}]`);
+                ctx.log(`[acp-proxy: upstream rejected replay (HTTP ${info.status}); likely provider risk-control — retrying in ${info.delayMs}ms (attempt ${info.attempt}/${info.maxAttempts})${lc}]`);
                 loggerLog("warn", `[acp-loop] upstream rejected replay (HTTP ${info.status}); retrying in ${info.delayMs}ms (attempt ${info.attempt}/${info.maxAttempts})${lc}`);
             },
         );
@@ -1075,8 +1101,9 @@ export async function* runCompressLoop(
                 // same zero-side-effect retry path as an abruptly truncated
                 // stream; importantly, do not synthesize a successful stop.
                 if (streamError !== undefined) {
-                    ctx.log(`[acp-loop] round ${round}: upstream stream error: ${streamError}`);
-                    loggerLog("warn", `[acp-loop] upstream stream error: ${streamError}`);
+                    const label = streamFailureLabel(ctx.protocol, streamError);
+                    ctx.log(`[acp-loop] round ${round}: upstream stream error ${label}`);
+                    loggerLog("warn", `[acp-loop] upstream stream error ${label}`);
                 }
 
                 // #2501: a thinking block already forwarded to the client WITHOUT its
@@ -1156,9 +1183,9 @@ export async function* runCompressLoop(
                     } catch (e) {
                         if (e instanceof UpstreamHttpError) {
                             const suffix = e.attempts > 1 ? ` after ${e.attempts} attempt(s)` : "";
-                            ctx.log(`[acp-loop] round ${round}: truncation retry failed (upstream error ${e.status}${suffix}: ${e.body.slice(0, 200)})`);
+                            ctx.log(`[acp-loop] round ${round}: truncation retry failed (upstream error ${e.status}${suffix})`);
                         } else {
-                            ctx.log(`[acp-loop] round ${round}: truncation retry failed (${e instanceof Error ? e.message : String(e)})`);
+                            ctx.log(`[acp-loop] round ${round}: truncation retry failed (${retryFailureLabel(e, ctx)})`);
                         }
                     }
                 }
@@ -1221,11 +1248,11 @@ export async function* runCompressLoop(
                         continue;
                     } catch (e) {
                         if (e instanceof UpstreamHttpError) {
-                            ctx.log(`[acp-loop] round ${round}: continuation retry failed (upstream error ${e.status}: ${e.body.slice(0, 200)}); falling back to the truncation error`);
+                            ctx.log(`[acp-loop] round ${round}: continuation retry failed (upstream error ${e.status}); falling back to the truncation error`);
                         } else {
-                            ctx.log(`[acp-loop] round ${round}: continuation retry failed (${e instanceof Error ? e.message : String(e)}); falling back to the truncation error`);
+                            ctx.log(`[acp-loop] round ${round}: continuation retry failed (${retryFailureLabel(e, ctx)}); falling back to the truncation error`);
                         }
-                        loggerLog("warn", `[acp-loop] truncation continuation retry failed round ${round}: ${e instanceof Error ? e.message : String(e)}`);
+                        loggerLog("warn", `[acp-loop] truncation continuation retry failed round ${round}: ${retryFailureLabel(e, ctx)}`);
                     }
                 }
 
@@ -1270,11 +1297,11 @@ export async function* runCompressLoop(
                         continue;
                     } catch (e) {
                         if (e instanceof UpstreamHttpError) {
-                            ctx.log(`[acp-loop] round ${round}: degenerate retry failed (upstream error ${e.status}: ${e.body.slice(0, 200)}); passing the empty turn through`);
+                            ctx.log(`[acp-loop] round ${round}: degenerate retry failed (upstream error ${e.status}); passing the empty turn through`);
                         } else {
-                            ctx.log(`[acp-loop] round ${round}: degenerate retry failed (${e instanceof Error ? e.message : String(e)}); passing the empty turn through`);
+                            ctx.log(`[acp-loop] round ${round}: degenerate retry failed (${retryFailureLabel(e, ctx)}); passing the empty turn through`);
                         }
-                        loggerLog("warn", `[acp-loop] degenerate-turn auto-retry failed round ${round}: ${e instanceof Error ? e.message : String(e)}`);
+                        loggerLog("warn", `[acp-loop] degenerate-turn auto-retry failed round ${round}: ${retryFailureLabel(e, ctx)}`);
                     }
                 }
 
@@ -1351,11 +1378,11 @@ export async function* runCompressLoop(
                         continue;
                     } catch (e) {
                         if (e instanceof UpstreamHttpError) {
-                            ctx.log(`[acp-loop] round ${round}: stalled-tail retry failed (upstream error ${e.status}: ${e.body.slice(0, 200)}); passing the turn through`);
+                            ctx.log(`[acp-loop] round ${round}: stalled-tail retry failed (upstream error ${e.status}); passing the turn through`);
                         } else {
-                            ctx.log(`[acp-loop] round ${round}: stalled-tail retry failed (${e instanceof Error ? e.message : String(e)}); passing the turn through`);
+                            ctx.log(`[acp-loop] round ${round}: stalled-tail retry failed (${retryFailureLabel(e, ctx)}); passing the turn through`);
                         }
-                        loggerLog("warn", `[acp-loop] stalled-tail auto-retry failed round ${round}: ${e instanceof Error ? e.message : String(e)}`);
+                        loggerLog("warn", `[acp-loop] stalled-tail auto-retry failed round ${round}: ${retryFailureLabel(e, ctx)}`);
                     }
                 }
                 break;
@@ -1440,7 +1467,7 @@ export async function* runCompressLoop(
                     } catch {
                         // #1306: an empty/truncated arguments string is wire-loss-shaped, bad JSON is model-shaped — log the shape so the two are separable in logs.
                         // #1502: tail= alongside head= separates mid-string corruption from truncation; the raw string survives for the lenient parser.
-                        ctx.log(`[acp-loop] proxy tool ${call.name}: arguments not parseable JSON (len=${call.arguments.length}${call.arguments.length > 0 ? `, head=${safePrefix(call.arguments, 200)}, tail=${safeSuffix(call.arguments, 200)}` : ""}) — ${call.name === COMPRESS_TOOL_NAME ? "routing the raw string to the lenient parser" : "executing with {}"}; re-request replays a valid-JSON placeholder (#3661)`);
+                        ctx.log(`[acp-loop] proxy tool ${call.name}: arguments not parseable JSON (len=${call.arguments.length}${call.arguments.length > 0 ? `, head=${jsonBoundary(call.arguments[0])}, tail=${jsonBoundary(call.arguments.at(-1))}` : ""}) — ${call.name === COMPRESS_TOOL_NAME ? "routing the raw string to the lenient parser" : "executing with {}"}; re-request replays a valid-JSON placeholder (#3661)`);
                         rawArgs = call.arguments;
                         parsedArgs = {};
                     }
@@ -1677,8 +1704,8 @@ export async function* runCompressLoop(
                             ctx.log(`[acp-loop] round ${round}: re-request view refreshed to post-compress fold`);
                         }
                     } catch (err) {
-                        ctx.log(`[acp-loop] round ${round}: fold refresh failed (${String(err)}); keeping pre-compress view`);
-                        loggerLog("warn", `[acp-loop] fold refresh failed: ${String(err)}`);
+                        ctx.log(`[acp-loop] round ${round}: fold refresh failed; keeping pre-compress view`);
+                        loggerLog("warn", `[acp-loop] fold refresh failed`);
                     }
                 }
             }
@@ -1708,7 +1735,7 @@ export async function* runCompressLoop(
                     const partialReasoning = assistantReasoning.length;
                     const detail = streamError !== undefined ? `upstream stream error: ${streamError}` : "no completion event";
                     const msg = `upstream stream truncated (${detail}; round ${round}, ${partialText} text chars + ${partialReasoning} reasoning chars received)`;
-                    ctx.log(`[acp-loop] round ${round}: ${msg}`);
+                    ctx.log(`[acp-loop] round ${round}: upstream stream truncated (${partialText} text chars + ${partialReasoning} reasoning chars received)`);
                     yield adapter.emitError(msg);
                     return;
                 }
@@ -1855,8 +1882,8 @@ export async function* runCompressLoop(
                     degradedRetried = true;
                     const stripped = stripLoopThinking(coreMessages);
                     replaceMessages(coreMessages, stripped);
-                    ctx.log(`[acp-loop] round ${round}: re-request rejected (${e.status}: ${e.body.slice(0, 200)}); retrying without replayed thinking blocks`);
-                    loggerLog("warn", `[acp-loop] re-request rejected (${e.status}); retrying without thinking replay: ${e.body.slice(0, 200)}`);
+                    ctx.log(`[acp-loop] round ${round}: re-request rejected (${e.status}); retrying without replayed thinking blocks`);
+                    loggerLog("warn", `[acp-loop] re-request rejected (${e.status}); retrying without thinking replay`);
                     newBody = await buildLoopRequestBody();
                     respResult = await fetchUpstream(newBody);
                 }
@@ -1886,7 +1913,7 @@ export async function* runCompressLoop(
                             : absorbed ? "context work committed; " : "";
                         const msg = `${note}the follow-up request to the model failed (${TRANSPORT_FAILURE_LABELS[kind]}) before any response — your context is intact, resend your last message to continue`;
                         ctx.log(`[acp-loop] round ${round}: re-request transport failure (${kind}); ending turn in-band instead of throwing (#1453)`);
-                        loggerLog("error", `[acp-loop] re-request transport failure after ${round} round(s): ${formatUpstreamError(e, requestOptions.url, ctx.proxyUrl, ctx.skippedProxy)}`);
+                        loggerLog("error", `[acp-loop] re-request transport failure after ${round} round(s): ${kind}`);
                         yield adapter.emitError(msg);
                         return;
                     }
@@ -1913,8 +1940,8 @@ export async function* runCompressLoop(
                     dumpRejectedBody(e.status, ctx.session.id ?? "unknown", JSON.stringify(newBody));
                 }
                 const suffix = e.attempts > 1 ? ` after ${e.attempts} attempt(s)` : "";
-                ctx.log(`[acp-proxy: compress loop upstream error ${e.status}${suffix}: ${e.body.slice(0, 200)}]`);
-                loggerLog("error", `[acp-loop] upstream error ${e.status}${suffix}: ${e.body.slice(0, 200)}`);
+                ctx.log(`[acp-proxy: compress loop upstream error ${e.status}${suffix}]`);
+                loggerLog("error", `[acp-loop] upstream error ${e.status}${suffix}`);
                 yield adapter.emitError(`upstream error ${e.status}${suffix}: ${e.body.slice(0, 200)}`);
                 return;
             }

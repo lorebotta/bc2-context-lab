@@ -6,7 +6,7 @@ import { coreToResponsesWithToolImages as coreToResponses, patchResponsesInputWi
 import { buildVisibilityMarker } from "./core.js";
 import { hoistTrappedToolItems } from "../tool-pair-order.js";
 import { hashId, strippedResponseIdWarning } from "../util.js";
-import { composeStreamFilters, createBiliArtifactFilter, createIdentityStreamFilter, createMarkerLineFilter, createTagEchoFilter, stripResponsesText, containsBiliInternalText, containsMarkerLineText, containsRenderTagText, containsToolCallEmissionText, ACP_NAME_ALT, type TagEchoFilter } from "./tag-echo-filter.js";
+import { composeStreamFilters, createBiliArtifactFilter, createIdentityStreamFilter, createMarkerLineFilter, createTagEchoFilter, echoDiagnostic, stripResponsesText, containsBiliInternalText, containsMarkerLineText, containsRenderTagText, containsToolCallEmissionText, ACP_NAME_ALT, type TagEchoFilter } from "./tag-echo-filter.js";
 import { degenerateTurnWarning } from "../degenerate-turn.js";
 import { log as loggerLog } from "../logger.js";
 import { createSseFramer } from "../sse-util.js";
@@ -426,17 +426,17 @@ export function createResponsesAdapter(textProtocol?: boolean, projection?: Resp
                 composeStreamFilters(
                     createTagEchoFilter((snippet, duringDrain) => {
                         const what = duringDrain === true ? "held head dropped during drain" : "stripped model-emitted render tag";
-                        loggerLog("warn", `[tag-echo] ${what}: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                        loggerLog("warn", `[tag-echo] ${what}: ${echoDiagnostic(snippet, duringDrain)}`);
                     }, (snippet) => {
                         // #2190: residue audit — log-only, see plugin.ts twins.
-                        loggerLog("warn", `[tag-echo] filter released echo-residue-shaped bytes (#2190): ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                        loggerLog("warn", `[tag-echo] filter released echo-residue-shaped bytes (#2190): ${echoDiagnostic(snippet)}`);
                     }, absorbArmedLocal, shippedRequestText),
                     createMarkerLineFilter((snippet) => {
-                        loggerLog("warn", `[marker-echo] stripped model-emitted ACP confirmation marker: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                        loggerLog("warn", `[marker-echo] stripped model-emitted ACP confirmation marker: ${echoDiagnostic(snippet)}`);
                     }),
                 ),
                 createBiliArtifactFilter((snippet) => {
-                    loggerLog("warn", `[bili-artifact] stripped model-emitted internal artifact: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                    loggerLog("warn", `[bili-artifact] stripped model-emitted internal artifact: ${echoDiagnostic(snippet)}`);
                 }),
             );
             const tagFilter = makeFilter();

@@ -80,6 +80,8 @@ The [mixed response tests](engine/tests/bc2-responses-parts.test.ts) exercise a 
 
 The [diagnostic tests](engine/tests/bc2-responses-diagnostics.test.ts) look for synthetic private text in log messages before masking. They cover JSON tag filtering on all four formats, Responses tool calls and selected HTTP errors. Review any log before sharing it. These cases do not establish that every logging path is free of conversation data.
 
+The [streaming error tests](engine/tests/bc2-stream-diagnostics.test.ts) check that a client can still see the reason for a failed request while ordinary logs omit the rejected body and tool arguments. The [filter tests](engine/tests/bc2-echo-diagnostics.test.ts) cover Chat, Messages, Google, Responses and CommandCode. Logs retain lengths and may include a timestamp from an incomplete render tag. Explicit request dumps can contain private text.
+
 ### Large tool results
 
 When enabled, the engine can replace a large tool result with a reference. Calling `acp_retrieve` returns the original inline or gives the agent a file path for larger results. File exports use `retrieve/<snapshot>/<ref>.txt` under the [proxy state directory](engine/docs/lifecycle.md). Each snapshot name depends on the session ID, reference and content hash. These plaintext files are separate from the MCP note database. Closing a chat or deleting a project note leaves them in place. Keep the state directory local, private and protected by OS permissions, including Windows ACLs.

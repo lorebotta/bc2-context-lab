@@ -22,7 +22,7 @@ import { effectiveRulesEnabled, rulesEnabled } from "./rules-feature.js";
 import { executeProxyToolAsync } from "./loop/core.js";
 import type { ProxyToolResult } from "./proxy-tool-result.js";
 import { normalizeSseLineEndings, finalizeSseLineEndings } from "./sse-util.js";
-import { composeStreamFilters, containsBiliInternalText, containsEchoResidue, containsMarkerLineText, containsRenderTagText, containsToolCallEmissionText, containsToolCallXmlFragment, createBiliArtifactFilter, createIdentityStreamFilter, createMarkerLineFilter, createTagEchoFilter, isOrphanMarkupText, mayStartBiliInternal, mayStartDegenerateRenderTag, mayStartMarkerLine, mayStartRenderTag, mayStartToolCallEmission, stripAcpTags, stripAnthropicText, stripOpenaiChatText, stripResponsesText, type TagEchoFilter } from "./loop/tag-echo-filter.js";
+import { composeStreamFilters, containsBiliInternalText, containsEchoResidue, containsMarkerLineText, containsRenderTagText, containsToolCallEmissionText, containsToolCallXmlFragment, createBiliArtifactFilter, createIdentityStreamFilter, createMarkerLineFilter, createTagEchoFilter, echoDiagnostic, isOrphanMarkupText, mayStartBiliInternal, mayStartDegenerateRenderTag, mayStartMarkerLine, mayStartRenderTag, mayStartToolCallEmission, stripAcpTags, stripAnthropicText, stripOpenaiChatText, stripResponsesText, type TagEchoFilter } from "./loop/tag-echo-filter.js";
 import { log as loggerLog } from "./logger.js";
 import { scanModelOutputForPhantomAttachments } from "./phantom-attachment.js";
 import { ccrEnabled, ccrLoopConfig, contentStoreOf, retrieveToolName, takeRetrievalExport } from "./store.js";
@@ -3056,7 +3056,7 @@ export async function pipePluginChatWithStrip(
     const onTagDrop = (snippet: string, duringDrain?: boolean) => {
         sawStrippedEcho = true;
         const what = duringDrain === true ? "held head dropped during drain" : "stripped model-emitted render tag (plugin passthrough)";
-        loggerLog("warn", `${who}[tag-echo] ${what}: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+        loggerLog("warn", `${who}[tag-echo] ${what}: ${echoDiagnostic(snippet, duringDrain)}`);
     };
     // #6034 (option E): the answer ledger's markup flag is VERDICT-driven,
     // not "any drop arms it". A complete refs-only echo unit dies whole — it
@@ -3075,15 +3075,15 @@ export async function pipePluginChatWithStrip(
     // the leak is now observable instead of silent. Log-only; the bytes were
     // already decided by the state machine.
     const onResidueWarn = (snippet: string) => {
-        loggerLog("warn", `${who}[tag-echo] filter released echo-residue-shaped bytes (#2190): ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+        loggerLog("warn", `${who}[tag-echo] filter released echo-residue-shaped bytes (#2190): ${echoDiagnostic(snippet)}`);
     };
     const onMarkerDrop = (snippet: string) => {
         sawStrippedEcho = true;
-        loggerLog("warn", `${who}[marker-echo] stripped model-emitted ACP confirmation marker (plugin passthrough): ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+        loggerLog("warn", `${who}[marker-echo] stripped model-emitted ACP confirmation marker (plugin passthrough): ${echoDiagnostic(snippet)}`);
     };
     const onBiliDrop = (snippet: string) => {
         sawStrippedEcho = true;
-        loggerLog("warn", `${who}[bili-artifact] stripped model-emitted internal artifact (plugin passthrough): ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+        loggerLog("warn", `${who}[bili-artifact] stripped model-emitted internal artifact (plugin passthrough): ${echoDiagnostic(snippet)}`);
     };
     // One state machine per (field, block/choice index) — interleaved choices
     // or content blocks must not share partial-tag state. Tool-call arguments
@@ -3774,7 +3774,7 @@ export async function pipePluginChatWithStrip(
                         proseAcc += v;
                         // #2190: residue audit — bytes that bypassed the state
                         // machine must be observable, not silent.
-                        if (containsEchoResidue(v)) loggerLog("warn", `[tag-echo] fast path forwarded echo-residue-shaped bytes (#2190): ${v.slice(0, 80).replace(/\n/g, " ")}`);
+                        if (containsEchoResidue(v)) loggerLog("warn", `[tag-echo] fast path forwarded echo-residue-shaped bytes (#2190): ${echoDiagnostic(v)}`);
                     }
                     if (field === "content") {
                         visibleTextChars += v.length;
@@ -3957,7 +3957,7 @@ export async function pipePluginChatWithStrip(
                 appendReply(field, index, raw);
                 proseAcc += raw;
                 // #2190: residue audit — see the twin above.
-                if (containsEchoResidue(raw)) loggerLog("warn", `[tag-echo] fast path forwarded echo-residue-shaped bytes (#2190): ${raw.slice(0, 80).replace(/\n/g, " ")}`);
+                if (containsEchoResidue(raw)) loggerLog("warn", `[tag-echo] fast path forwarded echo-residue-shaped bytes (#2190): ${echoDiagnostic(raw)}`);
             }
             if (field === "text" && raw.length > 0) {
                 visibleTextChars += raw.length;
@@ -4075,7 +4075,7 @@ export async function pipePluginChatWithStrip(
                         appendReply(field, index, raw);
                         proseAcc += raw;
                         // #2190: residue audit — see the twin above.
-                        if (containsEchoResidue(raw)) loggerLog("warn", `[tag-echo] fast path forwarded echo-residue-shaped bytes (#2190): ${raw.slice(0, 80).replace(/\n/g, " ")}`);
+                        if (containsEchoResidue(raw)) loggerLog("warn", `[tag-echo] fast path forwarded echo-residue-shaped bytes (#2190): ${echoDiagnostic(raw)}`);
                     }
                     if (field === "text") {
                         visibleTextChars += raw.length;
@@ -4408,8 +4408,8 @@ export async function pipePluginJsonlWithStrip(
     const onStrip = (snippet: string, duringDrain?: boolean) => {
         const what = duringDrain === true ? "held head dropped during drain" : "stripped model-emitted render tag (commandcode plugin mode)";
         const head = duringDrain === true ? "held head dropped during drain" : "stripped model-emitted render tag";
-        loggerLog("warn", `[tag-echo] ${what}: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
-        log?.(`[tag-echo] ${head}: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+        loggerLog("warn", `[tag-echo] ${what}: ${echoDiagnostic(snippet, duringDrain)}`);
+        log?.(`[tag-echo] ${head}: ${echoDiagnostic(snippet, duringDrain)}`);
     };
     const textFilter = composeStreamFilters(createTagEchoFilter(onStrip), createMarkerLineFilter());
     const reasonFilter = composeStreamFilters(createTagEchoFilter(onStrip), createMarkerLineFilter());
@@ -4592,7 +4592,7 @@ function hadTextOtherThanTextFields(choices: unknown): boolean {
 // a leak is observable in the log instead of silent.
 function auditRawForward(rawEvent: string): void {
     if (containsEchoResidue(rawEvent)) {
-        loggerLog("warn", `[tag-echo] raw forward carried echo-residue-shaped bytes (#2190): ${rawEvent.slice(0, 80).replace(/\n/g, " ")}`);
+        loggerLog("warn", `[tag-echo] raw forward carried echo-residue-shaped bytes (#2190): ${echoDiagnostic(rawEvent)}`);
     }
 }
 
@@ -4734,20 +4734,20 @@ export async function pipePluginResponsesWithStrip(
     const who = session ? `[${session.id}] ` : "";
     const onTagDrop = (snippet: string, duringDrain?: boolean) => {
         const what = duringDrain === true ? "held head dropped during drain" : "stripped model-emitted render tag (plugin passthrough)";
-        loggerLog("warn", `${who}[tag-echo] ${what}: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+        loggerLog("warn", `${who}[tag-echo] ${what}: ${echoDiagnostic(snippet, duringDrain)}`);
     };
     // #2190: log-only residue audit — see the twin above.
     const onResidueWarn = (snippet: string) => {
-        loggerLog("warn", `${who}[tag-echo] filter released echo-residue-shaped bytes (#2190): ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+        loggerLog("warn", `${who}[tag-echo] filter released echo-residue-shaped bytes (#2190): ${echoDiagnostic(snippet)}`);
     };
     const onBiliDrop = (snippet: string) => {
-        loggerLog("warn", `${who}[bili-artifact] stripped model-emitted internal artifact (plugin passthrough): ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+        loggerLog("warn", `${who}[bili-artifact] stripped model-emitted internal artifact (plugin passthrough): ${echoDiagnostic(snippet)}`);
     };
     const tagFilter = composeStreamFilters(
         composeStreamFilters(
             createTagEchoFilter(onTagDrop, onResidueWarn, absorbInstructed, requestText),
             createMarkerLineFilter((snippet) => {
-                loggerLog("warn", `${who}[marker-echo] stripped model-emitted ACP confirmation marker (plugin passthrough): ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                loggerLog("warn", `${who}[marker-echo] stripped model-emitted ACP confirmation marker (plugin passthrough): ${echoDiagnostic(snippet)}`);
             }),
         ),
         createBiliArtifactFilter(onBiliDrop),
@@ -5391,7 +5391,7 @@ export async function pipePluginResponsesWithStrip(
                             answerProse += delta;
                             appendReplyDelta(ev, delta);
                             // #2190: residue audit — see the twin above.
-                            if (delta.length > 0 && containsEchoResidue(delta)) loggerLog("warn", `[tag-echo] fast path forwarded echo-residue-shaped bytes (#2190): ${delta.slice(0, 80).replace(/\n/g, " ")}`);
+                            if (delta.length > 0 && containsEchoResidue(delta)) loggerLog("warn", `[tag-echo] fast path forwarded echo-residue-shaped bytes (#2190): ${echoDiagnostic(delta)}`);
                             await write(rawEvent + "\n\n");
                             continue;
                         }

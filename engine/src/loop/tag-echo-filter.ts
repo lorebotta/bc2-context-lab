@@ -1,6 +1,15 @@
 import { parseChainCheckpoint, TAG_OPEN } from "../chain-checkpoint.js";
 import { CODEX_FORGED_HANDOFF_HEADER, FORGED_SUMMARY_HEADER } from "../codex-compact.js";
 
+// #5192 correlates dropped render heads by timestamp. Never log the full
+// tag, a free-form attribute, an unterminated body, or raw forwarded text.
+export function echoDiagnostic(snippet: string, duringDrain = false): string {
+    const time = duringDrain && snippet.length <= 80
+        ? /^\x3cacp tokens="\d+" type="text" time="(\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]) (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d)"$/.exec(snippet)?.[1]
+        : undefined;
+    return "len=" + snippet.length + (time ? " time=" + time : "");
+}
+
 // Streaming-safe stripper for model-emitted literal ACP render tags (#206).
 // Compressed history is rendered to the model as render tags; models sometimes
 // imitate them in visible output ("tag echo"), the client replays the echoed

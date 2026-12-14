@@ -6,7 +6,7 @@
 
 import { createOpenaiAdapter } from "./adapter-openai.js";
 import { buildVisibilityMarker } from "./core.js";
-import { composeStreamFilters, createMarkerLineFilter, createTagEchoFilter } from "./tag-echo-filter.js";
+import { composeStreamFilters, createMarkerLineFilter, createTagEchoFilter, echoDiagnostic } from "./tag-echo-filter.js";
 import { degenerateTurnWarning } from "../degenerate-turn.js";
 import { log as loggerLog } from "../logger.js";
 
@@ -83,7 +83,7 @@ export function createCommandcodeAdapter(
             void round;
             const tagFilter = composeStreamFilters(createTagEchoFilter((snippet, duringDrain) => {
                 const what = duringDrain === true ? "held head dropped during drain" : "stripped model-emitted render tag (commandcode proxy mode)";
-                loggerLog("warn", `[tag-echo] ${what}: ${snippet.slice(0, 80).replace(/\n/g, " ")}`);
+                loggerLog("warn", `[tag-echo] ${what}: ${echoDiagnostic(snippet, duringDrain)}`);
             }), createMarkerLineFilter());
             let sawReasoning = false;
             let sawRealToolCall = false;
