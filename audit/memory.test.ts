@@ -60,9 +60,12 @@ async function session(options: ReturnType<typeof project>, write: boolean, work
     try {
         await rpc("initialize", { protocolVersion: "2025-06-18", clientInfo: { name: "test", version: "1" }, capabilities: {} });
         await rpc("notifications/initialized", {}, true);
-        const tools = (await rpc("tools/list")).result.tools.map((t: {name: string}) => t.name);
+        const manifest = (await rpc("tools/list")).result.tools;
+        const tools = manifest.map((t: {name: string}) => t.name);
+        assert.match(manifest.find((t: {name: string}) => t.name === "bc2_search").description, /project notes.*across chats/i);
         assert.equal(tools.includes("bc2_remember"), write);
         assert.equal(tools.includes("bc2_forget"), false);
+        assert.equal(tools.includes("bc2_replace"), false);
         await work(async (name: string, args = {}) => {
             const r = await rpc("tools/call", { name, arguments: args });
             return r.error ?? JSON.parse(r.result.content[0].text);
@@ -244,7 +247,90 @@ test("changing a project alias revokes its client without revoking a direct conn
     assert.deepEqual(p.writer.list().map(n => n.id), [initial.id]);
 });
 
-for (const action of ["forget", "modify", "cancel", "append"] as const) {
+test("replacing a project note retires old citations and cannot change the active scope", async t => {
+    const p = isolatedProject();
+    const r = p.reader();
+    const client = await connect(r);
+    t.after(() => { client.close(); r.close(); p.restore(); });
+    const first = p.writer.remember("Glacier meet on Tuesday");
+    const query = "Glacier";
+    const [old] = (await client.call("bc2_search", { query })).value;
+    const replacement = "Glacier meet on Wednesday";
+    assert.throws(() => r.replace(first.id, replacement), /SCOPE_DENIED/);
+    const next = p.writer.replace(first.id, replacement);
+    assert.notEqual(next.id, first.id);
+    assert.equal(next.revision, first.revision + 2);
+    assert.equal(next.verified, false);
+    assert.throws(() => p.writer.replace(first.id, "obsolete edit"), /SOURCE_GONE/);
+    assert.equal((await client.call("bc2_load", { ref: old.ref, revision: old.revision })).code, "STALE_REVISION");
+    assert.equal((await client.call("bc2_load", { ref: old.ref })).code, "SOURCE_GONE");
+    const [hit] = (await client.call("bc2_search", { query })).value;
+    assert.equal(hit.revision, next.revision);
+    assert.equal((await client.call("bc2_load", { ref: hit.ref })).value.text, replacement);
+    const another = p.reader();
+    try { assert.deepEqual(another.list().map(n => n.body), [replacement]); }
+    finally { another.close(); }
+    const db = new DatabaseSync(p.file, { readOnly: true });
+    try {
+        assert.deepEqual(db.prepare("SELECT body FROM events ORDER BY seq").all().map(row => row.body),
+            [null, null, replacement]);
+    } finally { db.close(); }
+});
+
+test("invalid or interrupted corrections preserve both the old note and its revision", t => {
+    const p = isolatedProject();
+    t.after(() => p.restore());
+    const first = p.writer.remember("Glacier decision");
+    const other = p.writer.remember("Another note");
+    const before = p.writer.list();
+    assert.equal(p.writer.replace(first.id, "Glacier decision").duplicate, true);
+    assert.throws(() => p.writer.replace(first.id, "Another note"), /DUPLICATE_NOTE/);
+    assert.throws(() => p.writer.replace(first.id, ""), /SCOPE_DENIED/);
+    assert.throws(() => p.writer.replace(first.id, "Bearer syntheticFixture"), /SCOPE_DENIED/);
+    assert.throws(() => p.writer.replace(first.id, "x".repeat(2049)), /BUDGET_EXCEEDED/);
+    const db = new DatabaseSync(p.file);
+    try {
+        db.exec("CREATE TRIGGER reject_update BEFORE INSERT ON events WHEN NEW.removed=0 BEGIN SELECT RAISE(ABORT,'fixture'); END");
+        assert.throws(() => p.writer.replace(first.id, "Glacier update"), /fixture/);
+        assert.deepEqual(p.writer.list(), before);
+        assert.equal(db.prepare("SELECT max(seq) AS rev FROM events").get()!.rev, other.revision);
+        db.exec("DROP TRIGGER reject_update");
+        assert.equal(p.writer.replace(first.id, "Glacier update").revision, other.revision + 2);
+    } finally { db.close(); }
+});
+
+test("replacement needs an explicit ID, confirmation and an interactive terminal", () => {
+    const p = project();
+    const store = spawnSync(process.execPath, [script, "status"], { cwd: p.cwd, env: p.env, encoding: "utf8" });
+    assert.equal(store.status, 0);
+    const id = "b9c9b665-b165-4d12-8b57-761b59868dd5";
+    for (const [args, status] of [
+        [[], 2], [[id], 2], [["bad", "--confirm"], 2], [[id, "--confirm", "--write"], 2],
+        [[id, "--confirm"], 1],
+    ] as const) {
+        const run = spawnSync(process.execPath, [script, "replace", ...args], {
+            cwd: p.cwd, env: p.env, encoding: "utf8", input: "PRIVATE text\n", timeout: 5000, windowsHide: true,
+        });
+        assert.equal(run.status, status);
+        assert.doesNotMatch(run.stdout + run.stderr, /PRIVATE/);
+    }
+});
+
+test("a full project can correct a note without consuming the last deletion slot", t => {
+    const p = isolatedProject();
+    t.after(() => p.restore());
+    const first = p.writer.remember("Glacier 0");
+    for (let i = 1; i < 512; i++) p.writer.remember("Glacier " + i);
+    assert.throws(() => p.writer.remember("new entry"), /BUDGET_EXCEEDED/);
+    const next = p.writer.replace(first.id, "Glacier corrected");
+    assert.equal(next.revision, 514);
+    assert.equal(p.writer.list().length, 512);
+    assert.throws(() => p.writer.remember("new entry"), /BUDGET_EXCEEDED/);
+    p.writer.forget(next.id);
+    assert.equal(p.writer.remember("new entry").revision, 516);
+});
+
+for (const action of ["forget", "modify", "cancel", "append", "correct"] as const) {
     test("active project reads recheck before delivery on " + action, async t => {
         const p = isolatedProject();
         const r = p.reader();
@@ -260,6 +346,7 @@ for (const action of ["forget", "modify", "cancel", "append"] as const) {
             reader.call("bc2_search", { query }),
         ];
         if (action === "forget") p.writer.forget(note.id);
+        if (action === "correct") p.writer.replace(note.id, "Glacier new decision");
         if (action === "append") p.writer.remember("Glacier update");
         if (action === "modify") {
             const external = new DatabaseSync(p.file);
@@ -280,6 +367,10 @@ for (const action of ["forget", "modify", "cancel", "append"] as const) {
         }
         const next = await reader.call("bc2_search", { query });
         if (action === "forget") assert.equal(next.code, "NO_MATCH");
+        if (action === "correct") {
+            assert.equal(next.value.length, 1);
+            assert.notEqual(next.value[0].ref, ref);
+        }
         if (action === "modify") assert.equal(next.code, "INTEGRITY_ERROR");
         if (action === "append") assert.equal(next.value.length, 2);
         if (action === "cancel") assert.equal(next.value[0].ref, ref);

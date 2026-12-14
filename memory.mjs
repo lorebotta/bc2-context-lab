@@ -10,7 +10,7 @@ function usage() {
     console.error("node memory.mjs codex|claude|config|--stdio [--project ABSOLUTE_DIRECTORY] [--write]");
     console.error("node memory.mjs codex|claude --compress [--project ABSOLUTE_DIRECTORY] [--write] [-- CLIENT_ARGS...]");
     console.error("node memory.mjs list|status|remember [--project ABSOLUTE_DIRECTORY]");
-    console.error("node memory.mjs forget ID --confirm [--project ABSOLUTE_DIRECTORY]");
+    console.error("node memory.mjs forget|replace ID --confirm [--project ABSOLUTE_DIRECTORY]");
     process.exitCode = 2;
 }
 
@@ -67,8 +67,9 @@ async function main([command, ...args]) {
         args.splice(position, 2);
     }
     const write = args.length === 1 && args[0] === "--write";
-    const remove = command === "forget" && args.length === 2 && /^[a-f0-9-]{36}$/.test(args[0]) && args[1] === "--confirm";
-    if (!remove && (args.length && !write || !["codex", "claude", "config", "--stdio", "list", "status", "remember"].includes(command) ||
+    const confirmed = (command === "forget" || command === "replace") && args.length === 2 &&
+        /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(args[0]) && args[1] === "--confirm";
+    if (!confirmed && (args.length && !write || !["codex", "claude", "config", "--stdio", "list", "status", "remember"].includes(command) ||
         write && ["list", "status", "remember"].includes(command))) return usage();
     if (command === "config") {
         const server = { command: process.execPath, args: [fileURLToPath(import.meta.url), "--stdio", "--project", cwd,
@@ -88,17 +89,23 @@ async function main([command, ...args]) {
         process.exitCode = result.status ?? 1;
         return;
     }
-    const store = projectMemory(cwd, write || remove || command === "remember");
+    const prompt = command === "remember" || command === "replace";
+    if (prompt && !process.stdin.isTTY) {
+        console.error("Use an interactive terminal to enter the note.");
+        process.exitCode = 1;
+        return;
+    }
+    const store = projectMemory(cwd, write || confirmed || command === "remember");
     try {
         if (command === "--stdio") await store.connect().serve(process.stdin, process.stdout);
-        else if (command === "remember") {
-            if (!process.stdin.isTTY) throw new Error();
+        else if (prompt) {
             const input = createInterface({ input: process.stdin, output: process.stdout });
             try {
-                const text = await input.question("One project note, no sensitive data > ");
-                console.log(JSON.stringify(store.remember(text)));
+                const replace = command === "replace";
+                const text = await input.question(replace ? "Replacement note, no sensitive data > " : "One project note, no sensitive data > ");
+                console.log(JSON.stringify(replace ? store.replace(args[0], text) : store.remember(text)));
             } finally { input.close(); }
-        } else if (remove) {
+        } else if (command === "forget") {
             store.forget(args[0]);
             console.log("Removed from this project. Client histories and backups are separate.");
         } else {
@@ -109,7 +116,13 @@ async function main([command, ...args]) {
 }
 try {
     await main(process.argv.slice(2));
-} catch {
-    console.error("BC2 unavailable. Check client installation, project, permissions and database integrity.");
+} catch (error) {
+    if (error instanceof Error && error.message === "DUPLICATE_NOTE")
+        console.error("Another note already contains this text. Both notes are unchanged.");
+    else if (error?.code === "SOURCE_GONE")
+        console.error("Note not found. Check the project and run list to get the current ID.");
+    else if (error?.code === "BUDGET_EXCEEDED")
+        console.error("Check the note size and project capacity.");
+    else console.error("BC2 unavailable. Check client installation, project, permissions and database integrity.");
     process.exitCode = 1;
 }

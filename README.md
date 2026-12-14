@@ -129,10 +129,17 @@ From the target directory use the absolute path to `memory.mjs`, or add the same
 node memory.mjs remember
 node memory.mjs status
 node memory.mjs list
+node memory.mjs replace NOTE_ID --confirm
 node memory.mjs forget NOTE_ID --confirm
 ```
 
-`remember` reads one line from an interactive terminal. `list` displays private note contents, IDs and timestamps. Check the ID before confirming removal. The agent has no deletion tool. Deletion clears the local note body and preserves a hash and deletion receipt. Client histories, backups and previously sent text remain separate. Moving the project can change its identity. If the project directory is replaced, or the memory server detects a change to the archive's identity or permissions, it refuses further requests. Check the directory and restart the client. Memory stays bound to the project selected at launch. Restart with the correct `--project` before switching workspaces.
+`list` displays private note contents, IDs and timestamps. Check the ID before confirming a change. Both `remember` and `replace` ask for one line in the terminal.
+
+**When a decision changes**, run `replace` with the old ID. A successful correction retires the old note and saves the new one under a fresh ID in the same transaction. Search again to refresh citations. If the new text matches the old note, nothing changes. If it matches a different note, the command refuses the change.
+
+`forget` removes a note. Replacement and removal clear the old body in the active archive and retain a hash and deletion receipt. The agent has no MCP tool for either operation. Client histories, backups and previously sent text remain separate.
+
+Moving the project can change its identity. If the project directory is replaced, or the memory server detects a change to the archive's identity or permissions, it refuses further requests. Check the directory and restart the client. Memory stays bound to the project selected at launch. Restart with the correct `--project` before switching workspaces.
 
 The private directory `~/.bc2-context-lab` holds an **unencrypted** SQLite file per project. Protect the OS account and directory permissions. Do not share that directory or put it under version control. Limits are 512 active notes, 2,048 UTF-16 code units and 4,096 UTF-8 bytes per note, and 8,192 journal events. The search index lives in memory. The pack counter prices bytes and does not predict the final provider bill.
 

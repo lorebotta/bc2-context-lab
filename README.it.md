@@ -121,16 +121,21 @@ node memory.mjs config --project "C:\Progetti\MiaApp"
 
 Il comando stampa la configurazione per il server locale stdio. Aggiungi `--write` per consentire il salvataggio. Copia la voce nella configurazione locale del tuo agente. Non pubblicarla con i tuoi percorsi.
 
-### Controllare ed eliminare le note
+### Controllare, correggere ed eliminare le note
 
 ```powershell
 node memory.mjs remember --project "C:\Progetti\MiaApp"
 node memory.mjs status --project "C:\Progetti\MiaApp"
 node memory.mjs list --project "C:\Progetti\MiaApp"
+node memory.mjs replace ID_NOTA --confirm --project "C:\Progetti\MiaApp"
 node memory.mjs forget ID_NOTA --confirm --project "C:\Progetti\MiaApp"
 ```
 
-Il primo comando chiede una riga di testo nel terminale. `list` mostra contenuti privati, data e ID. Controlla l'ID prima di cancellare. `forget` elimina il corpo della nota nell'archivio attivo e conserva un hash e la registrazione della cancellazione. Cronologia dei client, copie di sicurezza e contenuti già trasmessi restano separati. L'agente non ha uno strumento MCP per cancellare.
+`list` mostra contenuti privati, data e ID. Controlla l'ID prima di confermare una modifica. Sia `remember` sia `replace` chiedono una riga di testo nel terminale.
+
+**Quando cambia una decisione**, usa `replace` con il vecchio ID. La correzione ritira la nota precedente e salva quella nuova con un altro ID nella stessa transazione. Ripeti la ricerca per aggiornare le citazioni. Se il testo è identico resta tutto invariato. Se coincide con un'altra nota, il comando rifiuta la sostituzione.
+
+`forget` elimina una nota. Sia la sostituzione sia la cancellazione rimuovono il vecchio testo dall'archivio attivo e conservano un hash e la ricevuta della cancellazione. L’agente non dispone di strumenti MCP per queste operazioni. Cronologia dei client, copie di sicurezza e contenuti già trasmessi restano separati.
 
 I dati sono in SQLite **senza cifratura** nella cartella `.bc2-context-lab` del tuo profilo utente, separati per directory del progetto. Proteggi i permessi del profilo. Spostare un progetto può cambiarne l'identità. Se il server rileva che la cartella è stata sostituita o che l’archivio ha cambiato identità o perso i permessi richiesti, rifiuta le richieste successive. Controlla la cartella e riavvia il client. La memoria resta associata al progetto scelto all'avvio. Prima di cambiare spazio di lavoro riavvia con il percorso corretto in `--project`. Evita segreti, credenziali e dati personali. Il filtro dei segreti è parziale. Limiti attuali per progetto di 512 note attive e 8.192 eventi. Ogni nota accetta al massimo 2.048 unità UTF-16 e 4.096 byte UTF-8. Il conteggio di `bc2_pack` usa i byte come stima locale.
 

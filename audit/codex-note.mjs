@@ -43,7 +43,7 @@ function reply(res, item, id) {
   res.end("data: [DONE]\n\n");
 }
 
-export async function codexNote({ cwd, home, env, note, write }) {
+export async function codexNote({ cwd, home, env, note, write, readRevision = 1 }) {
   let calls = 0,
     verified = false,
     failed = false;
@@ -93,7 +93,7 @@ export async function codexNote({ cwd, home, env, note, write }) {
           } else if (prev.name === "bc2_search") {
             assert.equal(value.length, 1);
             const [{ ref, revision, sha256 }] = value;
-            assert.ok(revision === 1 && sha256 === hash && /^[a-f0-9]{64}$/.test(ref));
+            assert.ok(revision === readRevision && sha256 === hash && /^[a-f0-9]{64}$/.test(ref));
             steps.push({ server: "bc2_memory", name: "bc2_load", args: { ref, revision } });
           } else {
             assert.equal(prev.name, "bc2_load");

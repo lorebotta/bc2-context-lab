@@ -113,7 +113,7 @@ export function projectMemory(folder: string, writable: boolean) {
         assertOpen();
         if (rev !== Number(revision.get()!.rev) || epoch !== version()) fail("STALE_REVISION");
     }
-    const link = (prior: string, n: Note, removed: number) =>
+    const link = (prior: string, n: Omit<Note, "body">, removed: number) =>
         hash(JSON.stringify([scope, prior, n.seq, n.id, n.stamp, n.digest, removed]));
     // Private synchronous snapshot. MCP checks paths at dispatch and delivery.
     // Direct list and mutation callers bracket their own operations below.
@@ -142,41 +142,52 @@ export function projectMemory(folder: string, writable: boolean) {
         }
         return { prior, rev, notes };
     }
-    function change(input: { text: string } | { remove: string }, signal?: AbortSignal) {
+    function change(input: { text: string } | { remove: string } | { remove: string; text: string }, signal?: AbortSignal) {
         check();
         if (!writable || signal?.aborted) fail("SCOPE_DENIED");
         if ("text" in input) screened(input.text);
         db.exec("BEGIN IMMEDIATE");
         try {
             const { notes, rev, prior } = snapshot();
-            let note: Note;
-            const seq = rev + 1, stamp = Date.now();
+            const old = "remove" in input ? notes.get(input.remove) : undefined;
+            if ("remove" in input && !old) fail("SOURCE_GONE");
+            let addition: { text: string; digest: string } | undefined;
             if ("text" in input) {
                 const digest = hash(input.text);
                 const known = [...notes.values()].find(n => n.digest === digest && n.body === input.text);
                 if (known) {
+                    if (old && known.id !== old.id) throw new Error("DUPLICATE_NOTE");
                     check();
                     db.exec("COMMIT");
                     return { id: known.id, revision: rev, verified: false, duplicate: true };
                 }
-                if (notes.size >= MAX_NOTES || rev + notes.size + 2 > MAX_EVENTS) fail("BUDGET_EXCEEDED");
-                note = { id: randomUUID(), seq, stamp, body: input.text, digest };
-            } else {
-                const old = notes.get(input.remove);
-                if (!old) fail("SOURCE_GONE");
+                // Reserve one future deletion per active note. A correction adds
+                // two events but leaves the number of active notes unchanged.
+                if ((!old && notes.size >= MAX_NOTES) || rev + notes.size + 2 > MAX_EVENTS) fail("BUDGET_EXCEEDED");
+                addition = { text: input.text, digest };
+            }
+            const insert = db.prepare("INSERT INTO events VALUES(?,?,?,?,?,?,?)");
+            const stamp = Date.now();
+            let seq = rev, head = prior;
+            function append(id: string, digest: string, body: string | null) {
+                if (signal?.aborted) fail("CANCELLED");
+                const removed = Number(body === null);
+                const note = { id, seq: ++seq, stamp, digest };
+                head = link(head, note, removed);
+                if (insert.run(seq, id, stamp, digest, head, removed, body).changes !== 1) fail("INTEGRITY_ERROR");
+                return id;
+            }
+            if (old) {
                 if (db.prepare("UPDATE events SET body=NULL WHERE seq=? AND body IS NOT NULL").run(old.seq).changes !== 1)
                     fail("INTEGRITY_ERROR");
-                note = { ...old, stamp, seq };
+                append(old.id, old.digest, null);
             }
-            const removed = Number("remove" in input);
-            if (signal?.aborted) fail("CANCELLED");
-            const result = db.prepare("INSERT INTO events VALUES(?,?,?,?,?,?,?)")
-                .run(seq, note.id, stamp, note.digest, link(prior, note, removed), removed, removed ? null : note.body);
-            if (result.changes !== 1) fail("INTEGRITY_ERROR");
+            const id = addition ? append(randomUUID(), addition.digest, addition.text) : old?.id;
+            if (!id) fail("INTEGRITY_ERROR");
             check();
             discard();
             db.exec("COMMIT");
-            return { id: note.id, revision: seq, verified: false, duplicate: false };
+            return { id, revision: seq, verified: false, duplicate: false };
         } catch (error) {
             db.exec("ROLLBACK");
             throw error;
@@ -309,8 +320,9 @@ export function projectMemory(folder: string, writable: boolean) {
             return result;
         },
         remember: (text: string) => change({ text }),
+        replace: (remove: string, text: string) => change({ remove, text }),
         forget: (remove: string) => change({ remove }),
-        connect: () => readSession(port, true, check, signals, () => {}),
+        connect: () => readSession(port, true, check, signals, () => {}, "project"),
         close() { closed = true; discard(); db.close(); },
     };
 }

@@ -9,7 +9,7 @@ These results cover specific paths. They do not measure the effect on a particul
 | Clean clone, locked engine setup and build | Passed with Node 26.13.1 on Windows x64 | Root `npm run setup:engine` with a populated offline npm cache. Proxy, kernel, Pi subagents and declarations built. |
 | TypeScript strict | Passed in root and engine | Separate packages. Root development dependencies are optional for users of the memory server. |
 | Proxy logs | [124 passed on Ubuntu, 122 on Windows](https://github.com/lorebotta/bc2-context-lab/actions/runs/49215916973) per Node version, two Unix permission tests skipped on Windows | [Delivery checks](engine/tests/bc2-log-delivery.test.ts) cover failed opens and session tags. [The proxy test](engine/tests/web-logs-view.test.ts) checks that the startup line omits the private log path. Logs can still contain project data. Review them before sharing. |
-| Project memory, CLI and stdio | 16/16 on Node 24.24.0 and 26.13.1 | Process restart, separate directories, deletion, concurrent reads, cancellation, external SQLite edits, idle index reuse, rejected routes, linked storage and project replacement during a request. |
+| Project memory, CLI and stdio | 21/21 on Node 24.24.0 and 26.13.1 | Process restart, separate directories, deletion, correction at capacity, rollback after an interrupted replacement, concurrent reads, cancellation, external SQLite edits, idle index reuse, rejected routes, linked storage and project replacement during a request. |
 | Codex → Claude Code and Claude Code → Codex | Exact note recovered in both directions on both Node versions | Installed clients, two separate processes, a read-only recipient, native MCP tools and a local proxy with simulated Responses and Messages endpoints. Codex also called `acp_status`. |
 | Codex CLI 0.171.0 | Five memory tools discovered, note appended, searched, loaded and verified | App server and ephemeral thread. No model turn. |
 | Claude Code 2.1.329 | Five tools discovered. One client saved a random note and a second read-only client recovered the exact text. | Isolated profiles and a local simulated Messages provider. |
@@ -23,7 +23,7 @@ These results cover specific paths. They do not measure the effect on a particul
 
 ## Reproduce
 
-From the repository root, `npm test` runs the sixteen offline tests without installing dependencies. For the native client checks use `npm run check:clients`. The latter requires both CLIs and starts them under temporary profiles with synthetic credentials and disabled provider endpoints. Temporary test directories may remain. This is not OS-level network isolation.
+From the repository root, `npm test` runs the offline memory and retrieval tests without installing dependencies. For the native client checks use `npm run check:clients`. The latter requires both CLIs and starts them under temporary profiles with synthetic credentials and disabled provider endpoints. Temporary test directories may remain. This is not OS-level network isolation.
 
 To exercise the full Claude Code memory loop separately, run `node audit/verify-claude-mcp.mjs` with the CLI installed. It starts a temporary local provider on 127.0.0.1 and supplies synthetic credentials. Only the memory tools needed for the test are allowed. The first process saves a randomized note. The second searches and retrieves it without write access. The fixture controls the tool choices, so this measures integration and persistence. A real model may make different choices.
 
@@ -37,6 +37,8 @@ node --import ./engine/audit/preload-local.mjs audit/project-scale.ts
 ```
 
 The first two checks run Codex → Claude Code and Claude Code → Codex. The third uses two Claude Code sessions. Each uses the combined launcher. The fixture scripts the model replies, checks the tool list and verifies the recovered text. The Codex harness checks each request against the expected tool and exact synthetic arguments before accepting it for that call. No global client settings change. These short conversations exercise routing and memory. They do not measure summarization accuracy or force a context overflow.
+
+Add `--correct` to either `--handoff` or `--reverse` to replace the saved note between clients. The fixture edits its own temporary archive through the local writer. The read-only client must retrieve the exact replacement at revision 3. The [memory tests](audit/memory.test.ts) also check that the old reference expires and that a failed correction leaves both the previous content and the revision intact.
 
 The combined launcher uses native MCP for both clients. It requires a provider that accepts the client's tool format, including Codex namespaces. It rejects `BILI_LAUNCHER_PLUGIN=0` and Codex direct URL mode. Use separate proxy ports if pinning `ACP_PORT` across clients.
 

@@ -3,12 +3,13 @@ import { randomUUID } from "node:crypto";
 import { mkdtempSync, mkdirSync } from "node:fs";
 import { once } from "node:events";
 import { spawn } from "node:child_process";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { clientCommand } from "../prova-bc2.mjs";
 import { codexNote } from "./codex-note.mjs";
+import { projectMemory } from "../src/project-memory.ts";
 // Opt-in check for an installed Claude Code CLI. Use isolated temporary state.
 const home = mkdtempSync(join(tmpdir(), "bc2-claude-")),
   cwd = join(home, "project");
@@ -19,8 +20,10 @@ const env = Object.fromEntries(
   ),
 );
 const dead = "http://127.0.0.1:1",
-  name = (t) => "mcp__bc2_memory__bc2_" + t,
-  note = "Tramontana " + randomUUID();
+  name = (t) => "mcp__bc2_memory__bc2_" + t;
+let note = "Tramontana " + randomUUID();
+const correct = process.argv.includes("--correct");
+const readRevision = correct ? 3 : 1;
 const handoff = process.argv.includes("--handoff");
 const reverse = process.argv.includes("--reverse");
 assert.ok(!(handoff && reverse));
@@ -78,7 +81,7 @@ const server = createServer(async (req, res) => {
         tool = "load";
         assert.equal(result.value.length, 1);
         const [{ ref, revision }] = result.value;
-        assert.equal(revision, 1);
+        assert.equal(revision, readRevision);
         args = { ref, revision };
       } else verified = result.value.authority === "data" && result.value.text === note;
     }
@@ -176,11 +179,32 @@ if (combined) {
     TMP: home,
   });
 }
+function correctFixture() {
+  const previous = { HOME: process.env.HOME, USERPROFILE: process.env.USERPROFILE };
+  process.env.HOME = process.env.USERPROFILE = home;
+  try {
+    assert.equal(homedir(), home);
+    const writer = projectMemory(cwd, true);
+    try {
+      const notes = writer.list();
+      assert.ok(notes.length === 1 && notes[0].body === note);
+      note = "Tramontana correction " + randomUUID();
+      const result = writer.replace(notes[0].id, note);
+      assert.ok(result.revision === readRevision && result.id !== notes[0].id);
+    } finally { writer.close(); }
+  } finally {
+    for (const [k, v] of Object.entries(previous)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
+}
 try {
   for (write of [true, false]) {
+    if (!write && correct) correctFixture();
     if (combined) env.ACP_PORT = await freshPort();
     if ((write && handoff) || (!write && reverse)) {
-      await codexNote({ cwd, home, env, note, write });
+      await codexNote({ cwd, home, env, note, write, readRevision });
       if (write) saved = true;
       else verified = true;
       continue;
@@ -226,7 +250,7 @@ try {
     assert.ok(!error && saved && (write || verified));
   }
   assert.ok(saved && verified && !error);
-  console.log("Exact cross-session note verified.", { combined, handoff, reverse });
+  console.log("Exact cross-session note verified.", { combined, handoff, reverse, readRevision });
 } finally {
   server.closeAllConnections();
   server.close();
