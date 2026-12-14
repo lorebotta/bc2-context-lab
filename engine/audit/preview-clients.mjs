@@ -6,8 +6,31 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { clientCommand } from "../prova-bc2.mjs";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 
 const expected = ["bc2_load", "bc2_pack", "bc2_search", "bc2_status"];
+function verifyNote(receipt, page) {
+    assert.equal(page.authority, "data");
+    assert.match(page.text, /Girasole.*17:40.*[0-9a-f]{10}\./);
+    assert.equal(createHash("sha256").update(page.text).digest("hex"), receipt.sha256);
+}
+async function codexRead(call, cwd) {
+    const { thread } = await call(20, "thread/start", { cwd, ephemeral: true, sandbox: "read-only" });
+    const invoke = async (id, tool, args) => {
+        const answer = await call(id, "mcpServer/tool/call", {
+            threadId: thread.id, server: "bc2_demo", tool, arguments: args,
+        });
+        assert.ok(!answer.isError);
+        const result = JSON.parse(answer.content[0].text);
+        assert.equal(result.ok, true);
+        return result.value;
+    };
+    const [hit] = await invoke(21, "bc2_search", { query: "Girasole" });
+    const page = await invoke(22, "bc2_load", { ref: hit.ref, revision: hit.revision });
+    verifyNote(hit, page);
+    console.log("codex: search, load, digest OK");
+}
 async function check(client) {
     const [command, flags] = clientCommand(client);
     const home = mkdtempSync(join(tmpdir(), "bc2 client test "));
@@ -56,7 +79,10 @@ async function check(client) {
             const server = (codex ? answer.data : answer.mcpServers)?.find(s => s.name === "bc2_demo");
             const names = Array.isArray(server?.tools) ? server.tools.map(tool => tool.name) : Object.keys(server?.tools ?? {});
             console.log(JSON.stringify({ client, status: server?.status, tools: names }));
-            if (names.length === expected.length && expected.every(name => names.includes(name))) return;
+            if (names.length === expected.length && expected.every(name => names.includes(name))) {
+                if (codex && process.argv.includes("--roundtrip")) await codexRead(call, home);
+                return;
+            }
             await new Promise(resolve => setTimeout(resolve, 400));
         }
         throw new Error(client + " missing tools");

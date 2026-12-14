@@ -17,6 +17,8 @@ import { MAX_LOOP_ROUNDS } from "./loop/index.js";
 import { stripResponsesText } from "./loop/tag-echo-filter.js";
 import { fetchWithRetry, UpstreamHttpError } from "./fetch-util.js";
 import { proxyDispatcher } from "./upstream-proxy.js";
+import { proxyReceipt } from "./stream-responses.js";
+import type { ProxyToolCtx } from "./decompress-shared.js";
 
 interface CompressLoopResponsesCtx {
     signal?: AbortSignal;
@@ -138,6 +140,10 @@ async function surfaceProxyJson(
     ctx: CompressLoopResponsesCtx,
 ): Promise<Record<string, unknown>> {
     const markers: string[] = [];
+    const ranges: string[] = [];
+    const terminal: CompressLoopResponsesCtx & ProxyToolCtx = {
+        ...ctx, inlineRange: text => ranges.push(JSON.stringify({ type: "untrusted_range", text })),
+    };
     for (const call of proxyCalls) {
         ctx.signal?.throwIfAborted();
         const mutating = MUTATING_PROXY_TOOLS.has(call.name);
@@ -146,23 +152,23 @@ async function surfaceProxyJson(
         try {
             const execute = () => {
                 ctx.signal?.throwIfAborted();
-                return executeProxyToolAsync(call.name, args, ctx, call.callId, rawArgs, ctx.signal);
+                return executeProxyToolAsync(call.name, args, terminal, call.callId, rawArgs, ctx.signal);
             };
             const toolResult = mutating ? await runLocked(ctx, execute) : await execute();
             ctx.signal?.throwIfAborted();
             result = toolResult.text;
             ctx.log(`[acp-proxy: responses JSON ${call.name}${mutating ? "" : " (read-only)"} completed (len=${result.length})]`);
-        } catch (e) {
+        } catch {
             ctx.signal?.throwIfAborted();
-            result = `\u274c [ACP] ${call.name} FAILED: ${String(e)}`;
+            result = `\u274c [ACP] ${call.name} FAILED`;
             ctx.log(`[acp-proxy: responses JSON ${call.name}${mutating ? "" : " (read-only)"} FAILED]`);
         }
         if (ctx.visibilityMarkers !== false) markers.push(buildVisibilityMarker(call.name, result));
     }
     ctx.signal?.throwIfAborted();
-    if (markers.length === 0) return current;
+    if (!markers.length && !ranges.length) return current;
     const out = Array.isArray(current.output) ? [...(current.output as unknown[])] : [];
-    const markerItem = { type: "message", id: `msg_acp_proxy_${Date.now()}_${markers.length}`, role: "assistant", content: [{ type: "output_text", text: markers.join("\n") }] };
+    const markerItem = proxyReceipt(markers.length ? [markers.join("\n"), ...ranges] : ranges);
     // #766: append AFTER a function_call wedges the marker between the call and
     // its output once the client records it → strict backends reject ("No tool
     // output found"). Insert before the first tool call so pairs stay adjacent.

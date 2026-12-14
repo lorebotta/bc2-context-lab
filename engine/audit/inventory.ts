@@ -18,7 +18,17 @@ const batch = execFileSync("git", ["cat-file", "--batch"], {
     input: entries.map(e => e.oid + "\n").join(""), maxBuffer: 100 * 1024 ** 2,
 });
 let offset = 0;
-const dependents = new Map<string, string[]>();
+// Package resolution at this pin is explicit. Both local packages build
+// their src/*/index.ts entries into dist/*/index.js. Do not load either
+// workspace, its build configuration or a potentially different node_modules.
+const localEntries = new Map([
+    ["acp-kernel", "kernel/src/index.ts"],
+    ["acp-kernel/wire", "kernel/src/wire/index.ts"],
+    ["acp-kernel/panel", "kernel/src/panel/index.ts"],
+    ["acp-kernel/persist", "kernel/src/persist/index.ts"],
+    ["billion-context-pi-subagents", "pi-subagents/src/index.ts"],
+]);
+const dependents = new Map<string, Set<string>>();
 const rows = entries.map(e => {
     const end = batch.indexOf(10, offset);
     assert.equal(batch.toString("ascii", offset, end), [e.oid, "blob", e.bytes].join(" "));
@@ -32,10 +42,13 @@ const rows = entries.map(e => {
     const lines = text ? (source.match(/\n/g)?.length ?? 0) + Number(!!source && !source.endsWith("\n")) : null;
     const imports = text && /\.[cm]?[jt]sx?$/.test(e.path)
         ? ts.preProcessFile(source, true, true).importedFiles.map(f => f.fileName) : [];
-    for (const spec of imports.filter(s => s.startsWith("."))) {
-        const target = posix.join(posix.dirname(e.path), spec).replace(/\.js$/, ".ts");
-        if (!dependents.has(target)) dependents.set(target, []);
-        dependents.get(target)!.push(e.path);
+    for (const spec of imports) {
+        const target = spec.startsWith(".")
+            ? posix.join(posix.dirname(e.path), spec).replace(/\.js$/, ".ts")
+            : localEntries.get(spec);
+        if (!target) continue;
+        if (!dependents.has(target)) dependents.set(target, new Set());
+        dependents.get(target)!.add(e.path);
     }
     const group = e.path.includes("/") ? e.path.split("/")[0] : "_root";
     return {...e, sha256, lines, imports, group};
@@ -50,7 +63,7 @@ assert.equal(inspected.size, reviews.length);
 mkdirSync("audit/ledger", {recursive: true});
 for (const group of new Set(rows.map(r => r.group))) {
     const records = rows.filter(r => r.group === group).map(({group, ...r}) => JSON.stringify({
-        ...r, directTests: dependents.get(r.path)?.filter(p => p.includes(".test.")) ?? [],
+        ...r, directTests: [...(dependents.get(r.path) ?? [])].filter(p => p.includes(".test.")),
         reviewed: inspected.get(r.path) ?? [], method: r.lines === null ? "git-hash" : "git-hash+utf8+line-count",
     }));
     writeFileSync("audit/ledger/" + group + ".jsonl", records.join("\n") + "\n");

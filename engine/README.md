@@ -29,6 +29,8 @@ After building, `dist/index.js` exports `createContextOrchestrator`, `createByte
 
 ## Verification
 
+From the top-level checkout, follow the [20-module guide](../MODULES.md) to exercise the compiled host API and check function calls across the engine. The commands below run from the engine directory.
+
 ```sh
 npm run typecheck
 node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000 tests/bc2-proxy.test.ts tests/bc2-fold-wal.test.ts tests/egress-fold-atomic.test.ts

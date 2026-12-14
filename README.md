@@ -56,12 +56,23 @@ Yesterday you chose SQLite for the cache with Codex. Today you open Claude Code.
 
 ## Get started
 
-Use Node.js 24.24 or 26.13 with built-in SQLite, Git and an installed AI client. Start in a project you trust. Client messages may use your account, transmit content to your provider and incur charges.
+Use Node.js 24.24+ or 26.13.1+ on those release lines, with built-in SQLite, npm and Git. For live sessions, install your preferred AI client. Start in a project you trust. Client messages may use your account, transmit content to your provider and incur charges.
 
 ```sh
 git clone https://github.com/lorebotta/bc2-context-lab.git
 cd bc2-context-lab
 ```
+
+### Test all 20 modules without an account
+
+The [full experimental engine](engine) is included. The standalone memory command uses only part of it. To check the compiled API and run all 20 modules on local fixtures, use these commands from the repository root.
+
+```sh
+npm run setup:engine
+npm run test:modules
+```
+
+[Module map and known gaps](MODULES.md) · [Share your results](https://github.com/lorebotta/bc2-context-lab/issues/new?template=modules.md) · [Compare real agent sessions](FEEDBACK.md)
 
 ## Memory and compression
 

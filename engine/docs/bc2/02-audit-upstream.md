@@ -33,4 +33,24 @@ Inventario `git ls-tree -r -l <commit>`; per ogni file testuale registra sha, ri
 
 ## Avanzamento del 14 dicembre 2026
 
-[Registro delle letture](../../audit/reviews.json) aggiornato a 149 file e 28533 righe, su 2940 blob inventariati. Per le licenze upstream e la composizione del pacchetto vedere [la verifica offline](../../audit/README.md#fase-0--contenuto-del-pacchetto-locale) e [NOTICE](../../NOTICE). Nessuna approvazione di distribuzione.
+[ADR 095](#adr-095--evidenze-per-file) descrive come individuare gli intervalli non ancora esaminati.
+
+[Registro delle letture](../../audit/reviews.json) aggiornato a 186 file e 34278 righe, su 2940 blob inventariati. Per le licenze upstream e la composizione del pacchetto vedere [la verifica offline](../../audit/README.md#fase-0--contenuto-del-pacchetto-locale) e [NOTICE](../../NOTICE). La distribuzione del fork su lorebotta/bc2-context-lab è autorizzata. La pubblicazione upstream e quella su npm restano separate.
+
+## ADR 095 · Evidenze per file
+
+Il [comando di audit](../../audit/README.md#evidence-by-file) ricostruisce le evidenze su richiesta. Si evitano una seconda copia del registro e un riepilogo statico da sincronizzare. Ogni riga associa dati del blob, riferimenti ai test, dipendenze lessicali, annotazione e intervalli mancanti. I binari hanno provenienza separata. Identità e intervalli discordanti bloccano la vista. Le domande suggerite dal percorso e gli indizi ricavati dagli import servono a scegliere le verifiche successive. Sono esclusi dal calcolo delle letture. Nessuna modifica al prodotto o ai criteri di accettazione. Per tornare alla consultazione separata bastano i registri preesistenti.
+
+## ADR 110 · Origine dei simboli importati dai test
+
+Fase 0. [Analisi](../../audit/package-origins.ts) e [controlli](../../audit/package-origins.test.ts) del pin. I 7748 collegamenti diretti nel registro restano invariati. Separatamente vengono ricostruite le dichiarazioni dei simboli nei cinque punti di ingresso delle due librerie locali, anche quando raggiunti con percorsi relativi. Il compilatore TypeScript 5.9.3 legge un insieme virtuale limitato ai sorgenti della revisione. Niente caricamento di configurazioni o esecuzione dei file originali. I blob selezionati sono verificati contro Git e SHA-256 nel registro.
+
+Su 881 file di test risultano 2217 collegamenti a dichiarazioni, 1801 coppie test–sorgente e 174 combinazioni distinte di file, riga e nome esportato, in 41 sorgenti. Sono esplicitamente di solo tipo 572 collegamenti. Per il namespace K sono state lette le due tabelle e i due accessi diretti di tests/wire-contract.test.ts, con 32 chiavi legate all'hash del file. Il caso dinamico è limitato a schemi riconosciuti sintatticamente, compresi gli indici stabili di Promise.all. Un uso sintattico non dimostra l'esercizio del codice o il suo corretto funzionamento. Nessun collegamento aumenta la lettura manuale.
+
+I due riferimenti irrisolti sono gli import di tipo SessionState in kernel/tests/protected-latest.test.ts e kernel/tests/regression-features.test.ts. La verifica TypeScript separata riproduce 11 errori totali nelle due fixture, inclusi i due TS2305. Entrambi i file e l'entrypoint sono invariati rispetto al pin. Eseguite 18 prove su Node 24 e 26 senza errori a runtime. Le fixture richiedono review umana prima di ogni modifica in kernel/. Non rimuovere i casi o allentare il typecheck. La vista non modifica i pacchetti, la compilazione o il registro. Si può omettere per consultare i soli collegamenti diretti.
+
+## ADR 111 · Compatibilità dei test del kernel
+
+Fase 0. I 278 file del kernel pubblicati sono identici al pin, compresi 171 file di test. Nella verifica aggiuntiva [estesa ai test](../../audit/tsconfig.kernel-tests.json) TypeScript 5.9.3 e @types/node 22.20.1 rilevano 793 diagnostiche in 125 file. Fra queste, 363 TS18048 e 102 TS2532 indicano valori potenzialmente non definiti. Il [registro per riga](../../audit/kernel-fixtures.json) comprende anche i file senza rilievi. [Riproduzione](../../audit/README.md#kernel-fixture-compatibility). Il controllo ufficiale dei sorgenti passa. Il controllo aggiuntivo termina con codice 2 anche se il risultato coincide con il registro. Le due verifiche hanno insiemi di input diversi.
+
+I job pubblici del kernel sono dedicati alla configurazione ufficiale e all'esecuzione di tutti i test TypeScript del pacchetto sui due sistemi e sulle due versioni Node. Il successo a runtime non elimina i difetti dei tipi. La correzione delle fixture sotto kernel/ richiede review umana, compresa la verifica che i nuovi valori di prova rispettino le intenzioni degli autori. Nessun cambiamento ai sorgenti, alle regole o ai contratti di compilazione upstream.

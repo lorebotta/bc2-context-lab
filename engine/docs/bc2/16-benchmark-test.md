@@ -65,3 +65,19 @@ M20 sperimentale, fase 6. [Modulo](../../src/bc2/evaluation/ablation.ts) e [test
 | 1024 | 0 [0, 0] | +94,81 [−416,66, 560,34] |
 
 Il beneficio osservato dipende dal budget. A 512 token l'aumento di durata non ha portato guadagni di presenza. Nessun cambio automatico di formato. Le quattro coorti riusano gli stessi casi e non vanno sommate come osservazioni indipendenti. Restano aperti R05 e il confronto A/B/C/D su attività reali.
+
+## ADR 103 · Confronto locale dichiarato dagli utenti
+
+M20, R05, fase 6 sperimentale. La [distribuzione](https://github.com/lorebotta/bc2-context-lab/blob/686e09ed2e799ff1926a4f3704435ec11f7431d2/FEEDBACK.md) espone compare.mjs senza dipendenze aggiuntive, attivo solo da terminale. Nessuna integrazione nel percorso dell'agente. Per la memoria, prompts genera lo stesso compito da sottoporre separatamente ai due client. Il primo messaggio riporta una decisione sostituita, il secondo chiede il valore corrente e un fatto mai fornito. La risposta di riferimento resta separata. Il giudizio è manuale e l'utente deve evitare contaminazione fra profili. La variante può anche usare solo la compressione o entrambe le funzioni. Non si carica automaticamente una segnalazione e non si chiamano provider.
+
+L'utente attesta le condizioni equivalenti e conserva un proprio manifesto con versioni, ordine, isolamento, tempi e prezzi. Il digest interno rappresenta questa dichiarazione, non l'identità di un modello verificato. Ammesse da 1 a 64 coppie per interazione. In modalità batch l'input è limitato a 16 KiB, 160 caratteri per riga. Tempi in secondi e costi in USD con massimo sei cifre decimali diventano interi in microsecondi e milionesimi di dollaro. Prezzo ignoto, prova non avviata e fallimento rimangono distinti. Si usa il confronto di ADR 054 con seed 41. Un controllo di parità verifica il sorgente della copia Node con la sola differenza dei suffissi di importazione.
+
+Risultato in Markdown o JSON, senza testi delle conversazioni e senza singole righe. Le piccole aggregazioni possono comunque rendere deducibili i valori individuali. Il giudizio dichiarato dall'utente, il campionamento volontario e i controlli manuali non qualificano una prova indipendente. Nessuna evidenza commerciale o di superiorità del modello. Nessun formato persistente nuovo. Per rimuovere questa funzione basta omettere il comando.
+
+## ADR 109 · Unità delle statistiche CCR
+
+Fase 1, R05 e R06. [Adozione](../../src/store.ts) dei dati del content store. La quantità conservata conta i byte UTF-8 degli originali una volta per hash alla crescita dell'archivio. Una WeakMap associa il totale alla tabella immutabile. Con una base disponibile ancora contenuta nella nuova tabella vengono misurati solo i nuovi hash. Se la vecchia tabella non è più leggibile il totale si ricalcola dalla nuova. Non varia il numero di caratteri dichiarato dal kernel.
+
+Il risparmio è una stima per nuovo riferimento. È la differenza positiva fra i byte UTF-8 dell'originale e quelli del segnaposto ricostruito, incluso il comando disponibile e il nome di recupero configurato. La stima precede la codifica del protocollo e non considera gli invii effettivi, i reinvii, la cache o il costo dei recuperi. Anche un originale archiviato in fase di compressione o importato da un ramo può contribuire alla stima. [Stato](../../src/acp-status.ts) e [pannello](../../src/web/client.ts) indicano l'approssimazione. Non usare il valore per la valutazione economica.
+
+[Prove di contabilizzazione](../../tests/bc2-store-bytes.test.ts) con testo multilingue, duplicati, comandi, contenuti brevi, ripristino e 128 aggiornamenti. I valori registrati nelle vecchie sessioni restano leggibili. La dimensione corrente viene ricalcolata alla crescita successiva e lo storico accumulato dei risparmi non viene riscritto. Nessuna migrazione o nuova opzione. Tornando alla versione precedente riprende la misurazione in unità UTF-16.

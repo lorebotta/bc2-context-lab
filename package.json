@@ -11,6 +11,7 @@
   "scripts": {
     "test": "node --test audit/preview.test.ts audit/memory.test.ts audit/compare.test.ts",
     "setup:engine": "npm --prefix engine ci --ignore-scripts --no-audit --no-fund && npm --prefix engine run build",
+    "test:modules": "node audit/test-modules.mjs",
     "bili": "node bili.mjs",
     "memory": "node memory.mjs",
     "demo": "node prova-bc2.mjs",

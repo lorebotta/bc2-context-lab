@@ -1,0 +1,10 @@
+{
+    "extends": "../kernel/tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
+        "rootDir": "../kernel"
+    },
+    "include": ["../kernel/src/**/*.ts", "../kernel/tests/**/*.ts"],
+    "exclude": ["../kernel/node_modules", "../kernel/dist"]
+}

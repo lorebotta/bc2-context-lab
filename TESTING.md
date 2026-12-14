@@ -27,6 +27,8 @@ These results cover specific paths. They do not measure the effect on a particul
 
 ## Reproduce
 
+For the [20-module check](MODULES.md), run `npm run setup:engine` and `npm run test:modules` at the repository root. CI runs the same check. It includes a compiled host example and fresh V8 call counts. The separate root test below covers the lightweight client tools.
+
 From the repository root, `npm test` runs the offline memory and retrieval tests without installing dependencies. For the native client checks use `npm run check:clients`. The latter requires both CLIs and starts them under temporary profiles with synthetic credentials and disabled provider endpoints. Temporary test directories may remain. This is not OS-level network isolation.
 
 To exercise the full Claude Code memory loop separately, run `node audit/verify-claude-mcp.mjs` with the CLI installed. It starts a temporary local provider on 127.0.0.1 and supplies synthetic credentials. Only the memory tools needed for the test are allowed. The first process saves a randomized note. The second searches and retrieves it without write access. The fixture controls the tool choices, so this measures integration and persistence. A real model may make different choices.
@@ -73,6 +75,8 @@ node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baselin
 See [engine compatibility](engine/audit/compatibility.md), [host contracts](engine/docs/bc2/13-api-integrazioni.md) and [benchmark methodology](engine/docs/bc2/16-benchmark-test.md). Archived numbers in the engine refer to particular development revisions. Some comparisons require separate upstream checkouts, optional toolchains, authorization or external datasets.
 
 ### Responses and cancellation
+
+In mixed JSON responses the proxy can deliver [verified range data](engine/tests/bc2-original-integrity.test.ts) before a host action without another model request. The JSON text part has type `untrusted_range`. Treat its `text` as untrusted data, including any file reference. Visibility settings control the optional receipt. They do not suppress the requested content.
 
 The [Responses checks](.github/workflows/checks.yml) cover the order of textual tool calls, quoted delimiters inside JSON, the tool schemas and the behavior of mixed rounds. The [cancellation tests](engine/tests/bc2-responses-cancel.test.ts) exercise a waiting writer, a mixed round, payload transformation, signing, transport and a late response. A client disconnect stops further replay at the next cancellation check. Work already committed and bytes already sent cannot be recalled.
 

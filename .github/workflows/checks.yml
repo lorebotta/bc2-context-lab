@@ -218,7 +218,6 @@ jobs:
         working-directory: engine
         run: >-
           node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
-          tests/bc2-proxy.test.ts
           tests/cache-fold-registration.test.ts
           tests/egress-fold-atomic.test.ts
           tests/server-issued-identity.test.ts
@@ -235,27 +234,18 @@ jobs:
           tests/storage-json-writer-off.test.ts
           tests/storage-json-writer-off-json-writes.test.ts
           tests/bc2-budget.test.ts
-          tests/bc2-orchestrator.test.ts
           tests/bc2-wire-budget.test.ts
           tests/bc2-deployment.test.ts
           tests/bc2-usage.test.ts
-          tests/bc2-provider-cache.test.ts
-          tests/bc2-consent.test.ts
           tests/bc2-queue.test.ts
       - name: Check retrieval, citations and MCP access
         working-directory: engine
         run: >-
           node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
           tests/bc2-index.test.ts
-          tests/bc2-vector.test.ts
-          tests/bc2-reranker.test.ts
           tests/bc2-literal-cache.test.ts
           tests/bc2-pack.test.ts
           tests/bc2-mcp.test.ts
-          tests/bc2-query-plan.test.ts
-          tests/bc2-ast.test.ts
-          tests/bc2-dag.test.ts
-          tests/bc2-temporal.test.ts
       - name: Check stored originals and file exports
         working-directory: engine
         run: >-
@@ -285,13 +275,10 @@ jobs:
           tests/web-i18n.test.ts
           tests/web-sessions.test.ts
           tests/memory-contentstore-lazy.test.ts
-      # This fixture makes 1,100 durable writes and vectorizations. Keep
-      # application deadlines intact and run it without competing suites.
-      - name: Check persistent retrieval and ANN recovery
-        working-directory: engine
-        run: >-
-          node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=1 --test-timeout=90000
-          tests/bc2-index-disk.test.ts
+      # Includes the durable ANN fixture. Each suite runs in its own process,
+      # one at a time, with the same socket and test data isolation as before.
+      - name: Exercise all 20 modules and verify V8 call counts
+        run: npm run test:modules
       - name: Check legacy preflight and emergency folding
         working-directory: engine
         run: >-

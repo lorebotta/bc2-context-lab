@@ -56,7 +56,7 @@ Hai appena deciso con Codex di usare SQLite per la cache. Il giorno dopo apri Cl
 
 ## Installazione
 
-Con Node 24.24 o 26.13, Git e il tuo client installato, apri un terminale e scarica il progetto.
+Usa Node 24 dalla versione 24.24 o Node 26 dalla 26.13.1, npm e Git. Per le prove con un agente installa anche il client che preferisci. Apri un terminale e scarica il progetto.
 
 ```sh
 git clone https://github.com/lorebotta/bc2-context-lab.git
@@ -64,6 +64,17 @@ cd bc2-context-lab
 ```
 
 Per la memoria puoi iniziare subito. Per la compressione serve anche la compilazione descritta più avanti. Quando scrivi a un agente, il tuo account può inviare contenuti al provider e consumare credito.
+
+### Prova tutti i 20 moduli senza account
+
+Il repository include [tutto il motore sperimentale](engine). Il comando per la sola memoria ne usa una parte. Per verificare l’API compilata ed eseguire i 20 moduli su dati di prova locali, dalla radice del repository usa questi comandi.
+
+```sh
+npm run setup:engine
+npm run test:modules
+```
+
+[Guida e limiti dei moduli](MODULES.md#italiano) · [Invia un risultato](https://github.com/lorebotta/bc2-context-lab/issues/new?template=modules.md) · [Confronta sessioni con agenti reali](FEEDBACK.md#italiano)
 
 ## Memoria e compressione
 

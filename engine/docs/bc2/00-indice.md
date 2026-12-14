@@ -19,7 +19,7 @@ Questo fork sperimentale usa [billion-context](https://github.com/ranxianglei/bi
 | 13-api-integrazioni.md | contratti, protocolli, skill, MCP locale in lettura (ADR 025 e 058) e guida host con prova sulla build e ingresso ESM tipizzato (ADR 059–060) |
 | 14-sicurezza.md | ACL, dati non fidati, cancellazione |
 | 15-operazioni.md | runtime, osservabilità, deploy |
-| 16-benchmark-test.md | test, baseline, target e ADR 054 sul confronto appaiato |
+| 16-benchmark-test.md | test, baseline, target e ADR 054 e 103 sul confronto appaiato e i risultati degli utenti |
 | 17-roadmap.md | milestone e gate |
 | 18-ricerca-fonti.md | ricerche, repository, limiti evidenze |
 | 19-tracciabilita.md | copertura testo di partenza |

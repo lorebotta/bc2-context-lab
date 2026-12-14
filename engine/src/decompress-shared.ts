@@ -66,6 +66,8 @@ process.on("beforeExit", () => {
 
 /** Shared ctx shape used by both the chat and responses compress loops. */
 export type ProxyToolCtx = {
+    /** A terminal JSON response can return a range directly without a replay. */
+    inlineRange?: (text: string) => void;
     core: CompressionCore;
     config: Config;
     messages: CoreMessage[];
@@ -487,6 +489,15 @@ function resolveDecompressRange(args: Record<string, unknown>, ctx: ProxyToolCtx
     } else {
         injText = `${header}\n${body}`;
     }
+    const receipt = toolOk(`[decompress ${block.blockId} ${startRaw}–${endRaw}: restored ${parts.length} item(s) — full content follows]`);
+    // A mixed round ends here. Never place its originals on the shared queue,
+    // or drain a different request's pending delivery to service this one.
+    if (ctx.inlineRange) {
+        ctx.inlineRange(injText);
+        ctx.session.stats.rangeRestores = (ctx.session.stats.rangeRestores ?? 0) + 1;
+        markDirty(ctx.session);
+        return receipt;
+    }
     // [#1207 review F5] A client retry re-executes this path; the injection id
     // is deterministic, so dedupe on it — retries re-ack without queueing a
     // duplicate full-text message or inflating rangeRestores.
@@ -497,7 +508,7 @@ function resolveDecompressRange(args: Record<string, unknown>, ctx: ProxyToolCtx
     }
     markDirty(ctx.session);
     ctx.log(`[acp-decompress-range] ${block.blockId} ${startRaw}–${endRaw}: restored ${parts.length} item(s)${restoredFromStore ? ` (${restoredFromStore} from content store)` : ""} via ephemeral injection`);
-    return toolOk(`[decompress ${block.blockId} ${startRaw}–${endRaw}: restored ${parts.length} item(s) — full content follows]`);
+    return receipt;
 }
 
 

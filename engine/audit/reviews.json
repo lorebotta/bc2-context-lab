@@ -468,8 +468,8 @@
         3642
       ],
       [
-        3719,
-        3719
+        3708,
+        3734
       ],
       [
         3777,
@@ -482,8 +482,8 @@
     ],
     "responsibility": "Pack ranges, manage retry accounting and compare the payload to its target",
     "invariant": "An authoritative overflow arm outranks a stale model usage sample",
-    "risk": "The soft zone can lose an entire range to a small deficit. The coverage ratio alone does not detect queue starvation, and the CPU path has no per-round fold ceiling",
-    "test": "tests/preflight-compress.test.ts, tests/bc2-proxy.test.ts, tests/preflight-round-budget.test.ts, tests/issue4528-event-loop-yield.test.ts"
+    "risk": "The soft zone can lose an entire range to a small deficit. The coverage ratio alone does not detect queue starvation, and the CPU path has no per-round fold ceiling A successful fold at pin exits the span loop, leaving unprocessed tails under queue saturation. See ADR 092.",
+    "test": "tests/preflight-compress.test.ts, tests/bc2-proxy.test.ts, tests/preflight-round-budget.test.ts, tests/issue4528-event-loop-yield.test.ts, tests/bc2-proxy.test.ts (#8536)"
   },
   {
     "path": "src/storage/driver.ts",
@@ -788,6 +788,10 @@
         159
       ],
       [
+        650,
+        667
+      ],
+      [
         697,
         697
       ],
@@ -862,8 +866,8 @@
     ],
     "responsibility": "Recalculate post-fold context and handle aborted preflight",
     "invariant": "A disconnected abort spends one attempt and forbids forwarding. A storage fault terminates the HTTP request before upstream dispatch and retains the invariant marker.",
-    "risk": "The pin assumes aborted always means the client is gone. An internal deadline needs a distinct terminal response.",
-    "test": "tests/preflight-one-shot-gate.test.ts, tests/bc2-proxy.test.ts, tests/egress-assertions-8098.test.ts"
+    "risk": "The pin assumes aborted always means the client is gone. An internal deadline needs a distinct terminal response. A startup info message also prints the log path, including after a file open failure.",
+    "test": "tests/preflight-one-shot-gate.test.ts, tests/bc2-proxy.test.ts, tests/egress-assertions-8098.test.ts, tests/web-logs-view.test.ts"
   },
   {
     "path": "src/launcher.ts",
@@ -1064,6 +1068,10 @@
         60
       ],
       [
+        127,
+        200
+      ],
+      [
         286,
         378
       ],
@@ -1082,8 +1090,8 @@
     ],
     "responsibility": "Record Responses conversation rows with projection system parts and optional previous response anchor",
     "invariant": "A declared previous response cannot silently replace or retire ledger rows. Preserve client IDs across item projection and check replay before forwarding.",
-    "risk": "Injecting the developer prompt occurs separately. The initial operation sequence cannot be inferred by adding one to message count.",
-    "test": "tests/bc2-proxy.test.ts, tests/wire-contract.test.ts, tests/envelope-e2e.test.ts"
+    "risk": "Injecting the developer prompt occurs separately. The initial operation sequence cannot be inferred by adding one to message count. A display echo with no id breaks all-or-nothing wire identity after the initial whitespace pass. Keep declared array positions aligned.",
+    "test": "tests/bc2-proxy.test.ts, tests/wire-contract.test.ts, tests/envelope-e2e.test.ts, tests/bc2-responses-replay.test.ts"
   },
   {
     "path": "src/encrypt.ts",
@@ -1372,12 +1380,16 @@
       [
         1983,
         1983
+      ],
+      [
+        2148,
+        2169
       ]
     ],
     "responsibility": "Collect currently rendered summary fragments and reject exact copies. Apply upstream checks for coverage, wrapped image notes and net saved tokens before state assignment.",
     "invariant": "Earlier blocks must not lose active coverage. A fragment copied verbatim cannot become a replacement summary. Notes count toward net cost.",
-    "risk": "The display detector returns no hits on rewrite errors. These checks cover individual applications. A rejected second step can leave an earlier one applied.",
-    "test": "tests/stub-resubmission-guard.test.ts, tests/issue2952-preflight-tier-recovery.test.ts"
+    "risk": "The display detector returns no hits on rewrite errors. These checks cover individual applications. A rejected second step can leave an earlier one applied. Nel ramo JSON il filtro di eco registra anche la prosa della risposta.",
+    "test": "tests/stub-resubmission-guard.test.ts, tests/issue2952-preflight-tier-recovery.test.ts tests/bc2-responses-diagnostics.test.ts."
   },
   {
     "path": "kernel/src/hide-consumed.ts",
@@ -1491,11 +1503,15 @@
     "intervals": [
       [
         1,
-        1
+        10
       ],
       [
         25,
         25
+      ],
+      [
+        65,
+        83
       ],
       [
         175,
@@ -1507,10 +1523,6 @@
       ],
       [
         377,
-        480
-      ],
-      [
-        486,
         602
       ],
       [
@@ -1520,8 +1532,8 @@
     ],
     "responsibility": "Render covered spans, restore ranges, follow derived sessions, rank lexical hits and add original-text hits.",
     "invariant": "Keep literal no-match, local plan-aware ranking, no duplicate original when the summary was selected, and match stored raw ids before restoring.",
-    "risk": "The parent chain and explicit target lookups are not permission checks. Retired raw ids lose display spans after egress hydration.",
-    "test": "tests/search-context-cross-session.test.ts, tests/issue1333-derived-inheritance.test.ts, tests/bc2-proxy.test.ts"
+    "risk": "The parent chain and explicit target lookups are not permission checks. Retired raw ids lose display spans after egress hydration. Una copia corrotta o un intervallo privo di alcuni originali non deve essere indicato come ripristino completo. Il contenuto del segnaposto non è l'originale. Nei turni misti una ricevuta senza contenuto può lasciare gli originali nella coda di un'altra richiesta.",
+    "test": "tests/search-context-cross-session.test.ts, tests/issue1333-derived-inheritance.test.ts, tests/bc2-proxy.test.ts tests/bc2-original-integrity.test.ts, tests/issue4733-ccr-restamp.test.ts."
   },
   {
     "path": "src/state-hydration.ts",
@@ -2940,6 +2952,10 @@
         16
       ],
       [
+        662,
+        680
+      ],
+      [
         1307,
         1381
       ],
@@ -2974,8 +2990,8 @@
     ],
     "responsibility": "Resident session admission, weight estimation, reload and eviction through the persistence facade",
     "invariant": "Keep active and uncommitted state on its live instance. Enforce count admission and shed eligible idle sessions under byte pressure. An ordinary flush does not confirm a fold transaction. Il contatore totale somma le richieste residenti. Il rilascio del turno annullato deve liberare il contatore senza spezzare la dipendenza dal predecessore. L'invio di rete è esterno alla sezione critica. Una sessione separata dopo il recupero non deve più acquisire il lock o programmare salvataggi.",
-    "risk": "A delayed reload or a forced eviction can replace the only pending batch. Stale batches may retain capacity until explicit recovery.",
-    "test": "tests/cache-fold-registration.test.ts, tests/issue5782-cold-load-grace.test.ts, tests/bc2-proxy.test.ts, tests/session-lock-concurrency.test.ts, tests/bc2-proxy.test.ts (queue)"
+    "risk": "A delayed reload or a forced eviction can replace the only pending batch. Stale batches may retain capacity until explicit recovery. Le metriche di byte originali e risparmio hanno denominatori diversi.",
+    "test": "tests/cache-fold-registration.test.ts, tests/issue5782-cold-load-grace.test.ts, tests/bc2-proxy.test.ts, tests/session-lock-concurrency.test.ts, tests/bc2-proxy.test.ts (queue) tests/bc2-store-bytes.test.ts."
   },
   {
     "path": "src/session-gc.ts",
@@ -3130,12 +3146,28 @@
         12
       ],
       [
+        39,
+        41
+      ],
+      [
+        51,
+        51
+      ],
+      [
+        204,
+        233
+      ],
+      [
         622,
         634
       ],
       [
         666,
         667
+      ],
+      [
+        682,
+        688
       ],
       [
         900,
@@ -3146,22 +3178,82 @@
         947
       ],
       [
+        1063,
+        1069
+      ],
+      [
+        1145,
+        1153
+      ],
+      [
+        1211,
+        1219
+      ],
+      [
+        1260,
+        1268
+      ],
+      [
+        1341,
+        1349
+      ],
+      [
         1380,
         1380
+      ],
+      [
+        1426,
+        1436
+      ],
+      [
+        1668,
+        1672
+      ],
+      [
+        1695,
+        1704
+      ],
+      [
+        1844,
+        1851
+      ],
+      [
+        1873,
+        1880
+      ],
+      [
+        1900,
+        1910
       ]
     ],
     "responsibility": "Invio del corpo generato e contabilizzazione delle ripetizioni nello stesso turno.",
     "invariant": "Associare i dati al corpo spedito e liquidare una volta i consumi prima del reset delle variabili del tentativo.",
-    "risk": "Costi persi al reset o attribuiti due volte se il secondo invio fallisce.",
-    "test": "tests/anthropic-continuation-block-deltas.test.ts, tests/bc2-proxy.test.ts"
+    "risk": "Costi persi al reset o attribuiti due volte se il secondo invio fallisce. Gli errori SSE e HTTP, le eccezioni di retry e i bordi degli argomenti troncati finiscono nei log ordinari dei due canali. Separare le informazioni per il client da quelle diagnostiche e mantenere il recupero dei byte originali.",
+    "test": "tests/anthropic-continuation-block-deltas.test.ts, tests/bc2-proxy.test.ts tests/bc2-stream-diagnostics.test.ts, tests/google-stream-errors.test.ts, tests/issue1502-raw-args-salvage.test.ts."
   },
   {
     "path": "src/plugin.ts",
     "oid": "9c08fa800ccd0d5830567c6baaedee9c3d7ca61c",
     "intervals": [
       [
+        1,
+        1
+      ],
+      [
+        24,
+        26
+      ],
+      [
+        28,
+        28
+      ],
+      [
         76,
         76
+      ],
+      [
+        2686,
+        2710
       ],
       [
         2768,
@@ -3172,16 +3264,56 @@
         3017
       ],
       [
+        3039,
+        3041
+      ],
+      [
+        3058,
+        3060
+      ],
+      [
+        3062,
+        3064
+      ],
+      [
+        3066,
+        3068
+      ],
+      [
+        3312,
+        3314
+      ],
+      [
         3354,
         3355
+      ],
+      [
+        3384,
+        3386
       ],
       [
         3399,
         3400
       ],
       [
+        3438,
+        3440
+      ],
+      [
         3458,
         3459
+      ],
+      [
+        3472,
+        3476
+      ],
+      [
+        3480,
+        3482
+      ],
+      [
+        3498,
+        3503
       ],
       [
         3569,
@@ -3192,20 +3324,72 @@
         3734
       ],
       [
+        3749,
+        3751
+      ],
+      [
         3919,
         3920
+      ],
+      [
+        3928,
+        3930
       ],
       [
         4032,
         4033
       ],
       [
+        4042,
+        4044
+      ],
+      [
         4257,
         4257
       ],
       [
+        4340,
+        4342
+      ],
+      [
+        4372,
+        4375
+      ],
+      [
+        4435,
+        4437
+      ],
+      [
+        4494,
+        4496
+      ],
+      [
+        4504,
+        4532
+      ],
+      [
+        4556,
+        4558
+      ],
+      [
         4663,
         4664
+      ],
+      [
+        4696,
+        4698
+      ],
+      [
+        4700,
+        4705
+      ],
+      [
+        4709,
+        4711
+      ],
+      [
+        4802,
+        4804
       ],
       [
         4821,
@@ -3214,6 +3398,22 @@
       [
         4832,
         4851
+      ],
+      [
+        4965,
+        4969
+      ],
+      [
+        4973,
+        4975
+      ],
+      [
+        4991,
+        4996
+      ],
+      [
+        5073,
+        5075
       ],
       [
         5096,
@@ -3226,12 +3426,20 @@
       [
         5333,
         5334
+      ],
+      [
+        5343,
+        5345
+      ],
+      [
+        5436,
+        5438
       ]
     ],
     "responsibility": "Lettura di chunk, testo e thinking e consolidamento delle misure nelle corsie plugin.",
     "invariant": "Conservare i consumi già osservati su interruzione, distinguendo il completamento senza campione dal taglio dello stream.",
-    "risk": "Un cambio di reader senza separare i tentativi può unire dati di costo diversi. Non trattare firme come prosa.",
-    "test": "tests/issue793-zero-usage-abort.test.ts, tests/advisor-iterations-usage.test.ts"
+    "risk": "Un cambio di reader senza separare i tentativi può unire dati di costo diversi. Non trattare firme come prosa. Nel recupero nativo il secondo lookup replica l'export condiviso e può non identificare lo stesso file. I log di attraversamento rapido, inoltro letterale e filtri di eco copiano contenuto privato, inclusi frammenti non analizzabili. A fine flusso il buffer, le eccezioni e i metadati del trasporto entrano nel log. Una conversione fallita durante la segnalazione può impedire il terminale di errore.",
+    "test": "tests/issue793-zero-usage-abort.test.ts, tests/advisor-iterations-usage.test.ts tests/ccr-plugin.test.ts verifica anche i byte dopo due recuperi concorrenti. tests/bc2-echo-diagnostics.test.ts, tests/issue2248-exit-audit.test.ts. tests/bc2-cut-diagnostics.test.ts, tests/issue5951-reasoning-only-cut-replay.test.ts."
   },
   {
     "path": "src/remote-notices.ts",
@@ -3252,8 +3460,12 @@
     "oid": "b02fe83adf78f72d85fbaab5fbb007a2163156fe",
     "intervals": [
       [
-        56,
-        57
+        32,
+        38
+      ],
+      [
+        55,
+        58
       ],
       [
         1220,
@@ -3264,18 +3476,30 @@
         1371
       ],
       [
+        2172,
+        2186
+      ],
+      [
         2345,
         2346
       ],
       [
         2377,
         2378
+      ],
+      [
+        2496,
+        2505
+      ],
+      [
+        2872,
+        2981
       ]
     ],
     "responsibility": "Calibrazione, associazione del corpo inoltrato e classificazione di errori di rete e WebSocket.",
     "invariant": "Tenere distinti testo e riserva immagini dello stesso invio. Una risposta dal catalogo locale non dimostra raggiungibilità.",
-    "risk": "Una richiesta sovrapposta può cambiare la base della misura. Un errore di trasporto non prova un overflow.",
-    "test": "tests/image-request-budget.test.ts, tests/preflight-client-abort.test.ts"
+    "risk": "Una richiesta sovrapposta può cambiare la base della misura. Un errore di trasporto non prova un overflow. Il catch comune al parsing e alle operazioni successive restituisce il testo originale anche dopo errori di replay. Verificare anche la contabilità dei round intermedi. Nel ramo JSON un fallimento dopo l'esecuzione di un tool può ritrasmettere al client la chiamata originale sotto uno stato di successo. Ritardare le intestazioni senza riaprire i tentativi del trasporto.",
+    "test": "tests/image-request-budget.test.ts, tests/preflight-client-abort.test.ts tests/e2e-responses-mid-developer.test.ts e tests/issue5957-nonstream-anthropic-proxy-loop.test.ts. tests/bc2-json-failure.test.ts, tests/issue5957-nonstream-anthropic-proxy-loop.test.ts."
   },
   {
     "path": "src/storage/egress-usage.ts",
@@ -3304,5 +3528,571 @@
     "invariant": "Ordine degli eventi F e S e sentinella M coerenti tra memoria e riapertura. La corruzione di una misura non deve impedire il caricamento della sessione.",
     "risk": "Le prove del pin richiedono un avviso ma non escludono identificatori o dati di errore. Il caso D3 salta un payload malformato senza generare un errore del driver.",
     "test": "tests/egress-usage.test.ts, tests/egress-fold-atomic.test.ts"
+  },
+  {
+    "path": "src/marker/engine.ts",
+    "oid": "7e41967a03488eab9909cfe8ffab3b90891c31fb",
+    "intervals": [
+      [
+        1,
+        286
+      ]
+    ],
+    "responsibility": "Strip proxy carriers, panels, status bodies and marker lines in a protocol-specific raw pass before projection. Count removals and report slow walks.",
+    "invariant": "Keep the latest user paste, signed reasoning, tool arguments and non-text parts. A display-only assistant item must not displace host identities.",
+    "risk": "A fully stripped status leaves a blank placeholder without an id on Codex replay. The positional identity channel cannot drop an element independently.",
+    "test": "tests/marker-lane-coverage.test.ts, tests/bc2-responses-replay.test.ts, tests/acp-status-marker-block.test.ts"
+  },
+  {
+    "path": "kernel/package.json",
+    "oid": "c339a7110526e760c2e5c0b7c65bd56d2be5ec2b",
+    "intervals": [
+      [
+        1,
+        72
+      ]
+    ],
+    "responsibility": "Defines the four ESM exports and type declarations of the pinned local acp-kernel package.",
+    "invariant": "The host uses the local kernel. Each entry must resolve to the matching build input and declaration.",
+    "risk": "Counting relative imports alone misses tests for all four package entries. A successful import does not prove runtime coverage.",
+    "test": "audit/pin-links.test.ts"
+  },
+  {
+    "path": "pi-subagents/package.json",
+    "oid": "5e764e3c19c25bbbffbd72a076bebc1ef6a46b8b",
+    "intervals": [
+      [
+        1,
+        60
+      ]
+    ],
+    "responsibility": "Declares the Pi delegate package, ESM entry, scripts and peer dependencies.",
+    "invariant": "The root local dependency must match the Pi build entry. Treat host peers separately from development dependencies.",
+    "risk": "Wildcard peers do not certify broad compatibility. The package root and relative source imports may both occur.",
+    "test": "audit/pin-links.test.ts"
+  },
+  {
+    "path": "tests/adapter-google.test.ts",
+    "oid": "65a876bf855e6aac78b10e94e67fb519a54b3562",
+    "intervals": [
+      [
+        1,
+        30
+      ]
+    ],
+    "responsibility": "Imports kernel, wire, loop, session and stream implementations. Collects parsed event frames and asserts a single response candidate.",
+    "invariant": "Resolve both bare package exports. Multiple imports of the same loop module refer to one test file.",
+    "risk": "Ignoring exports hides kernel dependencies. Counting a type import as an additional test inflates coverage.",
+    "test": "audit/pin-links.test.ts"
+  },
+  {
+    "path": "kernel/src/index.ts",
+    "oid": "068c7cf440ff5956b65655cc4c0cc966e76194e6",
+    "intervals": [
+      [
+        1,
+        364
+      ]
+    ],
+    "responsibility": "Re-exports core state, compression, prompts, retrieval, protected rules, token estimators, cache and steering APIs.",
+    "invariant": "Keep the host interface stable across named, wildcard and type re-exports.",
+    "risk": "A test importing an entry point does not prove execution of every exported algorithm.",
+    "test": "audit/pin-links.test.ts, kernel/tests/doc-cache.test.ts"
+  },
+  {
+    "path": "kernel/src/wire/index.ts",
+    "oid": "00e8166038d7bae635dd97a324c9af5504601f57",
+    "intervals": [
+      [
+        1,
+        12
+      ]
+    ],
+    "responsibility": "Re-exports the four adapters plus identity, demotion, mirroring and detection helpers.",
+    "invariant": "Preserve identities and message representation on each wire.",
+    "risk": "A barrel import can conceal a protocol-specific change.",
+    "test": "tests/adapter-google.test.ts, tests/bc2-responses-replay.test.ts"
+  },
+  {
+    "path": "kernel/src/panel/index.ts",
+    "oid": "d1065aef99c753980a978cdb6bea9ee96542d1fe",
+    "intervals": [
+      [
+        1,
+        6
+      ]
+    ],
+    "responsibility": "Re-exports status and cache formatting helpers for the panel subpath.",
+    "invariant": "Keep display data and cache statistics independent of request capacity.",
+    "risk": "A ratio for the panel is not an input discount.",
+    "test": "kernel/tests/panel.test.ts, tests/acp-panel.test.ts"
+  },
+  {
+    "path": "kernel/src/persist/index.ts",
+    "oid": "6ac73fa80578c46f0e8e43890d4ffd518c2fd932",
+    "intervals": [
+      [
+        1,
+        23
+      ]
+    ],
+    "responsibility": "Exposes JSON state storage, codecs and state merging through the filesystem subpath.",
+    "invariant": "Callers choose the storage location, schema, retention and lifecycle.",
+    "risk": "A successful state merge does not prove SQLite egress replay.",
+    "test": "tests/issue3199-overview-cold-scan.test.ts, tests/issue5779-corrupt-quarantine-cap.test.ts"
+  },
+  {
+    "path": "src/loop/index.ts",
+    "oid": "8ce0f95d272c80a4b4fb11c9aad4644f9d1b597e",
+    "intervals": [
+      [
+        1,
+        46
+      ]
+    ],
+    "responsibility": "Selects the compress loop adapter and forwards each protocol’s specific options.",
+    "invariant": "Preserve Responses projection, Google model, Anthropic cache metadata and native stream error shape.",
+    "risk": "Wrong ordering of optional adapter parameters loses host metadata.",
+    "test": "tests/adapter-google.test.ts, tests/acp-status.test.ts"
+  },
+  {
+    "path": "pi-subagents/src/host.ts",
+    "oid": "f3a932867e8999ccc8ae8af9e91d8ead04ea5b35",
+    "intervals": [
+      [
+        1,
+        16
+      ]
+    ],
+    "responsibility": "Detects Pi session support or explicit fork compatibility via PI_ACP_FORK_HOST.",
+    "invariant": "Only the documented boolean values opt a fork in.",
+    "risk": "The host declaration does not supply missing session methods.",
+    "test": "pi-subagents/tests/delegate-toggle.test.ts"
+  },
+  {
+    "path": "pi-subagents/src/index.ts",
+    "oid": "fb44c4e4b2b41e2315d3725e687c2870a691aa64",
+    "intervals": [
+      [
+        1,
+        227
+      ]
+    ],
+    "responsibility": "Wires standalone delegate tools and commands, exposes the embedder marker and provides delegate helpers.",
+    "invariant": "Stand down when embedded. Prompt and tools must refer to the current session.",
+    "risk": "The original prompt hook can re-use old configuration after a rejected start. Config reads may complete after shutdown.",
+    "test": "pi-subagents/tests/delegate-toggle.test.ts"
+  },
+  {
+    "path": "src/agent/pi-subagents.ts",
+    "oid": "d82e68d9d0f6cf25f3b3642b59a268552027e47b",
+    "intervals": [
+      [
+        1,
+        267
+      ]
+    ],
+    "responsibility": "Connects the host Pi session lifecycle to the embedded delegate component, settings, widgets and prompts.",
+    "invariant": "Keep the disabled and OMP paths separate. A pending session start must not outlive the session.",
+    "risk": "State shared by callbacks may retain the prior project prompt if the next host is unsupported.",
+    "test": "tests/pi-subagents-wiring.test.ts, tests/pi-commands.test.ts"
+  },
+  {
+    "path": "src/logger.ts",
+    "oid": "b54c5ba9bec7ae0e103db11ac6b3f5211de48130",
+    "intervals": [
+      [
+        1,
+        500
+      ]
+    ],
+    "responsibility": "Attribute messages to an async session, rotate the file stream and fall back to stderr if delivery fails",
+    "invariant": "A failed file write must restore the stderr fallback and warn once per incident. A diagnostic hook must not re-enter the failed stream.",
+    "risk": "The pin writes the full log path and OS failure text to stderr. Session tags bypass the message scrubber. Capture receives the raw caller message by design.",
+    "test": "tests/bc2-log-delivery.test.ts, tests/logger-silent-loss.test.ts, tests/logger-session-tag.test.ts, tests/logger-rotation.test.ts"
+  },
+  {
+    "path": "src/log-mask.ts",
+    "oid": "ef818b6baaa5079cb217c2f778f9ac58bb60c757",
+    "intervals": [
+      [
+        1,
+        386
+      ]
+    ],
+    "responsibility": "Separate local, diagnostic and publication redaction policies for URLs, paths, credentials, addresses and headers",
+    "invariant": "Allowing local hostnames must not disable credential masking or publish private hosts in URLs.",
+    "risk": "Credential patterns recognize selected shapes only. The underscore in IP-prefixed session IDs is a word character. URL paths are retained and can themselves contain secrets. When a replacement includes angle brackets, the embedded URL scanner stops in the middle of the URL. Retrying long runs of incomplete JWT headers can also stall delivery.",
+    "test": "tests/log-mask-linear.test.ts, tests/log-mask.test.ts, tests/bc2-log-delivery.test.ts"
+  },
+  {
+    "path": "tests/web-logs-view.test.ts",
+    "oid": "0824c9371d2f8c8992d71a0910ab7796fd0ee745",
+    "intervals": [
+      [
+        1,
+        176
+      ]
+    ],
+    "responsibility": "Exercise two in-process HTTP turns, session filters, surrounding log windows and a complete retained export",
+    "invariant": "The time window includes unrelated nearby rows. All retained rows must survive full export beyond 100000 rows.",
+    "risk": "The fixture uses loopback attribution and a single local log. It does not establish access control for administrative log routes or confidentiality of every event.",
+    "test": "tests/web-logs-view.test.ts, tests/bc2-log-delivery.test.ts"
+  },
+  {
+    "path": "src/agent/host-log.ts",
+    "oid": "0b7678b7c7d9cb910b7fbf2eef34c5b43edf02ea",
+    "intervals": [
+      [
+        1,
+        41
+      ]
+    ],
+    "responsibility": "Append native lane diagnostics with a timestamp and origin without disturbing the interactive host terminal.",
+    "invariant": "Reopen the rotated log on each append. Never print on the terminal on failure. Apply the same filtering as the proxy.",
+    "risk": "At the pin, inserting placeholders before parsing a URL can expose its private host or the rest of the query. The origin argument is a trusted host label.",
+    "test": "tests/log-mask.test.ts, tests/loopback-diagnostic-hosts.test.ts, tests/bc2-log-delivery.test.ts"
+  },
+  {
+    "path": "src/tool-ring.ts",
+    "oid": "c84e5e4249a88a7a40e5fa6e3fb958bb9ebf4512",
+    "intervals": [
+      [
+        1,
+        230
+      ]
+    ],
+    "responsibility": "Record recently observed tool calls by canonical hash per session and host tool-use ID across sessions, using separate TTL and capacity rules.",
+    "invariant": "Preserve forwarded bytes. Repeated witnesses survive eviction of an older duplicate. Return all sessions on hash ambiguity and none for invalid arguments.",
+    "risk": "An object passes through recursive canonicalization outside the parse-error handler. Arrays are accepted as objects, and missing host IDs rely on the caller's routing ladder. Session count has no explicit cap.",
+    "test": "tests/tool-ring.test.ts"
+  },
+  {
+    "path": "src/prefix-affinity.ts",
+    "oid": "d7b1d8b26cb2e734ca6440671efe7f31944f3324",
+    "intervals": [
+      [
+        259,
+        272
+      ]
+    ],
+    "responsibility": "Build sorted-key JSON for caller-owned input without mutating it or inheriting prototype keys.",
+    "invariant": "Array order remains significant. Plain-object key order is irrelevant.",
+    "risk": "The recursive sort expects a bounded JSON tree. Callers must handle non-serializable input, invalid numbers and excessive depth.",
+    "test": "tests/affinity-json-own-keys.test.ts, tests/tool-ring.test.ts"
+  },
+  {
+    "path": "src/compress-tool.ts",
+    "oid": "3d646eb2478e7398f73c828e3a58774f37ddf4ce",
+    "intervals": [
+      [
+        1,
+        804
+      ]
+    ],
+    "responsibility": "Serve kernel tool aliases and four protocol-specific schemas, attach prompt sections and host notes, normalize compression input and extract Responses text triggers.",
+    "invariant": "Preserve served schemas, bytes outside triggers, literal arguments, source order and distinct call identities. Keep optional capabilities consistent with each lane.",
+    "risk": "Grouping by tool changes order. Reprocessing joined text can form extra calls, and a quoted marker can split a JSON value. Double-escaped line recovery at the pin takes objects only.",
+    "test": "tests/bc2-compress-surface.test.ts, tests/fix-1439-responses-json-triggers.test.ts, tests/issue1494-compress-params.test.ts, tests/wire-contract-golden.test.ts"
+  },
+  {
+    "path": "src/compress-loop-responses.ts",
+    "oid": "935a76554ba1002b7b273aa381f35c47c960d8e9",
+    "intervals": [
+      [
+        1,
+        251
+      ]
+    ],
+    "responsibility": "Process non-streaming Responses calls, expose local visibility markers, preserve mixed turns and issue bounded replays with the host's transport configuration.",
+    "invariant": "A real tool keeps the reply on the client lane. Preserve adjacent call/result pairs and do not send a replay after cancellation.",
+    "risk": "At the pin the replay omits the client abort signal, logs excerpts of arguments and responses and flattens independent output parts when stripping triggers.",
+    "test": "tests/fix-responses-guard.test.ts, tests/proxy-responses-review.test.ts, tests/fix-1439-responses-json-triggers.test.ts"
+  },
+  {
+    "path": "src/stream-responses.ts",
+    "oid": "437e8bbac877980e8f1858ef4992b2f5c97e2b53",
+    "intervals": [
+      [
+        1,
+        73
+      ]
+    ],
+    "responsibility": "Riscrittura JSON Responses, funzioni sincrona e asincrona con generatore comune.",
+    "invariant": "Conservare gli elementi dell'host e filtrare gli echi prima della ricevuta. Eseguire ogni compress una sola volta.",
+    "risk": "L'anteprima JSON su tag-echo può esporre il testo. Un compress già eseguito dal ciclo testuale non deve tornare fra gli elementi da riscrivere.",
+    "test": "tests/bc2-responses-diagnostics.test.ts, tests/bc2-responses-parts.test.ts e tests/tag-echo.test.ts."
+  },
+  {
+    "path": "src/stream-google.ts",
+    "oid": "a722e2119a9e285667e3caaea880f5c0ed97d7b7",
+    "intervals": [
+      [
+        40,
+        66
+      ]
+    ],
+    "responsibility": "Conversione delle parti chiamata, conservazione della firma e pulizia del testo JSON.",
+    "invariant": "Non riscrivere testo firmato o pensiero. Conservare le vere chiamate dell'host.",
+    "risk": "Log del testo al rilevamento dei tag e consegna dichiarata durante il drenaggio dei recuperi.",
+    "test": "tests/bc2-responses-diagnostics.test.ts e tests/proxy-noinject-tag-strip.test.ts."
+  },
+  {
+    "path": "src/stream-openai.ts",
+    "oid": "c13ce1d99cdf7ccc82210cbaaf30e28c6274a09e",
+    "intervals": [
+      [
+        46,
+        70
+      ]
+    ],
+    "responsibility": "Filtro degli echi e composizione della ricevuta per Chat senza streaming.",
+    "invariant": "Mantenere le chiamate non convertite e la prosa visibile nel campo originario.",
+    "risk": "La pulizia dell'eco registra l'anteprima della risposta.",
+    "test": "tests/bc2-responses-diagnostics.test.ts e tests/tag-echo.test.ts."
+  },
+  {
+    "path": "src/compress-loop-anthropic.ts",
+    "oid": "3f85a4888c7b9756c66a48f620b4efbcf65b1d5f",
+    "intervals": [
+      [
+        93,
+        166
+      ]
+    ],
+    "responsibility": "Replay JSON di Messages con sole chiamate locali, firma e invio.",
+    "invariant": "Non rieseguire la chiamata al limite dei round, mantenere i blocchi di pensiero verbatim e associare gli ID dei risultati.",
+    "risk": "Errore remoto e identificatore nei log, attesa del lock non annullabile, consegna dei recuperi prima dell'esito del reinvio.",
+    "test": "tests/issue5957-nonstream-anthropic-proxy-loop.test.ts e tests/bc2-responses-diagnostics.test.ts."
+  },
+  {
+    "path": "src/store.ts",
+    "oid": "fe180fe99c84ab7604db2c44154ad275db0cb5a4",
+    "intervals": [
+      [
+        1,
+        433
+      ]
+    ],
+    "responsibility": "Politica CCR e ridimensionamento delle immagini, adozione del content store, recupero, export e consegna degli intervalli.",
+    "invariant": "L'identità dell'originale dipende anche dalla sessione e dal contenuto. Solo l'export riuscito può produrre il puntatore. Il recupero CCR diretto non richiede un successivo invio.",
+    "risk": "Sul pin due sessioni con lo stesso ref possono sovrascrivere l'export. Le metriche sommano caratteri UTF-16 come byte. La coda degli intervalli è drenata prima della risposta. Il recupero inline deve verificare il digest anche per messaggi brevi. Una discordanza non autorizza la restituzione dell'anteprima.",
+    "test": "tests/bc2-retrieval-files.test.ts, tests/ccr-plugin.test.ts, tests/store.test.ts e tests/fork-ccr-adoption.test.ts. tests/bc2-original-integrity.test.ts."
+  },
+  {
+    "path": "kernel/src/content-store.ts",
+    "oid": "49ba2fe3255d7b877ec8f6818e5a9d1514e93005",
+    "intervals": [
+      [
+        1,
+        189
+      ]
+    ],
+    "responsibility": "Archivio puro per hash UTF-8 e ref, inserimento immutabile, lettura, riallineamento dei riferimenti al ledger e statistiche.",
+    "invariant": "Un solo originale per hash e primo inserimento per riferimento nella generazione. Le chiavi vive precedono gli alias storici.",
+    "risk": "Un alias senza mapping può perdere il suo riferimento per collisione. totalChars conta unità UTF-16. L'host deve isolare generazioni e controllare l'integrità dei contenuti.",
+    "test": "tests/issue4733-ccr-restamp.test.ts, tests/ccr-v2.test.ts e tests/bc2-retrieval-files.test.ts."
+  },
+  {
+    "path": "src/acp-status.ts",
+    "oid": "d66d084bdefed50f23c26b8ea0f79beba64efe9d",
+    "intervals": [
+      [
+        465,
+        480
+      ]
+    ],
+    "responsibility": "Report CCR con quantità, successo di recupero e stime.",
+    "invariant": "Non leggere l'archivio per il report CCR a funzione disabilitata. Esplicitare le stime.",
+    "risk": "Le sostituzioni previste non sono una misura del traffico netto dopo serializzazione e recuperi.",
+    "test": "tests/acp-status.test.ts, tests/bc2-store-bytes.test.ts."
+  },
+  {
+    "path": "src/web/client.ts",
+    "oid": "3a0eb47ecf67bee767bfad761ca85ffce0d2af03",
+    "intervals": [
+      [
+        3551,
+        3562
+      ]
+    ],
+    "responsibility": "Dettaglio web dei contatori di contesto, recuperi ed archivio.",
+    "invariant": "Distinguere dati misurati da stime e mantenere le traduzioni.",
+    "risk": "Una riduzione stimata nel testo potrebbe essere interpretata come costo netto risparmiato.",
+    "test": "tests/web-sessions.test.ts, tests/web-i18n.test.ts e tests/bc2-store-bytes.test.ts. Controllo visivo live da svolgere."
+  },
+  {
+    "path": "tests/wire-contract.test.ts",
+    "oid": "0fad7d170b9756412d92895e72ac0d66fc711718",
+    "intervals": [
+      [
+        22,
+        36
+      ],
+      [
+        430,
+        476
+      ],
+      [
+        561,
+        578
+      ]
+    ],
+    "responsibility": "Validazione dei tool pubblicati dal kernel e manifesti facoltativi, comprese due tabelle con accesso per chiave al namespace K.",
+    "invariant": "Le liste qui verificate contengono cinque array, venticinque strumenti e due configurazioni predefinite distinte. Controllare separatamente gli strumenti esclusi da Responses.",
+    "risk": "L'import del namespace da solo non attesta un uso di tutti gli export. Le validazioni del protocollo non misurano il comportamento su un provider reale.",
+    "test": "audit/package-origins.test.ts, tests/wire-contract.test.ts e tests/wire-contract-golden.test.ts."
+  },
+  {
+    "path": "src/loop/adapter-anthropic.ts",
+    "oid": "49d2ed05c6729b70e521496f6ea757593963083e",
+    "intervals": [
+      [
+        6,
+        8
+      ],
+      [
+        330,
+        338
+      ],
+      [
+        340,
+        342
+      ]
+    ],
+    "responsibility": "Adattatore anthropic per il ciclo di compressione, segnalazione delle eco nei flussi.",
+    "invariant": "Distinguere la rimozione ordinaria dal frammento scartato alla fine del flusso. Il log non modifica il risultato del filtro.",
+    "risk": "Una parte del testo del modello può entrare nella diagnostica anthropic prima della mascheratura.",
+    "test": "tests/bc2-echo-diagnostics.test.ts, tests/issue5192-drain-head-audit.test.ts."
+  },
+  {
+    "path": "src/loop/adapter-openai.ts",
+    "oid": "50afc60eef83ac6c13eb6e535425aba520f9da93",
+    "intervals": [
+      [
+        4,
+        6
+      ],
+      [
+        324,
+        332
+      ],
+      [
+        334,
+        336
+      ]
+    ],
+    "responsibility": "Adattatore openai per il ciclo di compressione, segnalazione delle eco nei flussi.",
+    "invariant": "Distinguere la rimozione ordinaria dal frammento scartato alla fine del flusso. Il log non modifica il risultato del filtro.",
+    "risk": "Una parte del testo del modello può entrare nella diagnostica openai prima della mascheratura.",
+    "test": "tests/bc2-echo-diagnostics.test.ts, tests/issue5192-drain-head-audit.test.ts."
+  },
+  {
+    "path": "src/loop/adapter-google.ts",
+    "oid": "a3ee06c30e76b8da697b467e3d144e54c42b0f6f",
+    "intervals": [
+      [
+        4,
+        6
+      ],
+      [
+        541,
+        549
+      ],
+      [
+        551,
+        553
+      ]
+    ],
+    "responsibility": "Adattatore google per il ciclo di compressione, segnalazione delle eco nei flussi.",
+    "invariant": "Distinguere la rimozione ordinaria dal frammento scartato alla fine del flusso. Il log non modifica il risultato del filtro.",
+    "risk": "Una parte del testo del modello può entrare nella diagnostica google prima della mascheratura.",
+    "test": "tests/bc2-echo-diagnostics.test.ts, tests/issue5192-drain-head-audit.test.ts."
+  },
+  {
+    "path": "src/loop/adapter-responses.ts",
+    "oid": "8b418cd9ba1729dbdbfe782dbbc1bcb62a4b3804",
+    "intervals": [
+      [
+        8,
+        10
+      ],
+      [
+        428,
+        436
+      ],
+      [
+        438,
+        440
+      ]
+    ],
+    "responsibility": "Adattatore responses per il ciclo di compressione, segnalazione delle eco nei flussi.",
+    "invariant": "Distinguere la rimozione ordinaria dal frammento scartato alla fine del flusso. Il log non modifica il risultato del filtro.",
+    "risk": "Una parte del testo del modello può entrare nella diagnostica responses prima della mascheratura.",
+    "test": "tests/bc2-echo-diagnostics.test.ts, tests/issue5192-drain-head-audit.test.ts."
+  },
+  {
+    "path": "src/loop/adapter-commandcode.ts",
+    "oid": "ff16644df3be338e3f241cbf416ba14e5bb136aa",
+    "intervals": [
+      [
+        8,
+        10
+      ],
+      [
+        85,
+        87
+      ]
+    ],
+    "responsibility": "Adattatore commandcode per il ciclo di compressione, segnalazione delle eco nei flussi.",
+    "invariant": "Distinguere la rimozione ordinaria dal frammento scartato alla fine del flusso. Il log non modifica il risultato del filtro.",
+    "risk": "Una parte del testo del modello può entrare nella diagnostica commandcode prima della mascheratura.",
+    "test": "tests/bc2-echo-diagnostics.test.ts, tests/issue5192-drain-head-audit.test.ts."
+  },
+  {
+    "path": "src/loop/tag-echo-filter.ts",
+    "oid": "db33fd7a684c9416f25aa8ca2b4ac4515900c189",
+    "intervals": [
+      [
+        1,
+        12
+      ]
+    ],
+    "responsibility": "Filtrare le imitazioni dei tag di cronologia durante la generazione del modello.",
+    "invariant": "Una eco eliminata non deve propagarsi tramite il replay nel turno successivo.",
+    "risk": "Frammenti interrotti o attributi possono racchiudere testo privato, anche quando il tag non è completo.",
+    "test": "tests/tag-echo.test.ts, tests/tag-echo-chunking-determinism.test.ts, tests/bc2-echo-diagnostics.test.ts."
+  },
+  {
+    "path": "src/stream-error.ts",
+    "oid": "2054993913b29c42e169a9252264d03aceea40a8",
+    "intervals": [
+      [
+        175,
+        222
+      ],
+      [
+        251,
+        279
+      ]
+    ],
+    "responsibility": "Distinguere e comunicare tagli di streaming nei vari formati mantenendo la diagnostica nel proxy.",
+    "invariant": "Non duplicare il terminale Google già consumato, mantenere il percorso trasparente dell'host e separare i metadati dalla risposta.",
+    "risk": "La serializzazione diretta dell'oggetto diagnostico conserva anche il testo di eventi incompleti o anteprime dei chiamanti precedenti.",
+    "test": "tests/bc2-cut-diagnostics.test.ts, tests/issue2328-terminal-diag.test.ts, tests/issue2563-transparent-truncation.test.ts."
+  },
+  {
+    "path": "pi-subagents/tests/delegate-widget-refresh.test.ts",
+    "oid": "fbc99d3f3eb9013ca91aafb3c3daf185d87bcdb7",
+    "intervals": [
+      [
+        1,
+        244
+      ]
+    ],
+    "responsibility": "Verificare il widget dei delegati Pi al passaggio da attesa a esecuzione e al termine delle attività con concorrenza uno.",
+    "invariant": "Ogni ID lanciato deve ricevere una notifica terminale e il timer deve fermarsi dopo la rimozione del widget.",
+    "risk": "Due risultati aggregati in un unico messaggio causano un falso timeout. Due messaggi per lo stesso risultato potevano invece superare il vecchio controllo.",
+    "test": "pi-subagents/tests/delegate-widget-refresh.test.ts, pi-subagents/tests/delegate-turn-end-notify.test.ts, pi-subagents/tests/delegate-settle-notify.test.ts."
   }
 ]

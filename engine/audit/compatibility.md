@@ -1,6 +1,6 @@
 # BC2 · compatibilità verificata in locale
 
-Pin upstream `935d3ae3255da49070e7916de7e779a2847b4fe7`. Windows x64, Node 26.13.1. Ogni riga distingue ciò che è stato eseguito dai limiti ancora aperti. Le esecuzioni si sovrappongono e i loro conteggi non vanno sommati. I risultati storici del pin restano in [offline-results.json](./offline-results.json). Le prove successive sono in [phase1-offline.json](./phase1-offline.json) e [STATUS.md](../STATUS.md).
+Pin upstream `935d3ae3255da49070e7916de7e779a2847b4fe7`. Windows x64, Node 26.13.1. Ogni riga distingue ciò che è stato eseguito dai limiti ancora aperti. Le esecuzioni si sovrappongono e i loro conteggi non vanno sommati. I risultati storici del pin restano in [offline-results.json](./offline-results.json). Le prove successive sono in [phase1-offline.json](./phase1-offline.json) e [guida alle prove pubbliche](../../TESTING.md).
 
 ## Proxy sperimentale
 
@@ -9,11 +9,13 @@ Pin upstream `935d3ae3255da49070e7916de7e779a2847b4fe7`. Windows x64, Node 26.13
 | OpenAI Chat | /v1/chat/completions | Invio misurato e rifiuto 413. te_0, scadenza, conflitti, nuovo turno e rilettura SQLite | Nessun modello commerciale |
 | OpenAI Responses | /v1/responses | Invio misurato e rifiuto 413 | te_0 su questo formato verificato nel recupero in memoria |
 | Anthropic Messages | /v1/messages | Invio misurato e rifiuto 413 | Nessuna attestazione di costo per media e thinking |
-| Google | /v1beta/models/bc2-test:generateContent | Modello ricavato dal percorso, invio misurato e rifiuto 413 | Conteggio per streamGenerateContent verificato nel misuratore, nessun servizio reale |
+| Google | /v1beta/models/bc2-test:generateContent e streamGenerateContent?alt=sse | Modello dal percorso e rifiuto 413 su generateContent. Ricevute e testo su SSE anche con il plugin | Provider sintetico locale, nessuna misura sul servizio Google |
 
 [Recupero esplicito a caldo](../docs/bc2/07-budget-overflow.md#adr-084--recupero-esplicito-della-sessione-residente) in tests/bc2-proxy.test.ts su Node 24.24.0 e 26.13.1. Per ciascun protocollo tre casi positivi con la stessa connessione SQLite e un rifiuto per sorgente modificata. Il chiamante è interno al fork. Nessuna operazione amministrativa esposta al client.
 
-Le quattro prove HTTP verificano che il corpo accettato corrisponda ai byte misurati e che il provider simulato non riceva il corpo respinto. Con campioni testuali sintetici, le quattro risposte riportano 8000 token di contesto inclusa la cache una sola volta. Il recupero te_0 di [bc2-budget.test.ts](../tests/bc2-budget.test.ts) usa sui quattro formati un archivio in memoria e un contatore simulato. La prova da 5.505.064 byte con coda satura, persistenza e invio reale su loopback riguarda Chat.
+La [matrice SSE](../tests/bc2-proxy.test.ts) copre i quattro protocolli con e senza plugin e con e senza testo visibile. Sedici ricevute di 8000 token di ingresso ciascuna e otto campioni del primo testo, con prezzi di prova. Il protocollo di rete è reale su loopback, i contenuti del provider sono sintetici.
+
+Le quattro prove HTTP verificano che il corpo accettato corrisponda ai byte misurati e che il provider simulato non riceva il corpo respinto. Con campioni testuali sintetici, le quattro risposte riportano 8000 token di contesto inclusa la cache una sola volta. Il recupero te_0 di [bc2-budget.test.ts](../tests/bc2-budget.test.ts) usa sui quattro formati un archivio in memoria e un contatore simulato. [La prova da 5,5 MB](../docs/bc2/07-budget-overflow.md#adr-092--segmenti-residui-nella-compressione-locale) con coda satura, persistenza e invio su loopback copre ora anche Responses, Messages e Google. In ogni protocollo sono stati riletti 121 messaggi originali. I valori del contatore sono sintetici.
 
 ## Client, trasporti e modelli
 
@@ -21,11 +23,13 @@ Le quattro prove HTTP verificano che il corpo accettato corrisponda ai byte misu
 |---|---|---|
 | Codex CLI 0.171.0 | Launcher upstream con provider Responses simulato, home isolate, compressione e controllo, history, profili e concorrenza. 11/12 con uscita naturale, 1 skip Docker | Non attiva il misuratore BC2. Da verificare il caso di vecchie variabili del launcher senza configurazione del client |
 | Plugin e protocollo envelope | Fixture HTTP locali e matrice delle decisioni upstream. 198/198 plugin, 17/17 envelope | Installazione e comportamento con utenti reali |
-| Claude Code, Gemini CLI, Pi, dsh, OpenCode | Nessuna convalida completa di BC2 sul client reale | Integrazione e parità da verificare separatamente per client |
+| Claude Code 2.1.329 e Codex 0.171.0 | [MCP con memoria di progetto e proxy](https://github.com/lorebotta/bc2-context-lab/blob/cc42da2b1a5726ac91e2e070ccbbe91838eb38a3/TESTING.md) con provider locali simulati. Trasferita una nota esatta tra i due client in entrambe le direzioni | Nessun confronto di qualità reale o misuratore BC2 di produzione |
+| Pi 0.83.0 | [Selezione su Pi CLI](https://github.com/lorebotta/bc2-context-lab/actions/runs/49213786830), sei casi con provider simulato su Ubuntu, integrazione e componente su Ubuntu e Windows | Nessuna misura di qualità con modello reale |
+| Gemini CLI, dsh, OpenCode | Nessuna convalida completa di BC2 sul client reale | Integrazione e parità da verificare separatamente per client |
 | Trasporto | Server HTTP locale opzionale, invio diretto e trasporto iniettato | MITM, upgrade WebSocket e richieste fuori dal trasporto misurato esclusi dal risultato |
 | qwen4-35b-a3b | Solo numeri della segnalazione #8536 e simulazione | Inferenza, template, tokenizer, costo reale, benchmark same-model |
 | ByteLevel BPE | Tokenizer sintetico fissato da SHA-256, confronto con tokenizers 0.23.3, solo testo fino a 1 MiB | Nessun template del provider convalidato. Il callback di rendering è fidato |
-| Sistema | Windows x64, SQLite integrato in Node | Linux, macOS, arm64, Bun e isolamento di rete del processo nativo |
+| Sistema | Windows x64 locale e [selezione CI](https://github.com/lorebotta/bc2-context-lab/actions/runs/49214496272) su Windows e Ubuntu, Node 24 e 26 | macOS, arm64, Bun e isolamento di rete del processo nativo |
 
 ## Ripetizione e rollback
 

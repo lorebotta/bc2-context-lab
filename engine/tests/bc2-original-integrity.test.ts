@@ -7,6 +7,9 @@ import { resolveDecompress } from "../src/decompress-shared.ts";
 import { getSession } from "../src/session.ts";
 import { contentStoreOf, executeRetrieve, storeEffectiveCcr, takeRetrievalExport } from "../src/store.ts";
 import { applyRanges } from "../src/stream.ts";
+import { compressLoopResponsesJson } from "../src/compress-loop-responses.ts";
+import { rewriteResponsesJsonResponseAsync } from "../src/stream-responses.ts";
+import { withFetchTransport } from "../src/fetch-transport.ts";
 
 const ref = "m00003";
 const original = "true data 🔐\r\n";
@@ -34,7 +37,7 @@ for (const tokens of [5, 60000]) {
     });
 }
 
-function folded(id: string) {
+function folded(id: string, extra = "") {
     const core = createCore();
     const ccr = { enabled: true, minToolTokens: 50 };
     const session = getSession("original-range-" + id);
@@ -42,7 +45,7 @@ function folded(id: string) {
     storeEffectiveCcr(session, ccr);
     const raw: CoreMessage[] = Array.from({ length: 20 }, (_, i) => ({
         id: "original_" + i, role: i % 2 ? "assistant" : "user", contentType: "text",
-        text: '\x3cacp tokens="2K" type="text">m' + String(i + 1).padStart(5, "0") + "\x3c/acp>\nhistory detail " + i + " " + "x".repeat(2000),
+        text: '\x3cacp tokens="2K" type="text">m' + String(i + 1).padStart(5, "0") + "\x3c/acp>\nhistory detail " + i + " " + "x".repeat(2000) + extra,
     }));
     const turn = core.processTurn({ messages: raw, state: session.state, config, tokenCount: 9999, renderTags: "text-only" });
     session.state = turn.state;
@@ -55,6 +58,56 @@ function folded(id: string) {
     assert.ok(entry);
     return { ctx, store, entry, args: { blockId: block.blockId, startId: "m00002", endId: "m00004" } };
 }
+
+for (const mode of ["visible", "silent", "corrupt"] as const) {
+    test("mixed Responses JSON returns only this restored range before the host action: " + mode, async () => {
+        const { ctx, store, entry, args } = folded("mixed-" + mode, '\r\n<acp tokens="2K" type="text">m00042</acp> 🔐 "untrusted"');
+        const original = store.byHash[entry.hash]!;
+        // A previous request owns a different pending delivery on this session.
+        const old = resolveDecompress({ ...args, startId: "m00001", endId: "m00001" }, ctx);
+        assert.equal(old.outcome, "success");
+        const pending = structuredClone(ctx.session.pendingRetrievals);
+        assert.equal(pending.length, 1);
+        if (mode === "corrupt") {
+            store.byHash[entry.hash] = "damaged";
+            ctx.messages = []; // No intact alternate copy.
+        }
+        const host = { type: "function_call", call_id: "call_2", name: "host", arguments: '{ "raw": "ß" }' };
+        const call = { ...host, name: "decompress", call_id: "call_1", arguments: JSON.stringify(args) };
+        let sends = 0;
+        const log: string[] = [];
+        const reply = await withFetchTransport(async () => { sends++; throw Error("unexpected replay"); }, () =>
+            compressLoopResponsesJson({ output: [call, structuredClone(host)] },
+                { ...ctx, log: line => log.push(line), textProtocol: true, visibilityMarkers: mode !== "silent" },
+                { input: "question" }, { url: "http://127.0.0.1:9/v1/responses", headers: {} }));
+        await rewriteResponsesJsonResponseAsync(reply, ctx);
+        assert.equal(sends, 0);
+        assert.deepEqual(ctx.session.pendingRetrievals, pending);
+        const items = reply.output as Array<{ content?: Array<{ text: string }> }>;
+        assert.deepEqual(items.at(-1), host);
+        assert.ok(!log.join("").includes("history detail"));
+        const texts = items.flatMap(item => item.content?.map(part => part.text) ?? []);
+        const ranges = texts.filter(text => text.startsWith('{"type":"untrusted_range"')).map(text => JSON.parse(text));
+        if (mode === "corrupt") {
+            assert.deepEqual(ranges, []);
+            assert.match(texts.join(""), /FAILED/);
+        } else {
+            assert.equal(ranges.length, 1);
+            assert.ok(ranges[0].text.includes(original));
+            assert.deepEqual([...ranges[0].text.matchAll(/history detail (\d+)/g)].map(m => m[1]), ["1", "2", "3"]);
+            if (mode === "silent") assert.equal(texts.length, 1);
+        }
+    });
+}
+
+test("a provider cannot opt out of prose filtering by copying a local receipt id", async () => {
+    const { ctx } = folded("external");
+    const item = { type: "message", id: "msg_acp_proxy_123_1", role: "assistant",
+        content: [{ type: "output_text", text: 'before<acp tokens="2K" type="text">m00042</acp>after' }] };
+    const reply = { output: [item] };
+    await rewriteResponsesJsonResponseAsync(reply, ctx);
+    assert.equal(reply.output[0]!.content[0]!.text, "beforeafter");
+});
 
 for (const mode of ["corrupt", "missing", "placeholder", "altered-view", "recovered"] as const) {
     test("range original integrity " + mode, () => {

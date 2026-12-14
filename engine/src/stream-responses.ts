@@ -6,6 +6,18 @@ import { applyConfiguredCompression } from "./external-summary-compress.js";
 import { effectiveAbsorbConfig } from "./absorb.js";
 import { containsBiliInternalText, containsMarkerLineText, containsRenderTagText, containsToolCallEmissionText, stripResponsesText } from "./loop/tag-echo-filter.js";
 
+// Only locally created receipt objects can bypass the second prose pass.
+// Matching a public id, tag or content string is insufficient.
+const receipts = new WeakSet<object>();
+export function proxyReceipt(texts: string[]) {
+    const item = {
+        type: "message", id: `msg_acp_proxy_${Date.now()}_${texts.length}`, role: "assistant",
+        content: texts.map(text => ({ type: "output_text", text })),
+    };
+    receipts.add(item);
+    return item;
+}
+
 /**
  * Responses API (non-streaming) JSON rewriter: strips compress function_call
  * items from `output` and surfaces their result as a leading assistant message
@@ -41,7 +53,10 @@ function* rewriteResponsesJsonSteps(body: unknown, ctx: RewriteCtx): Generator<J
     if (containsRenderTagText(probe) || containsMarkerLineText(probe) || containsBiliInternalText(probe) || (absorbArmed && containsToolCallEmissionText(probe))) {
         ctx.log(`[tag-echo] stripped: non-stream responses output ACP echo (render tags/markers/internal artifacts)`);
         const requestText = absorbArmed ? JSON.stringify(ctx.messages) : undefined;
+        const output = b.output;
+        b.output = output.map(item => receipts.has(item) ? {} : item);
         stripResponsesText(b, absorbArmed, requestText);
+        for (const [i, item] of output.entries()) if (receipts.has(item)) b.output[i] = item;
     }
     let converted = false;
     let sawReal = false;

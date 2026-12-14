@@ -1,6 +1,20 @@
 # Pin 935d3ae3255da49070e7916de7e779a2847b4fe7
 
-Run `node --test audit/inventory.test.ts` to check the progress figures in STATUS.md and HANDOFF.md. Only a nonempty file whose validated intervals cover every line counts as fully read. The module check compares the STATUS matrix with the architecture specification and the dated execution report. Formal acceptance is a separate decision under the roadmap.
+For a public checkout, start with [the module checks](../../MODULES.md). The historical inventory and pin comparisons below use the original development repository, its Git revisions and local journals. They cannot be replayed from this export alone.
+
+## Evidence by file
+
+From the local fork, query the existing ledger, review annotations and binary manifest together. The selectors match exact keys in the ledger. A directory group emits one JSON object per line. Use `_root` for top-level files.
+
+```powershell
+node --import ./audit/preload-local.mjs audit/file-evidence.ts --summary
+node --import ./audit/preload-local.mjs audit/file-evidence.ts --file src/preflight.ts
+node --import ./audit/preload-local.mjs audit/file-evidence.ts --group kernel
+```
+
+`reviewed` and `missing` use inclusive line numbers starting at one. Only the recorded ranges at the original OID contribute to the inspected line count. Read the human annotation in `review` in the context of those ranges. A binary has separate provenance and null missing ranges. The path-based `checklist` suggests what to inspect next. The import `signals` flag potential access to resources. Both are heuristics. Neither verifies code behavior. Imports include lexical and type-only references and are deduplicated. A direct test link indicates a lexical import, with no assertion about execution or indirect coverage.
+
+The summary fingerprints the compact JSON rows ordered by path with LF endings and SHA-256. Changing a review, checklist or reference can change this digest even with identical source bytes. Compare `oid` and `sha256` for source identity. Run `node --import ./audit/preload-local.mjs --test audit/*.test.ts` separately to verify original Git objects, tests, recorded intervals, provenance and progress figures. The view does not change any files.
 
 ## Original source lines affected by the fork
 
@@ -8,29 +22,31 @@ Run `node --test audit/changed-source.test.ts audit/inventory.test.ts` from the 
 
 The 1,051 original lines across 51 modified files include comments, whitespace and imports. This check covers the original sites, leaving the semantics of new code, 52 added files, other directories and later changes for separate review. Keep both revisions locally. To evaluate another checkpoint, preserve this historical test and compute its new denominator independently.
 
-## Module execution
+The same check compares the pin with `d948b0ad3` independently. It covers 1,075 original lines across 52 modified files. The 52 new files are outside both original-line counts. The Codex replay fix adds a raw marker pass review and checks the location where the Responses handler removes positional identity fields before the walk.
 
-Use a fresh directory outside the checkout for each run. Run in PowerShell from the fork root with a clean source tree and the local test dependencies installed. Keep the raw profiles and logs local. They can contain source text and machine paths.
+The `54980417b` checkpoint covers 1,077 original lines across 52 modified files. The extra original lines are adjacent to the preflight span loop. [ADR 092](../docs/bc2/07-budget-overflow.md#adr-092--segmenti-residui-nella-compressione-locale) records the long-history case and the budget limits.
+
+At `eb42cc5ac` the comparison covers 1,096 original lines across 53 modified host files. The vendored Pi entry point is counted separately, with 14 affected original lines. The test verifies its version in both lockfiles and checks that the kernel tree is unchanged. See [ADR 093](../docs/bc2/13-api-integrazioni.md#adr-093--istruzioni-di-delega-limitate-alla-sessione-pi).
+
+At `0c2c005e5` the comparison covers 1,108 original lines across 54 modified host files. The added coverage includes the logger, the startup message and the use of session labels. [ADR 096](../docs/bc2/14-sicurezza.md#adr-096--avvio-del-logger-e-tag-di-sessione) describes the scope and limitations.
+
+## Offline transport retries
+
+The main transport test for #1688 expects an unresolvable reserved name. With the local socket guard alone, it receives the guard's network-disabled error before DNS. The additional fixture below simulates a fetch failure with an ENOTFOUND cause only for the exact GET in that test. All other requests still go through the original fetch and the loopback guard. The original test checks the retry count and error chain. Three simulated calls must be visible in the log. This exercises the retry policy without testing the operating system resolver.
 
 ```powershell
-$profiles = (New-Item -ItemType Directory -Path ("../bc2-matrix-" + [guid]::NewGuid())).FullName
-$suites = Get-Content STATUS.md | ForEach-Object { if ($_ -match '^\| M\d+ .+\((tests/[^)]+)\)') { $Matches[1] } } | Sort-Object -Unique
-$previous = $env:NODE_V8_COVERAGE
-try {
-    $env:NODE_V8_COVERAGE = $profiles
-    node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 @suites *> "$profiles.log"
-    if ($LASTEXITCODE) { throw "Module tests failed" }
-} finally {
-    $env:NODE_V8_COVERAGE = $previous
-}
-node audit/module-execution.mjs $profiles "$profiles.log"
+node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import ./audit/preload-failed-dns.mjs --import tsx --test tests/main-path-transport-retry.test.ts
 ```
 
-[The report](module-execution.json) records one named operation per principal source file in §04. Each count is the entry range of that function in the V8 profile of one isolated test suite. A positive count confirms execution. It does not measure branch coverage, feature completeness or production performance. A suite can exercise several modules and the representative test in STATUS can cover another function in the same module. Keep previous results traceable in Git when updating both documents and the report. The roadmap assigns no overall completion weights.
+## Module execution
+
+From the public repository root, run `npm run setup:engine` followed by `npm run test:modules`. The [runner](../../audit/test-modules.mjs) uses the suite names from the [historical report](module-execution.json). It runs them in isolated processes and checks fresh V8 function entry counts. The old counts are never used as results. The temporary profiles may contain source text and paths. Keep them private.
 
 ## Inventory
 
-Run `node audit/inventory.ts` then `node --test audit/inventory.test.ts` on Node 26 with dependencies installed. Git ls-tree and cat-file --batch read committed blobs without Windows newline conversion. Hashes cover raw bytes, including generated artifacts. Lines count LF and a final unterminated line. Null means binary or invalid UTF-8. Imports are lexical candidates from TypeScript, directTests resolves relative paths with .js mapped to .ts. Neither establishes runtime reachability. Empty reviewed arrays indicate no semantic sign-off. The partial observations below supplement those arrays. Unlisted regions remain open for review. SBOM is the root lock graph from npm sbom --offline --package-lock-only --sbom-format=cyclonedx. License and advisory clearance for dependencies is pending.
+Run `node audit/inventory.ts` then `node --test audit/inventory.test.ts audit/pin-links.test.ts` on Node 26 with dependencies installed and the upstream pin in local Git history. Git ls-tree and cat-file --batch read committed blobs without Windows newline conversion. Hashes cover raw bytes, including generated artifacts. Lines count LF and a final unterminated line. Null means binary or invalid UTF-8. A separate check verifies directory membership, mode, object ID, size, SHA-256 and line counts against Git for all 2,940 paths.
+
+Imports are lexical candidates from TypeScript. The directTests list records each importing test file once, including type-only references. It resolves relative paths with .js mapped to .ts and the five entry points built by the two local packages. The test independently derives these entries from package manifests at the pin. There are 7,748 distinct links to 446 files. Computed imports, transitive calls and runtime branch coverage require separate checks. Empty reviewed arrays indicate no semantic sign-off. The partial observations below supplement those arrays. Unlisted regions remain open for review. SBOM is the root lock graph from npm sbom --offline --package-lock-only --sbom-format=cyclonedx. License and advisory clearance for dependencies is pending.
 
 | File and lines inspected | Responsibility and dependency | Invariant, risk and check |
 |---|---|---|
@@ -361,3 +377,28 @@ node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --
 ```
 
 [Il preload dedicato](preload-fake-children.mjs) intercetta i due percorsi di pulizia del launcher, process.kill e spawnSync di taskkill o kill. Permette la verifica di esistenza con segnale zero. Ogni processo di test deve riportare `FAKE_CHILD_ATTEMPTS 0`. Qualsiasi tentativo intercettato porta a un esito negativo anche se la pulizia ignora l'errore. La verifica vale per queste API e queste fixture. Evitare questo preload nelle prove con veri processi figli, che richiedono la pulizia ordinaria.
+
+## Imports through local packages
+
+```powershell
+node --import ./audit/preload-local.mjs audit/package-origins.ts --summary
+node --import ./audit/preload-local.mjs audit/package-origins.ts --file kernel/src/wire/google.ts
+node --import ./audit/preload-local.mjs audit/package-origins.ts --file tests/adapter-google.test.ts
+node --import ./audit/preload-local.mjs audit/package-origins.ts --gaps
+```
+
+[Package origins](package-origins.ts) reads the Git objects at the pin and verifies their ledger hashes. The installed TypeScript compiler maps imports of the five local package entrypoints to declarations inside the pin. This includes relative imports of the same entries. The resolver is confined to the original package sources and never loads package code. A link contains a test, its original module specifier, the module line, the exported name and the declaration path and line. Explicit type-only references are flagged. An ordinary import does not imply actual runtime use.
+
+The only namespace binding at this pin is the K import in tests/wire-contract.test.ts. Its two tables and two property reads are tied to the original blob and the recorded manual review. Their lines appear as reviewedLine. Unsupported dynamic expressions and missing exports stay visible under --gaps. Two legacy kernel fixtures import a missing SessionState type. See [the decision record](../docs/bc2/02-audit-upstream.md#adr-110--origine-dei-simboli-importati-dai-test). The new links are separate from directTests and cannot increase the manual reading count or establish test coverage.
+
+## Kernel fixture compatibility
+
+The upstream `kernel/tsconfig.json` checks production sources. The supplementary [configuration](tsconfig.kernel-tests.json) extends it to every TypeScript fixture, with the same strictness settings, no emit and support for TypeScript extensions. Run from the fork root.
+
+```powershell
+node ./node_modules/typescript/bin/tsc --noEmit --pretty false --project kernel/tsconfig.json
+node ./node_modules/typescript/bin/tsc --pretty false --project audit/tsconfig.kernel-tests.json
+node --import ./audit/preload-local.mjs audit/kernel-fixtures.ts --check
+```
+
+The [saved report](kernel-fixtures.json) identifies the pin, TypeScript version, Node types, configuration hash, file hashes and diagnostic locations. Each finding is a tuple of one-based line, one-based column and TypeScript error number. The second command prints the compiler messages. The last compares against the record and **returns the compiler exit code**, currently 2 even when the record matches. Use `--report` for JSON on stdout. The audit test checks that the record covers all 171 files and preserves the failure. No diagnostics are suppressed. Runtime execution is a separate CI job.

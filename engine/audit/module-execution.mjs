@@ -19,9 +19,10 @@ const pass = number("pass");
 assert.ok(tests > 0 && pass === tests);
 for (const name of ["fail", "skipped", "cancelled", "todo"]) assert.equal(number(name), 0);
 const url = file => pathToFileURL(resolve(file)).href;
-const suites = [...new Set(readFileSync("STATUS.md", "utf8").split(/\r?\n/)
-    .filter(line => /^\| M\d+ \|/.test(line))
-    .map(line => line.match(/\((tests\/[\w-]+\.test\.ts)\)/)[1]))].sort();
+// The public tree ships the suite list, but not the private development journal.
+// Only the paths are reused. Every count below comes from this run's profiles.
+const { suites } = JSON.parse(readFileSync(new URL("./module-execution.json", import.meta.url), "utf8"));
+assert.equal(new Set(suites).size, 16);
 const profiles = new Map();
 for (const file of readdirSync(directory)) {
     assert.match(file, /^coverage-[\d-]+\.json$/);
@@ -70,6 +71,13 @@ const calls = [
     assert.ok(Number.isSafeInteger(count) && count > 0, path + " / " + name);
     return { id, path, suite, name, count };
 });
-execFileSync("git", ["diff", "--quiet", "HEAD", "--", "src", "tests", "kernel"]);
-const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+assert.equal(new Set(calls.map(row => row.id)).size, 20);
+assert.equal(new Set(calls.map(row => row.path)).size, 25);
+const git = args => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+let commit = null;
+try {
+    if (git(["rev-parse", "--show-prefix"]) === "engine/" && !git(["status", "--porcelain", "--", "src", "tests", "kernel"])) {
+        commit = git(["rev-parse", "HEAD"]);
+    }
+} catch { /* ZIP downloads have no revision metadata. */ }
 console.log(JSON.stringify({ commit, node: process.version, platform: process.platform, tests, pass, suites, calls }, null, 2));
