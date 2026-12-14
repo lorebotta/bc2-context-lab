@@ -179,6 +179,21 @@ jobs:
           tests/bili-artifact-strip.test.ts
           tests/tag-echo-chunking-determinism.test.ts
           tests/verif-tag-echo-filter.test.ts
+      - name: Check interrupted plugin streams
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/bc2-cut-diagnostics.test.ts
+          tests/issue2328-terminal-diag.test.ts
+          tests/issue5951-reasoning-only-cut-replay.test.ts
+          tests/issue2171-zero-byte-truncation-retry.test.ts
+          tests/issue2563-transparent-truncation.test.ts
+          tests/upstream-truncation.test.ts
+          tests/commandcode-plugin-pipe.test.ts
+          tests/issue7666-degenerate-retry-multi-attempts.test.ts
+          tests/issue5981-truncated-upstream-compress.test.ts
+          tests/google-stream-errors.test.ts
+          tests/proxy-stream-error.test.ts
       - name: Check tool calls and session routing
         working-directory: engine
         run: >-

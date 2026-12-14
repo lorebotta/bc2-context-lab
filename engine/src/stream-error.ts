@@ -196,7 +196,7 @@ export interface TruncationDiag {
     lastEventTypes: string[];
     /** Dangling partial event left in the normalize buffer at EOF/cut. */
     eofBufferBytes: number;
-    /** First ≤80 chars of that dangling buffer, newlines flattened. */
+    /** @deprecated Older diagnostics included raw text. Omit in new reports. */
     eofBufferHead?: string;
     /** Finish reason already delivered before the cut (chat wires), if any. */
     finishReason?: string;
@@ -256,7 +256,7 @@ export function emitUpstreamTruncation(res: http.ServerResponse, protocol: Proto
         : transparent ? "passing through raw (host owns truncation handling, #2563)" : "emitting in-band error";
     // Diagnostics stay in the proxy's local log. Never attach upstream IDs or
     // transport details to client-visible SSE error metadata.
-    log?.(`[acp-proxy: upstream stream truncated (${protocol}) — ${action}${diag ? `; classification=${diag.classification} cause=${diag.cause}; diag=${JSON.stringify(diag)}` : ""}]`);
+    log?.(`[acp-proxy: upstream stream truncated (${protocol}) — ${action}${diag ? `; classification=${diag.classification} cause=${diag.cause}; diag=${JSON.stringify({ ...diag, eofBufferHead: undefined })}` : ""}]`);
     try {
         if (transparent && !finished) {
             // #2563: host-owned handling — deliver exactly what arrived

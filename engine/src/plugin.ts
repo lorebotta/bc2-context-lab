@@ -3329,7 +3329,7 @@ export async function pipePluginChatWithStrip(
         try {
             next = await refetch();
         } catch (e) {
-            log?.(`[plugin] degenerate-terminal retry failed (${e instanceof Error ? e.message : String(e)}); passing the empty turn through`);
+            log?.(`[plugin] degenerate-terminal retry failed (${describeReadError(e)}); passing the empty turn through`);
             return false;
         }
         if (!next) return false;
@@ -3402,7 +3402,7 @@ export async function pipePluginChatWithStrip(
         try {
             next = await refetch();
         } catch (e) {
-            log?.(`[plugin] zero-byte cut retry failed (${e instanceof Error ? e.message : String(e)}); falling through to the truncation signal (#2171)`);
+            log?.(`[plugin] zero-byte cut retry failed (${describeReadError(e)}); falling through to the truncation signal (#2171)`);
             return false;
         }
         if (!next) return false;
@@ -3457,7 +3457,7 @@ export async function pipePluginChatWithStrip(
         try {
             next = await refetch();
         } catch (e) {
-            log?.(`[plugin] reasoning-only cut retry failed (${e instanceof Error ? e.message : String(e)}); falling through to the truncation signal (#5951)`);
+            log?.(`[plugin] reasoning-only cut retry failed (${describeReadError(e)}); falling through to the truncation signal (#5951)`);
             return false;
         }
         if (!next) return false;
@@ -3492,10 +3492,9 @@ export async function pipePluginChatWithStrip(
         events: diagEvents,
         unparseableForwarded: diagUnparseable,
         bytes: diagBytes,
-        lastEventTypes: [...diagLastTypes],
-        eofBufferBytes: buf.length,
-        ...(buf.length > 0 ? { eofBufferHead: buf.slice(0, 80).replace(/[\r\n]+/g, "\\n") } : {}),
-        ...(finalFinishReason !== undefined ? { finishReason: finalFinishReason } : {}),
+        lastEventTypes: diagLastTypes.map(diagnosticEventLabel),
+        eofBufferBytes: Buffer.byteLength(buf),
+        ...(finalFinishReason !== undefined ? { finishReason: terminalLabel(finalFinishReason) } : {}),
         visibleChars: visibleTextChars,
         sawStrippedEcho,
         // #5951: the read error itself, so a cut that was not replayed names its
@@ -3517,11 +3516,7 @@ export async function pipePluginChatWithStrip(
             proseChars: proseAcc.length,
             answerProseChars: answerProse.trim().length,
         },
-        ...(upstreamMeta?.status !== undefined ? { upstreamStatus: upstreamMeta.status } : {}),
-        ...(upstreamMeta?.contentType !== undefined ? { upstreamContentType: upstreamMeta.contentType } : {}),
-        ...(safeDiagnosticId(upstreamMeta?.requestId) ? { upstreamRequestId: safeDiagnosticId(upstreamMeta?.requestId) } : {}),
-        ...(safeDiagnosticId(upstreamMeta?.opencodeLogId) ? { upstreamLogId: safeDiagnosticId(upstreamMeta?.opencodeLogId) } : {}),
-        ...(safeDiagnosticId(upstreamMeta?.cfRay) ? { upstreamCfRay: safeDiagnosticId(upstreamMeta?.cfRay) } : {}),
+        ...truncationHeaders(upstreamMeta),
     });
     /** While the retry stream feeds the client, the message the FIRST attempt
      *  opened is still open: nothing may re-open it. Returns true when the event
@@ -4376,7 +4371,7 @@ export async function pipePluginChatWithStrip(
         } catch {
             /* client half-gone; the emission below is best-effort too */
         }
-        loggerLog("warn", `[plugin] upstream stream read failed (${protocol}): ${String(e instanceof Error ? e.message : e)} — truncation signal path`);
+        loggerLog("warn", `[plugin] upstream stream read failed (${protocol}): ${describeReadError(e)} — truncation signal path`);
         if (session) noteTruncatedUpstream(session, protocol, "read-error");
         emitUpstreamTruncation(res, protocol, finalFinishReason !== undefined, log, buildTruncationDiag("read-error", e), transparentTruncationApplies(session));
         return;
@@ -4471,7 +4466,7 @@ export async function pipePluginJsonlWithStrip(
                 settleUsage();
                 if (res.destroyed || res.writableEnded) return;
                 try { await flushFieldTails(); } catch { /* client half-gone; the signal below is best-effort too */ }
-                loggerLog("warn", `[plugin] upstream stream read failed (commandcode): ${String(e instanceof Error ? e.message : e)} — emitting in-band truncation signal`);
+                loggerLog("warn", `[plugin] upstream stream read failed (commandcode): ${describeReadError(e)} — emitting in-band truncation signal`);
                 emitUpstreamTruncation(res, "commandcode", finalFinishReason !== undefined, log);
                 return;
             }
@@ -4530,7 +4525,7 @@ export async function pipePluginJsonlWithStrip(
             return;
         }
         try { await flushFieldTails(); } catch { /* client half-gone; the signal below is best-effort too */ }
-        loggerLog("warn", `[plugin] upstream stream read failed (commandcode): ${String(e instanceof Error ? e.message : e)} — emitting in-band truncation signal`);
+        loggerLog("warn", `[plugin] upstream stream read failed (commandcode): ${describeReadError(e)} — emitting in-band truncation signal`);
         emitUpstreamTruncation(res, "commandcode", finalFinishReason !== undefined, log);
         return;
     } finally {
@@ -4539,34 +4534,88 @@ export async function pipePluginJsonlWithStrip(
     }
 }
 
-/** #5951: name a read failure in the truncation diag. The socket's own code
- *  (`ECONNRESET`, `UND_ERR_SOCKET`, ...) is what tells a provider disconnect
- *  apart from a local abort, and it is the only part of the cause that is not
- *  already implied by `cause="read-error"`. */
-function describeReadError(error: unknown): string {
-    if (!(error instanceof Error)) return String(error).replace(/[\r\n]+/g, " ").slice(0, 200);
-    const code = (error as { code?: unknown }).code;
-    const name = typeof code === "string" && code.length > 0 ? `${error.name}/${code}` : error.name;
-    return `${name}: ${error.message}`.replace(/[\r\n]+/g, " ").slice(0, 200);
+// #5951: diagnostics are independent of the bytes sent to the client.
+// Do not coerce arbitrary thrown values or copy provider-controlled labels.
+const readErrorNames = new Set(["Error", "TypeError", "AbortError", "TimeoutError", "SocketError", "ConnectTimeoutError", "HeadersTimeoutError", "BodyTimeoutError"]);
+const readErrorCodes = new Set([
+    "ECONNRESET", "ECONNABORTED", "EPIPE", "ETIMEDOUT", "ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN", "ABORT_ERR",
+    "UND_ERR_SOCKET", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT", "UND_ERR_ABORTED",
+    "ERR_STREAM_PREMATURE_CLOSE", "ERR_HTTP2_STREAM_ERROR", "ERR_HTTP2_SESSION_ERROR",
+]);
+
+function readErrorIdentity(error: Error): { name: string; code?: string } {
+    const name = error.name;
+    const code = (error as Error & { code?: unknown }).code;
+    return {
+        name: readErrorNames.has(name) ? name : "Error",
+        ...(typeof code === "string" && readErrorCodes.has(code) ? { code } : {}),
+    };
 }
 
-/** Retain only bounded, structured cause identity; never serialize upstream text. */
+function describeReadError(error: unknown): string {
+    try {
+        if (!(error instanceof Error)) return "read failure";
+        const { name, code } = readErrorIdentity(error);
+        const label = code ? name + "/" + code : name;
+        const message = error.message;
+        if (code === "ECONNRESET" || (typeof message === "string" && /socket reset|ECONNRESET/i.test(message))) {
+            return label + ": upstream socket reset mid-stream";
+        }
+        return label;
+    } catch {
+        return "read failure";
+    }
+}
+
 function describeReadErrorCause(error: unknown): Array<{ name: string; code?: string }> | undefined {
-    if (!(error instanceof Error)) return undefined;
     const chain: Array<{ name: string; code?: string }> = [];
-    let cause: unknown = error.cause;
-    for (let depth = 0; depth < 3 && cause instanceof Error; depth++) {
-        const name = /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(cause.name) ? cause.name : "Error";
-        const codeValue = (cause as Error & { code?: unknown }).code;
-        const code = typeof codeValue === "string" && /^[A-Za-z0-9_]{1,64}$/.test(codeValue) ? codeValue : undefined;
-        chain.push({ name, ...(code ? { code } : {}) });
-        cause = cause.cause;
+    try {
+        let cause: unknown = error instanceof Error ? error.cause : undefined;
+        for (let depth = 0; depth < 3 && cause instanceof Error; depth++) {
+            chain.push(readErrorIdentity(cause));
+            cause = cause.cause;
+        }
+    } catch {
+        // A throwing getter must not prevent the in-band truncation signal.
     }
     return chain.length > 0 ? chain : undefined;
 }
 
-function safeDiagnosticId(value: string | undefined): string | undefined {
-    return value !== undefined && value.length <= 128 && /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(value) ? value : undefined;
+const terminalLabels = new Set([
+    "stop", "length", "tool_calls", "function_call", "content_filter", "end_turn", "max_tokens", "stop_sequence",
+    "tool_use", "pause_turn", "refusal", "STOP", "MAX_TOKENS", "SAFETY", "RECITATION", "OTHER", "BLOCKLIST",
+    "PROHIBITED_CONTENT", "SPII", "MALFORMED_FUNCTION_CALL", "completed", "failed", "incomplete", "cancelled", "in_progress",
+]);
+const eventLabels = new Set([
+    "[DONE]", "unparseable", "chunk", "frame", "error", "ping", "message_start", "message_delta", "message_stop",
+    "content_block_start", "content_block_delta", "content_block_stop", "response.created", "response.in_progress",
+    "response.output_item.added", "response.output_item.done", "response.content_part.added", "response.content_part.done",
+    "response.output_text.delta", "response.output_text.done", "response.function_call_arguments.delta",
+    "response.function_call_arguments.done", "response.reasoning_summary_text.delta", "response.reasoning_summary_text.done",
+    "response.completed", "response.failed", "response.incomplete",
+]);
+function terminalLabel(value: string): string {
+    return terminalLabels.has(value) ? value : "other";
+}
+
+function diagnosticEventLabel(label: string): string {
+    const prefix = "chunk:finish=";
+    if (label.startsWith(prefix)) return prefix + terminalLabel(label.slice(prefix.length));
+    return eventLabels.has(label) ? label : "other";
+}
+
+// #2328: correlate standard request UUIDs, hexadecimal trace IDs and CF rays.
+// Ignore custom headers and content-type parameters.
+function truncationHeaders(meta?: UpstreamMeta): Partial<TruncationDiag> {
+    if (!meta) return {};
+    const media = meta.contentType?.split(";", 1)[0]?.trim().toLowerCase();
+    const out: Partial<TruncationDiag> = {};
+    if (meta.status !== undefined && Number.isInteger(meta.status) && meta.status >= 100 && meta.status <= 599) out.upstreamStatus = meta.status;
+    if (media === "text/event-stream" || media === "application/json" || media === "application/x-ndjson") out.upstreamContentType = media;
+    if (meta.requestId && /^(?:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}|(?:req[_-])?[0-9a-f]{16,64})$/i.test(meta.requestId)) out.upstreamRequestId = meta.requestId;
+    if (meta.opencodeLogId && /^log[-_][0-9a-f]{4,64}$/i.test(meta.opencodeLogId)) out.upstreamLogId = meta.opencodeLogId;
+    if (meta.cfRay && /^[a-f0-9]{16}(?:-[A-Z]{3})?$/i.test(meta.cfRay)) out.upstreamCfRay = meta.cfRay;
+    return out;
 }
 
 function hadTextOtherThanTextFields(choices: unknown): boolean {
@@ -4840,7 +4889,7 @@ export async function pipePluginResponsesWithStrip(
         try {
             next = await refetch();
         } catch (e) {
-            log?.(`[plugin] zero-byte cut retry failed (${e instanceof Error ? e.message : String(e)}); falling through to the truncation signal (#2171)`);
+            log?.(`[plugin] zero-byte cut retry failed (${describeReadError(e)}); falling through to the truncation signal (#2171)`);
             return false;
         }
         if (!next) return false;
@@ -5005,10 +5054,9 @@ export async function pipePluginResponsesWithStrip(
         events: diagEvents,
         unparseableForwarded: diagUnparseable,
         bytes: diagBytes,
-        lastEventTypes: [...diagLastTypes],
-        eofBufferBytes: buf.length,
-        ...(buf.length > 0 ? { eofBufferHead: buf.slice(0, 80).replace(/[\r\n]+/g, "\\n") } : {}),
-        ...(responseStatus !== undefined ? { responseStatus } : {}),
+        lastEventTypes: diagLastTypes.map(diagnosticEventLabel),
+        eofBufferBytes: Buffer.byteLength(buf),
+        ...(responseStatus !== undefined ? { responseStatus: terminalLabel(responseStatus) } : {}),
         visibleChars: visibleTextChars,
         sawStrippedEcho,
         // #5951: the read error itself, so a cut that was not replayed names its
@@ -5030,11 +5078,7 @@ export async function pipePluginResponsesWithStrip(
             heldVisibleChars,
         },
         heldEvents: heldEvents.length,
-        ...(upstreamMeta?.status !== undefined ? { upstreamStatus: upstreamMeta.status } : {}),
-        ...(upstreamMeta?.contentType !== undefined ? { upstreamContentType: upstreamMeta.contentType } : {}),
-        ...(safeDiagnosticId(upstreamMeta?.requestId) ? { upstreamRequestId: safeDiagnosticId(upstreamMeta?.requestId) } : {}),
-        ...(safeDiagnosticId(upstreamMeta?.opencodeLogId) ? { upstreamLogId: safeDiagnosticId(upstreamMeta?.opencodeLogId) } : {}),
-        ...(safeDiagnosticId(upstreamMeta?.cfRay) ? { upstreamCfRay: safeDiagnosticId(upstreamMeta?.cfRay) } : {}),
+        ...truncationHeaders(upstreamMeta),
     });
     /** Every id the retry carries is rewritten onto the first attempt's, so the
      *  client's assembled item stays the one it already holds. */
@@ -5113,7 +5157,7 @@ export async function pipePluginResponsesWithStrip(
         try {
             next = await refetch();
         } catch (e) {
-            log?.(`[plugin] degenerate-terminal retry failed (${e instanceof Error ? e.message : String(e)}); passing the empty turn through`);
+            log?.(`[plugin] degenerate-terminal retry failed (${describeReadError(e)}); passing the empty turn through`);
             return false;
         }
         if (!next) return false;
@@ -5484,7 +5528,7 @@ export async function pipePluginResponsesWithStrip(
         } catch {
             /* client half-gone; the emission below is best-effort too */
         }
-        loggerLog("warn", `[plugin] upstream stream read failed (responses): ${String(e instanceof Error ? e.message : e)} — truncation signal path`);
+        loggerLog("warn", `[plugin] upstream stream read failed (responses): ${describeReadError(e)} — truncation signal path`);
         if (session) noteTruncatedUpstream(session, "responses", "read-error");
         emitUpstreamTruncation(res, "responses", false, log, buildTruncationDiag("read-error", e), transparentTruncationApplies(session));
         return;

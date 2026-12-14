@@ -82,6 +82,8 @@ The [diagnostic tests](engine/tests/bc2-responses-diagnostics.test.ts) look for 
 
 The [streaming error tests](engine/tests/bc2-stream-diagnostics.test.ts) check that a client can still see the reason for a failed request while ordinary logs omit the rejected body and tool arguments. The [filter tests](engine/tests/bc2-echo-diagnostics.test.ts) cover Chat, Messages, Google, Responses and CommandCode. Logs retain lengths and may include a timestamp from an incomplete render tag. Explicit request dumps can contain private text.
 
+The [disconnect tests](engine/tests/bc2-cut-diagnostics.test.ts) exercise incomplete JSON, failed retries and network exceptions. Truncation reports retain the size of the pending UTF-8 text, known event and error labels, and selected trace IDs. Treat these IDs as sensitive when sharing logs.
+
 ### Large tool results
 
 When enabled, the engine can replace a large tool result with a reference. Calling `acp_retrieve` returns the original inline or gives the agent a file path for larger results. File exports use `retrieve/<snapshot>/<ref>.txt` under the [proxy state directory](engine/docs/lifecycle.md). Each snapshot name depends on the session ID, reference and content hash. These plaintext files are separate from the MCP note database. Closing a chat or deleting a project note leaves them in place. Keep the state directory local, private and protected by OS permissions, including Windows ACLs.
