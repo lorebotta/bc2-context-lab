@@ -3,13 +3,14 @@ import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { createInterface } from "node:readline";
-import { mkdtempSync, mkdirSync } from "node:fs";
+import { linkSync, mkdtempSync, mkdirSync, renameSync, rmdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { readdirSync, symlinkSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { connect, isolatedProject } from "./project-fixture.ts";
+import { projectMemory } from "../src/project-memory.ts";
 import { setTimeout as wait } from "node:timers/promises";
 
 const script = fileURLToPath(new URL("../memory.mjs", import.meta.url));
@@ -170,6 +171,77 @@ test("the writer sees its own commits, expires idle indexes and rejects old cita
     const [remaining] = (await client.call("bc2_search", { query })).value;
     assert.notEqual(remaining.ref, hit.ref);
     assert.equal((await client.call("bc2_load", { ref: hit.ref })).code, "SOURCE_GONE");
+});
+
+for (const action of ["replace", "missing", "link"] as const) {
+    test("active memory refuses a changed project or archive before delivery: " + action, async t => {
+        const p = isolatedProject();
+        const reader = p.reader();
+        const client = await connect(reader);
+        const writer = await connect(p.writer);
+        t.after(() => { client.close(); writer.close(); reader.close(); p.restore(); });
+        const note = p.writer.remember("Glacier confidential decision");
+        const query = "Glacier";
+        const [{ ref, revision }] = (await client.call("bc2_search", { query })).value;
+        const pending = [
+            client.rawCall("bc2_load", { ref, revision }),
+            client.rawCall("bc2_pack", { query, maxTokens: 4096 }),
+            client.rawCall("bc2_search", { query }),
+            client.rawCall("bc2_status"),
+        ];
+        const moved = p.cwd + "-moved";
+        const alias = p.file + "-alias";
+        if (action === "link") linkSync(p.file, alias);
+        else renameSync(p.cwd, moved);
+        try {
+            if (action === "replace") mkdirSync(p.cwd);
+            const replies = await Promise.all([...pending, writer.rawCall("bc2_remember", { text: "new project" })]);
+            for (const reply of replies) {
+                assert.equal(reply?.error?.code, -32001);
+                assert.equal(reply.error.message, "SCOPE_DENIED");
+                assert.equal(reply.result, undefined);
+                assert.ok(!JSON.stringify(reply).includes(p.cwd));
+            }
+            assert.throws(() => p.writer.list(), /SCOPE_DENIED/);
+            assert.throws(() => p.writer.remember("stale writer"), /SCOPE_DENIED/);
+            assert.throws(() => p.writer.forget(note.id), /SCOPE_DENIED/);
+        } finally {
+            if (action === "link") unlinkSync(alias);
+            else {
+                if (action === "replace") rmdirSync(p.cwd);
+                renameSync(moved, p.cwd);
+            }
+        }
+        assert.equal((await client.rawCall("bc2_status")).error?.code, -32001);
+        const reopened = p.reader();
+        try {
+            assert.deepEqual(reopened.list().map(n => n.id), [note.id]);
+        } finally { reopened.close(); }
+    });
+}
+
+test("changing a project alias revokes its client without revoking a direct connection", async t => {
+    const p = isolatedProject();
+    const alias = p.cwd + "-alias";
+    const next = p.cwd + "-other";
+    const kind = process.platform === "win32" ? "junction" : "dir";
+    mkdirSync(next);
+    symlinkSync(p.cwd, alias, kind);
+    const store = projectMemory(alias, false);
+    const reader = await connect(store);
+    t.after(() => {
+        reader.close();
+        store.close();
+        unlinkSync(alias);
+        rmdirSync(next);
+        p.restore();
+    });
+    const initial = p.writer.remember("Glacier project");
+    const [{ ref }] = (await reader.call("bc2_search", { query: "Glacier" })).value;
+    unlinkSync(alias);
+    symlinkSync(next, alias, kind);
+    assert.equal((await reader.rawCall("bc2_load", { ref })).error?.code, -32001);
+    assert.deepEqual(p.writer.list().map(n => n.id), [initial.id]);
 });
 
 for (const action of ["forget", "modify", "cancel", "append"] as const) {

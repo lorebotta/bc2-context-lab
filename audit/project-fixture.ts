@@ -24,6 +24,7 @@ export function isolatedProject() {
     assert.equal(files.length, 1);
     return {
       writer,
+      cwd,
       file: join(dir, files[0]),
       reader: () => projectMemory(cwd, false),
       restore() {
@@ -47,13 +48,14 @@ export function isolatedProject() {
 export async function connect(store: ReturnType<typeof projectMemory>) {
   const session = store.connect();
   let id = 0;
-  async function rpc(method: string, params = {}, notification = false) {
+  async function rpc(method: string, params = {}, notification = false, raw = false) {
     const frame = Buffer.from(
       JSON.stringify({ jsonrpc: "2.0", method, params, id: notification ? undefined : ++id }),
     );
     const line = await session.dispatch(frame);
     if (!line) return undefined;
     const response = JSON.parse(line);
+    if (raw) return response;
     assert.equal(response.error, undefined);
     return response.result;
   }
@@ -65,6 +67,7 @@ export async function connect(store: ReturnType<typeof projectMemory>) {
   await rpc("notifications/initialized", {}, true);
   return {
     close: () => session.close(),
+    rawCall: (name: string, args = {}) => rpc("tools/call", { name, arguments: args }, false, true),
     cancel: () => rpc("notifications/cancelled", { requestId: id }, true),
     async call(name: string, args = {}) {
       const response = await rpc("tools/call", { name, arguments: args });

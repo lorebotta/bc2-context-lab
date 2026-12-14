@@ -8,12 +8,12 @@ These results cover specific paths. They do not measure the effect on a particul
 |---|---|---|
 | Clean clone, locked engine setup and build | Passed with Node 26.13.1 on Windows x64 | Root `npm run setup:engine` with a populated offline npm cache. Proxy, kernel, Pi subagents and declarations built. |
 | TypeScript strict | Passed in root and engine | Separate packages. Root development dependencies are optional for users of the memory server. |
-| Project memory, CLI and stdio | 12/12 on Node 24.24.0 and 26.13.1 | Process restart, separate directories, deletion, concurrent reads, cancellation, external SQLite edits, idle index reuse, rejected routes and linked storage. |
+| Project memory, CLI and stdio | 16/16 on Node 24.24.0 and 26.13.1 | Process restart, separate directories, deletion, concurrent reads, cancellation, external SQLite edits, idle index reuse, rejected routes, linked storage and project replacement during a request. |
 | Codex → Claude Code and Claude Code → Codex | Exact note recovered in both directions on both Node versions | Installed clients, two separate processes, a read-only recipient, native MCP tools and a local proxy with simulated Responses and Messages endpoints. Codex also called `acp_status`. |
 | Codex CLI 0.171.0 | Five memory tools discovered, note appended, searched, loaded and verified | App server and ephemeral thread. No model turn. |
 | Claude Code 2.1.329 | Five tools discovered. One client saved a random note and a second read-only client recovered the exact text. | Isolated profiles and a local simulated Messages provider. |
 | Engine retrieval | 10 requests, five pages, byte-exact recovery | Synthetic read-only index. |
-| Pi delegate integration | 277 component tests on both Node versions | Checks registration, shutdown during configuration, unsupported hosts and session-specific prompt text. A separate host test requires permission to create symlinks. |
+| Pi delegate integration | 277 component tests on both Node versions | Checks registration, shutdown during configuration, unsupported hosts and session-specific prompt text. The [host checks](https://github.com/lorebotta/bc2-context-lab/actions/runs/49213786830) passed on Windows and Ubuntu, including a symlink case that needs local permissions. |
 | Targeted proxy, storage and budget tests | 280/280 on Node 24 and 26 locally | Four wire formats, SQLite, queue ordering, handover and usage. [A 5.5 MB fixture](engine/docs/bc2/07-budget-overflow.md#adr-092--segmenti-residui-nella-compressione-locale) checks all 121 originals after reopening the database. The deployment readings are simulated. |
 | Legacy preflight | 39/39 on Node 24 and 26 locally | Emergency digests, budget limits, image reserves, calibration and batch retries. |
 | Responses replay and marker handling | 178/178 on Node 24 and 26 | Empty status echoes, tool payloads, signed content, position-sensitive inputs and refusal to commit when an actual answer lacks a required ID. |
@@ -21,7 +21,7 @@ These results cover specific paths. They do not measure the effect on a particul
 
 ## Reproduce
 
-From the repository root, `npm test` runs the twelve offline tests without installing dependencies. For the native client checks use `npm run check:clients`. The latter requires both CLIs and starts them under temporary profiles with synthetic credentials and disabled provider endpoints. Temporary test directories may remain. This is not OS-level network isolation.
+From the repository root, `npm test` runs the sixteen offline tests without installing dependencies. For the native client checks use `npm run check:clients`. The latter requires both CLIs and starts them under temporary profiles with synthetic credentials and disabled provider endpoints. Temporary test directories may remain. This is not OS-level network isolation.
 
 To exercise the full Claude Code memory loop separately, run `node audit/verify-claude-mcp.mjs` with the CLI installed. It starts a temporary local provider on 127.0.0.1 and supplies synthetic credentials. Only the memory tools needed for the test are allowed. The first process saves a randomized note. The second searches and retrieves it without write access. The fixture controls the tool choices, so this measures integration and persistence. A real model may make different choices.
 
@@ -40,7 +40,15 @@ The combined launcher uses native MCP for both clients. It requires a provider t
 
 A separate Codex wire-mode run exposed an identity fault after the client replayed a proxy status report without an ID. The engine now removes the empty display item left after stripping that report. A real answer without a required ID still fails before forwarding. [Regression tests](engine/tests/bc2-responses-replay.test.ts) cover both outcomes.
 
-The final command measures 512 synthetic 4,096-byte notes in a temporary project and emits JSON. It checks full pages, cited excerpts, duplicate handling, capacity and five reader restarts. On Windows x64 with Node 26 the median first search was 318 ms over five restarts. The next 20 searches had a median of 18.5 ms. An inactive in-memory index can be reused for three seconds after a successful read. Each read still checks the journal. Results depend on local storage and query timing.
+The final command measures 512 synthetic 4,096-byte notes in a temporary project and emits JSON. It checks full pages, cited excerpts, duplicate handling, capacity and five reader restarts. An idle search index can be reused for three seconds. The server checks the journal and revalidates the project and archive paths before delivering results.
+
+| Windows x64, same synthetic corpus | First search, median of 5 | Warm search, median of 20 | Warm search, p95 |
+|---|---:|---:|---:|
+| Node 26.13.1 before path revalidation | 297.8 ms | 18.2 ms | 19.0 ms |
+| Node 26.13.1 with path revalidation | 316.8 ms | 19.7 ms | 21.3 ms |
+| Node 24.24.0 with path revalidation | 361.2 ms | 22.5 ms | 22.9 ms |
+
+These are local observations from one run per configuration. File-system checks have a cost. Storage and query timing can change the results. Moving a project or changing archive permissions may require a client restart. These checks do not protect against a malicious administrator or guarantee detection of a change reversed between checks.
 
 For the targeted engine selections run the following in `engine`.
 

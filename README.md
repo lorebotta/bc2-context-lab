@@ -132,7 +132,7 @@ node memory.mjs list
 node memory.mjs forget NOTE_ID --confirm
 ```
 
-`remember` reads one line from an interactive terminal. `list` displays private note contents, IDs and timestamps. Check the ID before confirming removal. The agent has no deletion tool. Deletion clears the local note body and preserves a hash and deletion receipt. Client histories, backups and previously sent text remain separate. Moving the project can change its identity.
+`remember` reads one line from an interactive terminal. `list` displays private note contents, IDs and timestamps. Check the ID before confirming removal. The agent has no deletion tool. Deletion clears the local note body and preserves a hash and deletion receipt. Client histories, backups and previously sent text remain separate. Moving the project can change its identity. If the project directory is replaced, or the memory server detects a change to the archive's identity or permissions, it refuses further requests. Check the directory and restart the client. Memory stays bound to the project selected at launch. Restart with the correct `--project` before switching workspaces.
 
 The private directory `~/.bc2-context-lab` holds an **unencrypted** SQLite file per project. Protect the OS account and directory permissions. Do not share that directory or put it under version control. Limits are 512 active notes, 2,048 UTF-16 code units and 4,096 UTF-8 bytes per note, and 8,192 journal events. The search index lives in memory. The pack counter prices bytes and does not predict the final provider bill.
 

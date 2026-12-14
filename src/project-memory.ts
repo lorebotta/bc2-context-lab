@@ -24,27 +24,45 @@ function local(path: string) {
 }
 
 function protect(file: string, directory: boolean) {
-    const info = lstatSync(file);
+    const info = lstatSync(file, { bigint: true });
     if (info.isSymbolicLink() || realpathSync.native(file) !== file ||
-        (directory ? !info.isDirectory() : !info.isFile() || info.nlink !== 1 || info.size > 64 * 1024 * 1024) ||
-        (process.platform !== "win32" && (info.uid !== process.getuid?.() || (info.mode & 0o077))))
+        (directory ? !info.isDirectory() : !info.isFile() || info.nlink !== 1n || info.size > 64 * 1024 * 1024) ||
+        (process.platform !== "win32" && (Number(info.uid) !== process.getuid?.() || (info.mode & 0o077n))))
         fail("SCOPE_DENIED");
+    return info;
+}
+
+function protectSidecars(file: string) {
+    for (const suffix of ["-journal", "-wal", "-shm"]) {
+        if (lstatSync(file + suffix, { throwIfNoEntry: false })) protect(file + suffix, false);
+    }
 }
 
 function openArchive(folder: string) {
     const home = local(homedir());
-    const path = local(resolve(folder));
+    const requested = resolve(folder);
+    const path = local(requested);
     if (path === home) fail("SCOPE_DENIED");
     const { dev, ino } = lstatSync(path, { bigint: true });
     const scope = hash(JSON.stringify([path, String(dev), String(ino)]));
     const root = join(home, ".bc2-context-lab");
     mkdirSync(root, { mode: 0o700, recursive: true });
-    protect(root, true);
+    const directory = protect(root, true);
     const file = join(root, scope + ".sqlite");
     if (!lstatSync(file, { throwIfNoEntry: false })) closeSync(openSync(file, "wx", 0o600));
-    protect(file, false);
-    for (const suffix of ["-journal", "-wal", "-shm"]) {
-        if (lstatSync(file + suffix, { throwIfNoEntry: false })) protect(file + suffix, false);
+    const archive = protect(file, false);
+    protectSidecars(file);
+    // A long-running MCP server can outlive its checkout. Revalidate both
+    // the path the client selected and the object behind the SQLite name.
+    function verify() {
+        if (realpathSync.native(requested) !== path) fail("SCOPE_DENIED");
+        const project = lstatSync(path, { bigint: true });
+        if (!project.isDirectory() || project.dev !== dev || project.ino !== ino) fail("SCOPE_DENIED");
+        const dir = protect(root, true);
+        if (directory.dev !== dir.dev || directory.ino !== dir.ino) fail("SCOPE_DENIED");
+        const entry = protect(file, false);
+        if (archive.dev !== entry.dev || archive.ino !== entry.ino) fail("SCOPE_DENIED");
+        protectSidecars(file);
     }
     const db = new DatabaseSync(file, { allowExtension: false });
     try {
@@ -52,7 +70,8 @@ function openArchive(folder: string) {
             PRAGMA synchronous=FULL; PRAGMA temp_store=MEMORY;
             CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY, id TEXT NOT NULL, stamp INTEGER NOT NULL,
                 digest TEXT NOT NULL, entry TEXT NOT NULL, removed INTEGER NOT NULL, body TEXT) STRICT;`);
-        return { db, scope };
+        verify();
+        return { db, scope, verify };
     } catch (error) {
         db.close();
         throw error;
@@ -68,22 +87,38 @@ function screened(text: string) {
 // Original notes and deletion receipts live outside the disposable search index.
 // The chain detects damage, not a local administrator rewriting the database.
 export function projectMemory(folder: string, writable: boolean) {
-    const { db, scope } = openArchive(folder);
+    const { db, scope, verify } = openArchive(folder);
     let closed = false;
+    let revoked = false;
     const revision = db.prepare("SELECT coalesce(max(seq),0) AS rev FROM events");
     // Connection-local counter for commits from another SQLite handle, even
     // when the journal length stays constant. Own writes advance seq instead.
     const dataVersion = db.prepare("PRAGMA data_version");
     const version = () => Number(dataVersion.get()!.data_version);
-    const check = () => { if (closed) fail("SCOPE_DENIED"); };
+    function check() {
+        assertOpen();
+        try { verify(); }
+        catch {
+            revoked = true;
+            discard();
+            fail("SCOPE_DENIED");
+        }
+    }
+    function assertOpen() {
+        if (closed || revoked) fail("SCOPE_DENIED");
+    }
     function current(rev: number, epoch: number) {
-        check();
+        // Per-note check. Path checks bracket the operation and run again
+        // at MCP delivery, independent of how many notes the index reads.
+        assertOpen();
         if (rev !== Number(revision.get()!.rev) || epoch !== version()) fail("STALE_REVISION");
     }
     const link = (prior: string, n: Note, removed: number) =>
         hash(JSON.stringify([scope, prior, n.seq, n.id, n.stamp, n.digest, removed]));
+    // Private synchronous snapshot. MCP checks paths at dispatch and delivery.
+    // Direct list and mutation callers bracket their own operations below.
     function snapshot() {
-        check();
+        assertOpen();
         const notes = new Map<string, Note>();
         let prior = "", rev = 0;
         const rows = db.prepare("SELECT * FROM events ORDER BY seq LIMIT ?").iterate(MAX_EVENTS + 1);
@@ -120,6 +155,7 @@ export function projectMemory(folder: string, writable: boolean) {
                 const digest = hash(input.text);
                 const known = [...notes.values()].find(n => n.digest === digest && n.body === input.text);
                 if (known) {
+                    check();
                     db.exec("COMMIT");
                     return { id: known.id, revision: rev, verified: false, duplicate: true };
                 }
@@ -137,6 +173,7 @@ export function projectMemory(folder: string, writable: boolean) {
             const result = db.prepare("INSERT INTO events VALUES(?,?,?,?,?,?,?)")
                 .run(seq, note.id, stamp, note.digest, link(prior, note, removed), removed, removed ? null : note.body);
             if (result.changes !== 1) fail("INTEGRITY_ERROR");
+            check();
             discard();
             db.exec("COMMIT");
             return { id: note.id, revision: seq, verified: false, duplicate: false };
@@ -175,7 +212,7 @@ export function projectMemory(folder: string, writable: boolean) {
     async function read(kind: "search" | "load" | "pack", args: PageRequest | PackRequest | { query: string }, signal: AbortSignal) {
         const start = performance.now();
         try {
-            check();
+            assertOpen();
             const epoch = version();
             if (idle && idle.epoch !== epoch) discard();
             const { rev, notes } = snapshot();
@@ -236,7 +273,7 @@ export function projectMemory(folder: string, writable: boolean) {
                 reusable = true;
                 return { ...hits, value: hits.value.map(hit => ({ ...hit, revision: rev })) };
             } finally {
-                if (reusable && !idle) {
+                if (reusable && !idle && !revoked && !closed) {
                     idle = { index: dbIndex, rev, epoch, timer: setTimeout(discard, 3000).unref() };
                 } else dbIndex.close();
             }
@@ -265,7 +302,12 @@ export function projectMemory(folder: string, writable: boolean) {
         } : undefined,
     };
     return {
-        list: () => [...snapshot().notes.values()].map(({ id, stamp, body }) => ({ id, stamp, body })),
+        list() {
+            check();
+            const result = [...snapshot().notes.values()].map(({ id, stamp, body }) => ({ id, stamp, body }));
+            check();
+            return result;
+        },
         remember: (text: string) => change({ text }),
         forget: (remove: string) => change({ remove }),
         connect: () => readSession(port, true, check, signals, () => {}),
