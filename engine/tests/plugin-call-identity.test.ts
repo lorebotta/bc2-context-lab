@@ -8,6 +8,7 @@ import test, { after } from "node:test";
 import type { ResponseInputItem } from "acp-kernel/wire";
 import type { ProxyOptions } from "../src/config.ts";
 import { rmrf } from "./tmp-rm.ts";
+import { postPluginFixture } from "./plugin-http-fixture.js";
 
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "bili-call-identity-"));
 for (const key of ["XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"]) process.env[key] = path.join(home, key);
@@ -57,7 +58,7 @@ async function harness() {
     const cid = "identity-plugin";
     const history: ResponseInputItem[] = Array.from({ length: 20 }, (_, i) => ({ type: "message", role: i % 2 === 0 ? "user" : "assistant", content: `identity seed ${i} ${"x".repeat(2000)}` }));
     const post = async () => {
-        const r = await fetch(`${base}/bili/${origin}/v1/responses`, {
+        const r = await postPluginFixture(`${base}/bili/${origin}/v1/responses`, {
             method: "POST", headers: { "content-type": "application/json", "x-bili-plugin": "pi", "x-bili-plugin-conversation": cid },
             body: JSON.stringify({ model: "gpt-identity", stream: true, instructions: "Stable identity fixture.", input: history }),
         });

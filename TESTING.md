@@ -21,6 +21,7 @@ These results cover specific paths. They do not measure the effect on a particul
 | Gateway context errors | Four HTTP cases passed locally on each Node version | With the [explicit budget guard](engine/docs/bc2/07-budget-overflow.md#adr-097--rifiuto-di-contesto-da-un-intermediario), the simulated provider received one request per identical pair after 400, 413, 502 and 503 responses with a context error. This requires a host with a deployment profile. The standard launcher does not enable that guard. |
 | Legacy preflight | 39/39 on Node 24 and 26 locally | Emergency digests, budget limits, image reserves, calibration and batch retries. |
 | Responses replay and marker handling | 178/178 on Node 24 and 26 | Empty status echoes, tool payloads, signed content, position-sensitive inputs and refusal to commit when an actual answer lacks a required ID. |
+| Tool calls and session routing | 151/151 on Node 24 and 26 | [Identity checks](engine/tests/bc2-tool-witness.test.ts) cover invalid arguments, preservation of valid hashes and legacy conversation IDs. Host call IDs still have precedence. Missing matches still use the host's fallback rules. |
 | Codex end to end | 11 passed, one skipped | Installed CLI and fake local provider, including compression and an under-window control. The external Docker proxy case was excluded. |
 
 ## Reproduce

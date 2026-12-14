@@ -81,6 +81,18 @@ jobs:
           tests/fastpath-json-grammar.test.ts
           tests/issue7884-egress-envelope-gate.test.ts
           tests/egress-authority-pinned.test.ts
+      - name: Check tool calls and session routing
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/bc2-tool-witness.test.ts
+          tests/tool-ring.test.ts
+          tests/tool-witness-pipes.test.ts
+          tests/issue4168-claude-compaction-rebind.test.ts
+          tests/issue4580-claudecode-tooluseid-routing.test.ts
+          tests/plugin-fork.test.ts
+          tests/plugin-call-identity.test.ts
+          tests/affinity-json-own-keys.test.ts
       - name: Check proxy and storage
         working-directory: engine
         run: >-

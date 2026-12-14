@@ -55,33 +55,48 @@ export function normalizeToolName(name: string): string {
     return idx >= 0 ? name.slice(idx + 2) : name;
 }
 
+// Hosts provide either parsed JSON or its wire spelling. Reject values that
+// JSON serialization would silently discard or turn into null. In particular,
+// a numeric literal outside the JS range must not match an explicit null.
+function jsonArgument(value: unknown, active: Set<object>): boolean {
+    if (value === null || typeof value === "boolean" || typeof value === "string") return true;
+    if (typeof value === "number") return Number.isFinite(value);
+    if (typeof value !== "object" || active.has(value)) return false;
+    active.add(value);
+    if (Array.isArray(value)) {
+        for (const item of value) if (!jsonArgument(item, active)) return false;
+    } else {
+        const proto = Object.getPrototypeOf(value);
+        if (proto !== null && proto !== Object.prototype) return false;
+        for (const key in value) {
+            if (Object.hasOwn(value, key) && !jsonArgument((value as Record<string, unknown>)[key], active)) return false;
+        }
+    }
+    active.delete(value);
+    return true;
+}
+
 /** Canonical hash of a witnessed tool call. Both sides normalize the name,
  *  drop the legacy routing parameter (#760), and key-sort the arguments via
  *  stableStringify so host re-serialization order is irrelevant. */
 export function witnessHash(name: string, args: unknown): string {
-    let canonicalArgs = "{}";
-    if (typeof args === "string") {
-        const trimmed = args.trim();
-        if (trimmed.length > 0) {
-            try {
-                canonicalArgs = stableStringify(JSON.parse(trimmed));
-            } catch {
-                return "";
-            }
-        }
-    } else if (args !== null && args !== undefined) {
-        canonicalArgs = stableStringify(args);
+    const bare = normalizeToolName(name);
+    if (!bare) return "";
+    let canonicalArgs: string;
+    try {
+        const parsed: unknown = typeof args === "string" ? JSON.parse(args.trim() || "{}") : args ?? {};
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !jsonArgument(parsed, new Set())) return "";
+        if (Object.hasOwn(parsed, "conversation_id")) {
+            const copy = { ...parsed } as Record<string, unknown>;
+            delete copy.conversation_id;
+            canonicalArgs = stableStringify(copy);
+        } else canonicalArgs = stableStringify(parsed);
+    } catch {
+        // Observation is optional, including on the object-valued Google
+        // and Messages lanes. Never interrupt the stream on a failed encode.
+        return "";
     }
-    // Non-object argument JSON (a null/scalar from a misbehaving upstream) has
-    // no keys to route by — reject instead of throwing inside the stream path.
-    const parsed = JSON.parse(canonicalArgs);
-    if (parsed === null || typeof parsed !== "object") return "";
-    const obj = parsed as Record<string, unknown>;
-    if ("conversation_id" in obj) {
-        delete obj.conversation_id;
-        canonicalArgs = stableStringify(obj);
-    }
-    return sha256(`${normalizeToolName(name)}\0${canonicalArgs}`);
+    return sha256(`${bare}\0${canonicalArgs}`);
 }
 
 function dropFromIndex(hash: string, sessionId: string): void {
