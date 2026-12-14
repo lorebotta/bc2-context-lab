@@ -17,7 +17,6 @@ import { MAX_LOOP_ROUNDS } from "./loop/index.js";
 import { stripResponsesText } from "./loop/tag-echo-filter.js";
 import { fetchWithRetry, UpstreamHttpError } from "./fetch-util.js";
 import { proxyDispatcher } from "./upstream-proxy.js";
-import { safePrefix, safeSuffix } from "./text-safe.js";
 
 interface CompressLoopResponsesCtx {
     signal?: AbortSignal;
@@ -51,48 +50,65 @@ interface RequestOptions {
 }
 
 interface FunctionCallAccumulator {
-    itemId: string;
     callId: string;
     name: string;
     arguments: string;
 }
 
-function responsesJsonOutput(response: Record<string, unknown>): {
-    text: string;
-    textParts: Array<Record<string, unknown>>;
-    calls: FunctionCallAccumulator[];
-} {
-    const textParts: Array<Record<string, unknown>> = [];
-    const calls: FunctionCallAccumulator[] = [];
-    for (const item of Array.isArray(response.output) ? response.output : []) {
-        if (!item || typeof item !== "object") continue;
-        const value = item as Record<string, unknown>;
-        if (value.type === "message") {
-            for (const part of Array.isArray(value.content) ? value.content : []) {
-                if (part && typeof part === "object" && (part as Record<string, unknown>).type === "output_text") {
-                    textParts.push(part as Record<string, unknown>);
-                }
-            }
-        } else if (value.type === "function_call") {
-            calls.push({
-                itemId: typeof value.id === "string" ? value.id : "",
-                callId: typeof value.call_id === "string" ? value.call_id : "",
-                name: typeof value.name === "string" ? value.name : "",
-                arguments: typeof value.arguments === "string" ? value.arguments : "",
-            });
-        }
+// Only log the failure category and size. Both malformed input and a
+// SyntaxError message can include arbitrary fragments of conversation text.
+function decodeCall(call: FunctionCallAccumulator): { args: Record<string, unknown>; rawArgs?: string } {
+    try {
+        return { args: JSON.parse(call.arguments) as Record<string, unknown> };
+    } catch {
+        loggerLog("warn", `[acp-compress-args] ${call.name} JSON.parse failed (len=${call.arguments.length})`);
+        // #1502: preserve the original for the lenient compression parser.
+        return { args: {}, rawArgs: call.arguments };
     }
-    return {
-        text: textParts.map((part) => typeof part.text === "string" ? part.text : "").join(""),
-        textParts,
-        calls,
-    };
 }
 
-function replaceResponsesJsonText(parts: Array<Record<string, unknown>>, text: string): void {
-    parts.forEach((part, index) => {
-        part.text = index === 0 ? text : "";
-    });
+// Parse each complete output part independently. A directive must never be
+// constructed by joining two messages across a citation or a native call.
+function responsesJsonOutput(response: Record<string, unknown>) {
+    const proxyCalls: FunctionCallAccumulator[] = [];
+    const visible: unknown[] = [];
+    const replay: ResponseInputItem[] = [];
+    let requiresRelay = false;
+    for (const item of Array.isArray(response.output) ? response.output : []) {
+        if (item?.type === "function_call" && PROXY_TOOL_NAMES.has(item.name)) {
+            proxyCalls.push({
+                callId: typeof item.call_id === "string" ? item.call_id : "",
+                name: item.name,
+                arguments: typeof item.arguments === "string" ? item.arguments : "",
+            });
+            // The one-shot JSON rewriter downstream must not execute it again.
+            continue;
+        }
+        if (item?.type !== "message" || (item.role !== undefined && item.role !== "assistant") || !Array.isArray(item.content)) {
+            visible.push(item);
+            // Host actions (including custom calls), approvals and unknown
+            // items must reach the client even when a proxy tool also runs.
+            if (item?.type !== "reasoning") requiresRelay = true;
+            continue;
+        }
+        const text: Array<{ type: "output_text"; text: string }> = [];
+        const content = item.content.map((part: Record<string, unknown> | null) => {
+            if (part?.type !== "output_text" || typeof part.text !== "string"
+                || (part.annotations != null && (!Array.isArray(part.annotations) || part.annotations.length > 0))) {
+                // Offsets and opaque content cannot safely be rebased.
+                requiresRelay = true;
+                return part;
+            }
+            const extracted = extractResponsesTextTriggers(part.text);
+            for (const call of extracted.calls) proxyCalls.push(call);
+            const clean = extracted.calls.length ? extracted.clean : part.text;
+            if (clean.length) text.push({ type: "output_text", text: clean });
+            return clean === part.text ? part : { ...part, text: clean };
+        });
+        visible.push({ ...item, content });
+        if (text.some(part => part.text.trim())) replay.push({ type: "message", role: "assistant", content: text });
+    }
+    return { proxyCalls, visible, replay, requiresRelay };
 }
 
 // Cancel only our wait. The shared queue still orders later writers behind
@@ -125,15 +141,7 @@ async function surfaceProxyJson(
     for (const call of proxyCalls) {
         ctx.signal?.throwIfAborted();
         const mutating = MUTATING_PROXY_TOOLS.has(call.name);
-        let args: Record<string, unknown> = {};
-        let rawArgs: string | undefined;
-        try {
-            args = JSON.parse(call.arguments) as Record<string, unknown>;
-        } catch {
-            // #1502: same root cause as loop/core.ts — keep the raw string so corrupt compress arguments reach the kernel's lenient salvage ladder instead of {}.
-            rawArgs = call.arguments;
-            loggerLog("warn", `[acp-compress-args] ${call.name} JSON.parse failed (len=${call.arguments.length}, head=${safePrefix(call.arguments, 200)}, tail=${safeSuffix(call.arguments, 200)})`);
-        }
+        const { args, rawArgs } = decodeCall(call);
         let result: string;
         try {
             const execute = () => {
@@ -143,11 +151,11 @@ async function surfaceProxyJson(
             const toolResult = mutating ? await runLocked(ctx, execute) : await execute();
             ctx.signal?.throwIfAborted();
             result = toolResult.text;
-            ctx.log(`[acp-proxy: responses JSON ${call.name}${mutating ? "" : " (read-only)"} → ${result.slice(0, 120).replace(/\n/g, " ")}]`);
+            ctx.log(`[acp-proxy: responses JSON ${call.name}${mutating ? "" : " (read-only)"} completed (len=${result.length})]`);
         } catch (e) {
             ctx.signal?.throwIfAborted();
             result = `\u274c [ACP] ${call.name} FAILED: ${String(e)}`;
-            ctx.log(`[acp-proxy: responses JSON ${call.name}${mutating ? "" : " (read-only)"} FAILED: ${String(e)}]`);
+            ctx.log(`[acp-proxy: responses JSON ${call.name}${mutating ? "" : " (read-only)"} FAILED]`);
         }
         if (ctx.visibilityMarkers !== false) markers.push(buildVisibilityMarker(call.name, result));
     }
@@ -161,7 +169,7 @@ async function surfaceProxyJson(
     let insertAt = out.length;
     for (let i = 0; i < out.length; i++) {
         const t = (out[i] as { type?: string })?.type;
-        if (t === "function_call" || t === "custom_tool_call") { insertAt = i; break; }
+        if (typeof t === "string" && (t.endsWith("_call") || t === "mcp_approval_request")) { insertAt = i; break; }
     }
     out.splice(insertAt, 0, markerItem);
     return { ...current, output: out };
@@ -177,25 +185,13 @@ export async function compressLoopResponsesJson(
     for (let loopCount = 1; loopCount <= MAX_LOOP_ROUNDS; loopCount++) {
         ctx.signal?.throwIfAborted();
         current = stripResponsesText(current);
-        const output = responsesJsonOutput(current);
-        const extracted = extractResponsesTextTriggers(output.text);
-        const allCalls = [...output.calls, ...extracted.calls.map((c): FunctionCallAccumulator => ({ itemId: `fc_${c.callId}`, callId: c.callId, name: c.name, arguments: c.arguments }))].filter((call) => call.name.length > 0);
-        const proxyCalls = allCalls.filter((call) => PROXY_TOOL_NAMES.has(call.name));
-        const realCalls = allCalls.filter((call) => !PROXY_TOOL_NAMES.has(call.name));
-        const mutatingProxy = proxyCalls.filter((call) => MUTATING_PROXY_TOOLS.has(call.name));
-        // #1459: the gate decides ONLY whether to re-request. Proxy tools are
-        // executed in BOTH branches — mirroring the streaming loop, which runs
-        // every proxy call before its `realCalls === 0` decision. A mixed
-        // round (compress trigger + real tool call) executes the compress and
-        // relays the response WITHOUT re-requesting, same as streaming.
-        if (mutatingProxy.length === 0 || realCalls.length > 0) {
-            if (proxyCalls.length > 0) {
-                replaceResponsesJsonText(output.textParts, extracted.clean);
-                current = await surfaceProxyJson(current, proxyCalls, ctx);
-            }
-            return current;
+        const { proxyCalls, visible, replay, requiresRelay } = responsesJsonOutput(current);
+        if (!proxyCalls.length) return current;
+        if (requiresRelay || !proxyCalls.some(call => MUTATING_PROXY_TOOLS.has(call.name))) {
+            return surfaceProxyJson({ ...current, output: visible }, proxyCalls, ctx);
         }
-        let inputItems: ResponseInputItem[] = Array.isArray(requestBody.input) ? [...requestBody.input] : [];
+        let inputItems: ResponseInputItem[] = Array.isArray(requestBody.input) ? [...requestBody.input]
+            : typeof requestBody.input === "string" ? [{ type: "message", role: "user", content: requestBody.input }] : [];
         // #3400: the loop re-request resends the client's RAW input items (big
         // images intact) — run the same egress pass the steady path applies so
         // the upstream keeps seeing the identical downscaled bytes (the shared
@@ -207,24 +203,14 @@ export async function compressLoopResponsesJson(
             maxDim: imageRescaleMaxDim(),
             toolArmed: imageRescaleToolArmed(ctx.session),
         })) as ResponseInputItem[];
-        if (extracted.clean.trim()) {
-            inputItems.push({ type: "message", role: "assistant", content: [{ type: "output_text", text: extracted.clean }] });
-        }
+        for (const item of replay) inputItems.push(item);
         for (const call of proxyCalls) {
             ctx.signal?.throwIfAborted();
-            let args: Record<string, unknown> = {};
-            let rawArgs: string | undefined;
-            try {
-                args = JSON.parse(call.arguments) as Record<string, unknown>;
-            } catch (error) {
-                // #1502: keep the raw string so corrupt compress arguments reach the kernel's lenient salvage ladder instead of {}.
-                loggerLog("warn", `[acp-compress-args] ${call.name} JSON.parse failed: ${String(error)} (len=${call.arguments.length}, head=${safePrefix(call.arguments, 200)}, tail=${safeSuffix(call.arguments, 200)})`);
-                rawArgs = call.arguments;
-            }
+            const { args, rawArgs } = decodeCall(call);
             const toolResult = await runLocked(ctx, () =>
                 executeProxyToolAsync(call.name, args, ctx, call.callId, rawArgs, ctx.signal));
             ctx.signal?.throwIfAborted();
-            ctx.log(`[acp-proxy: responses JSON ${call.name} → ${toolResult.text.slice(0, 120).replace(/\n/g, " ")}]`);
+            ctx.log(`[acp-proxy: responses JSON ${call.name} completed (len=${toolResult.text.length})]`);
             if (ctx.visibilityMarkers !== false) inputItems.push({ type: "message", role: "user", content: buildVisibilityMarker(call.name, toolResult.text) });
         }
         // #1097: retrieval injections ride the re-request after their ack —
@@ -258,13 +244,13 @@ export async function compressLoopResponsesJson(
         }, undefined, ctx.signal, (info) => {
             // #189: correlate the rejection with the rewrite that preceded it.
             const lc = lastCompressSuffix(ctx.session.lastCompress);
-            ctx.log(`[acp-proxy: responses upstream rejected replay (HTTP ${info.status}: ${info.detail.slice(0, 120)}); likely provider risk-control — retrying in ${info.delayMs}ms (attempt ${info.attempt}/${info.maxAttempts})${lc}]`);
+            ctx.log(`[acp-proxy: responses upstream rejected replay (HTTP ${info.status}); likely provider risk-control — retrying in ${info.delayMs}ms (attempt ${info.attempt}/${info.maxAttempts})${lc}]`);
             loggerLog("warn", `[acp-compress-responses] upstream rejected replay (HTTP ${info.status}); retrying in ${info.delayMs}ms (attempt ${info.attempt}/${info.maxAttempts})${lc}`);
         }).catch((e) => {
             if (e instanceof UpstreamHttpError) {
                 const suffix = e.attempts > 1 ? ` after ${e.attempts} attempt(s)` : "";
-                ctx.log(`[acp-proxy: responses compress loop upstream error ${e.status}${suffix}: ${e.body.slice(0, 200)}]`);
-                loggerLog("error", `[acp-compress-responses] upstream error ${e.status}${suffix}: ${e.body.slice(0, 200)}`);
+                ctx.log(`[acp-proxy: responses compress loop upstream error ${e.status}${suffix}]`);
+                loggerLog("error", `[acp-compress-responses] upstream error ${e.status}${suffix}`);
             }
             throw e;
         });

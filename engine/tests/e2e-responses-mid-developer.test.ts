@@ -1,3 +1,4 @@
+import { postPluginFixture } from "./plugin-http-fixture.js";
 // E2E regression for #1999 — same bug class as #355/#377/#428, but on the
 // RESPONSES wire. After any compress fold the kernel renders each active
 // block's summary as a role:"system" core message anchored mid-history, and
@@ -210,7 +211,7 @@ async function withHarness(handler: (raw: string, bodies: string[]) => string, f
 }
 
 async function turn(h: Harness, headers: Record<string, string>, input: Item[]): Promise<void> {
-    const r = await fetch(h.url, {
+    const r = await (headers["x-bili-plugin"] ? postPluginFixture : fetch)(h.url, {
         method: "POST",
         headers: { "content-type": "application/json", ...headers },
         body: JSON.stringify({ model: "gpt-test", stream: true, instructions: "mid-developer e2e agent", input }),

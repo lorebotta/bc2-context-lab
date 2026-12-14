@@ -76,6 +76,10 @@ See [engine compatibility](engine/audit/compatibility.md), [host contracts](engi
 
 The [Responses checks](.github/workflows/checks.yml) cover the order of textual tool calls, quoted delimiters inside JSON, the tool schemas and the behavior of mixed rounds. The [cancellation tests](engine/tests/bc2-responses-cancel.test.ts) exercise a waiting writer, a mixed round, payload transformation, signing, transport and a late response. A client disconnect stops further replay at the next cancellation check. Work already committed and bytes already sent cannot be recalled.
 
+The [mixed response tests](engine/tests/bc2-responses-parts.test.ts) exercise a native call next to a text directive, a custom tool, a refusal, a pending approval and a citation. In a non-streaming Responses reply each directive must fit in a single unannotated assistant text part. An annotated part stays intact. The proxy consumes its own calls before handing the remaining output to the client.
+
+The [diagnostic tests](engine/tests/bc2-responses-diagnostics.test.ts) look for synthetic private text in log messages before masking. They cover JSON tag filtering on all four formats, Responses tool calls and selected HTTP errors. Review any log before sharing it. These cases do not establish that every logging path is free of conversation data.
+
 ### Pi
 
 The embedded extension and the standalone Pi component only add delegation instructions after registering the tools for the current session. Closing the session invalidates pending configuration reads. The regression tests cover a different session ID, an unsupported host, shutdown during startup and a disposed session manager.

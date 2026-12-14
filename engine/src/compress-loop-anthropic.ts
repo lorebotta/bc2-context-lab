@@ -110,7 +110,7 @@ export async function compressLoopAnthropicJson(
         // one-shot rewriter below performs the single execution (receipt +
         // end_turn, the pre-fix shape). Executing now would double-run it.
         if (round >= MAX_LOOP_ROUNDS) {
-            log(`[compress-loop-limit] ${session.id} hit MAX_LOOP_ROUNDS (${MAX_LOOP_ROUNDS}) on non-stream anthropic proxy loop; deferring to the one-shot rewriter`);
+            log(`[compress-loop-limit] hit MAX_LOOP_ROUNDS (${MAX_LOOP_ROUNDS}) on non-stream anthropic proxy loop; deferring to the one-shot rewriter`);
             break;
         }
         // rewriteJsonSteps maps every block 1:1, so the original array is the
@@ -153,7 +153,7 @@ export async function compressLoopAnthropicJson(
             undefined,
             options.signal,
         ).catch((e) => {
-            if (e instanceof UpstreamHttpError) log(`[acp-proxy: non-stream anthropic loop upstream error ${e.status}: ${e.body.slice(0, 200)}]`);
+            if (e instanceof UpstreamHttpError) log(`[acp-proxy: non-stream anthropic loop upstream error ${e.status}]`);
             throw e;
         });
         try {

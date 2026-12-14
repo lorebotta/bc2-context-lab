@@ -102,6 +102,18 @@ jobs:
           tests/preflight-client-abort.test.ts
           tests/apig-resign.test.ts
           tests/issue2260-inert-resign-passthrough.test.ts
+      - name: Check JSON boundaries and log privacy
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/bc2-responses-diagnostics.test.ts
+          tests/bc2-responses-parts.test.ts
+          tests/e2e-responses-mid-developer.test.ts
+          tests/tag-echo.test.ts
+          tests/issue5957-nonstream-anthropic-proxy-loop.test.ts
+          tests/proxy-noinject-tag-strip.test.ts
+          tests/e2e-tag-echo.test.ts
+          tests/tag-echo-chunking-determinism.test.ts
       - name: Check tool calls and session routing
         working-directory: engine
         run: >-

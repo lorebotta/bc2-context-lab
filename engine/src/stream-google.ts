@@ -54,7 +54,7 @@ function* rewriteGoogleJsonSteps(body: unknown, ctx: RewriteCtx): Generator<Json
         if ((part as { thought?: boolean }).thought !== true
             && !(typeof part.thoughtSignature === "string" && part.thoughtSignature.length > 0)
             && typeof part.text === "string" && containsEcho(part.text)) {
-            ctx.log(`[tag-echo] stripped: non-stream google output ACP echo (render tags/markers/internal artifacts): ${part.text.slice(0, 120).replace(/\n/g, " ")}`);
+            ctx.log(`[tag-echo] stripped: non-stream google output ACP echo (render tags/markers/internal artifacts)`);
             part.text = stripAcpTags(part.text, absorbArmed, requestText);
         }
         keptParts.push(part);
