@@ -989,3 +989,90 @@ for (const method of ["load", "loadBookmark"] as const) {
         fails(await index[method](measured, ctrl.signal), "CANCELLED");
     });
 }
+
+test("nearby project keywords are opt-in, preserve bytes and require live authorization", async t => {
+    const { host, sources, acl } = fixture();
+    const ask = { query: "SQLite cache", mode: "adaptive" as const };
+    const legacy = openContextIndex({ ...host, localTypos: true });
+    const index = openContextIndex({
+        ...host, localProximity: true, localTypos: true,
+        localTokenizer: { revision: "v1", count: text => ({ revision: "v1", upper: Buffer.byteLength(text) }) },
+    });
+    t.after(() => { index.close(); legacy.close(); });
+    const words = "cache locale usa SQLite";
+    const text = "🦀".repeat(450) + " Città. La " + words + " perché siamo offline.";
+    sources.set("m1", Buffer.from(text));
+    ok(await legacy.ingest(event));
+    ok(await index.ingest(event));
+    fails(await legacy.search(ask), "NO_MATCH");
+    fails(await index.search({ query: ask.query }), "NO_MATCH");
+    const [exact] = ok(await index.search({ ...ask, query: words }));
+    assert.equal(exact.approximate, undefined);
+    for (const query of [ask.query, "cache sqlite", "SQLite LOCALE Cache", "offline perché SQLite"]) {
+        const [hit] = ok(await index.search({ ...ask, query }));
+        const { startByte, endByte } = hit.approximate!;
+        const snippet = sources.get("m1")!.subarray(startByte, endByte).toString();
+        assert.equal(snippet, query.startsWith("offline") ? "SQLite perché siamo offline" : words);
+        assert.equal(hit.ref, exact.ref);
+        const packed = ok(await index.pack({ ...ask, query, maxTokens: 400 }));
+        const [cite] = JSON.parse(packed.json).evidence;
+        assert.equal(cite.approximate, true);
+        assert.ok(cite.text.includes(snippet));
+        assert.equal(cite.text, sources.get("m1")!.subarray(cite.startByte, cite.endByte).toString());
+    }
+    const before = acl.reads;
+    fails(await index.search({ ...ask, query: "cache offline cache" }), "NO_MATCH");
+    fails(await index.search({ ...ask, query: "cache offline sync" }), "NO_MATCH");
+    assert.equal(acl.reads, before);
+    acl.beforeRead = async () => { acl.deny = "search"; };
+    fails(await index.search(ask), "SCOPE_DENIED");
+    acl.deny = "";
+    acl.beforeRead = async () => {};
+    sources.set("m1", Buffer.from("rewritten"));
+    fails(await index.search(ask), "INTEGRITY_ERROR");
+});
+
+test("nearby keywords never stitch across punctuation, files, sentences, clipped words or unrelated passages", async t => {
+    const { host, sources, acl } = fixture();
+    const index = openContextIndex({ ...host, localProximity: true });
+    t.after(() => index.close());
+    const words = "glacier local storage";
+    const texts = [
+        "glacier is here. Storage is elsewhere", "glacier local storage.ts", "/glacier local storage",
+        "glacier local\nstorage", "glacier one two three four five storage", "glacier data", "storage data",
+        "glacier local" + " ".repeat(100) + "storage", "glacier local storage_backup", "glacier/local storage",
+        "glacier-remote storage", "glacier local storage\u0300", "glacier local StorageNode",
+        " ".repeat(4096 - words.length) + words + "_suffix", " ".repeat(4095) + "_" + words,
+    ];
+    for (const [i, text] of texts.entries()) {
+        const originRef = "m" + (i + 1);
+        sources.set(originRef, Buffer.from(text));
+        ok(await index.ingest({ originRef }));
+    }
+    const before = acl.reads;
+    for (const query of ["glacier storage", "storage glacier", "storage:glacier", "glacier storage*", "glacier storage 123"])
+        fails(await index.search({ query, mode: "adaptive" }), "NO_MATCH");
+    assert.equal(acl.reads, before);
+});
+
+test("nearby keywords prefer a direct phrase and abstain if the fallback pool saturates", async t => {
+    const { host, sources, acl } = fixture();
+    const index = openContextIndex({ ...host, localProximity: true });
+    t.after(() => index.close());
+    const ask = { query: "glacier storage", mode: "adaptive" as const };
+    const add = async (n: number, value: string) => {
+        const originRef = "m" + n;
+        sources.set(originRef, Buffer.from(value));
+        ok(await index.ingest({ originRef }));
+    };
+    for (let i = 1; i < 50; i++) await add(i, "glacier local storage " + i);
+    assert.equal(ok(await index.search(ask)).length, 20);
+    await add(50, "glacier local storage 50");
+    const reads = acl.reads;
+    fails(await index.search(ask), "NO_MATCH");
+    assert.equal(acl.reads, reads);
+    await add(51, ask.query);
+    const hits = ok(await index.search(ask));
+    assert.equal(hits.length, 1);
+    assert.equal(hits[0].approximate, undefined);
+});

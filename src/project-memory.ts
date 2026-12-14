@@ -210,7 +210,7 @@ export function projectMemory(folder: string, writable: boolean) {
         return openContextIndex({
             authorize: action => allowed.has(action)
                 ? { principalId: "os-owner", scopeId: scope, sessionId: "memory", version: 1 } : null,
-            localElisions: true, localTypos: true,
+            localElisions: true, localTypos: true, localProximity: true,
             localTokenizer: { revision: "bytes-v1", count: text => ({ revision: "bytes-v1", upper: Buffer.byteLength(text) }) },
             async readSource(s, originRef, active) {
                 if (active.aborted) fail("CANCELLED");

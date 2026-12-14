@@ -156,6 +156,31 @@ test("local archive refuses altered notes and linked storage", async () => {
     assert.equal(list(second).status, 1);
 });
 
+test("adaptive search finds nearby keywords, cites the original note and honors corrections", async t => {
+    const p = isolatedProject();
+    const client = await connect(p.writer);
+    t.after(() => { client.close(); p.restore(); });
+    const text = "La cache locale usa SQLite perché i portatili lavorano offline.";
+    const saved = p.writer.remember(text);
+    const query = "SQLite cache";
+    assert.equal((await client.call("bc2_search", { query })).code, "NO_MATCH");
+    const args = { query, mode: "adaptive" };
+    const result = await client.call("bc2_search", args);
+    assert.ok(result.ok, result.code);
+    const [hit] = result.value;
+    const span = hit.approximate;
+    assert.equal(Buffer.from(text).subarray(span.startByte, span.endByte).toString(), "cache locale usa SQLite");
+    const pack = await client.call("bc2_pack", { ...args, maxTokens: 1024 });
+    const [cite] = JSON.parse(pack.value.json).evidence;
+    assert.equal(cite.approximate, true);
+    assert.equal(cite.ref, hit.ref);
+    const page = { ref: hit.ref, revision: hit.revision };
+    assert.equal((await client.call("bc2_load", page)).value.text, text);
+    p.writer.replace(saved.id, "La cache locale usa un altro database.");
+    assert.equal((await client.call("bc2_load", page)).code, "STALE_REVISION");
+    assert.equal((await client.call("bc2_search", args)).code, "NO_MATCH");
+});
+
 test("the writer sees its own commits, expires idle indexes and rejects old citations", async t => {
     const p = isolatedProject();
     const client = await connect(p.writer);

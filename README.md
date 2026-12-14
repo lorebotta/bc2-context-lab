@@ -104,6 +104,8 @@ node memory.mjs claude --project "/absolute/path/to/my-project"
 
 Compare the answer with the cited note. It should mention that the laptops lose their connection. You can also reverse the two clients or use the same one twice.
 
+**Only remember a few words?** Ask for `bc2_search` with `mode: "adaptive"` and the query `cache SQLite`. It can find nearby keywords in either order. Check any `approximate` result against the note using `bc2_load` with its `ref` and `revision`. The default search looks for a phrase.
+
 <details>
 <summary>Client setup and available MCP tools</summary>
 

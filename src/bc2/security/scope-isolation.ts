@@ -69,6 +69,7 @@ export interface ContextHost {
     }> | null;
     readonly localCompaction?: LocalCompaction;
     readonly localTypos?: boolean;
+    readonly localProximity?: boolean;
     readonly localElisions?: boolean;
     pinnedRefs?(scope: Membership, revision: number): readonly string[];
     readonly localTokenizer?: {

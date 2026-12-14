@@ -104,6 +104,8 @@ node memory.mjs claude --project "C:\Progetti\MiaApp"
 
 Confronta la risposta con la nota citata. Dovresti ritrovare il motivo della scelta, cioè la necessità di lavorare offline. Puoi anche invertire i due client.
 
+**Ricordi solo alcune parole?** Chiedi di usare `bc2_search` con `mode: "adaptive"` e la ricerca `SQLite cache`. Può trovare parole vicine anche in ordine diverso. Per verificare un risultato `approximate`, chiedi di leggere la nota con `bc2_load` usando `ref` e `revision`. La ricerca predefinita cerca una frase.
+
 <details>
 <summary>Configurazione dei client e strumenti MCP disponibili</summary>
 

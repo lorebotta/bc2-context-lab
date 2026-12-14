@@ -1,7 +1,7 @@
 import { literalCache } from "./literal-cache.ts";
 import { embeddingCache } from "../compression/cache-optimizer.ts";
 import { localSummaries, type CompactRequest } from "../compression/local-summaries.ts";
-import { isElidedProse, typoCandidates } from "./lexical-fallback.ts";
+import { isElidedProse, proximityCandidates, typoCandidates } from "./lexical-fallback.ts";
 import { readSession } from "../integration/mcp-session.ts";
 import { packLimits, packEvidence, hostPins, type PackRequest } from "./evidence-pack.ts";
 import { groupEvents, type RankedHit } from "../memory/consolidation.ts";
@@ -80,6 +80,7 @@ export function openContextIndex(host: ContextHost, options: { privateDirectory:
     }
     const consolidate = host.localConsolidation === "exact";
     const typos = host.localTypos === true;
+    const proximity = host.localProximity === true;
     const elisions = host.localElisions === true;
     const readPins = host.pinnedRefs?.bind(host);
     const claims = localClaims(host.localClaims, scope, readPins);
@@ -411,8 +412,11 @@ export function openContextIndex(host: ContextHost, options: { privateDirectory:
             const semantic =
                 vector && encoder ? vectorRanks(db, scope, encoder.model, vector, guard, markIncomplete) : [];
             const intent = queryIntent(query);
-            if (typos && !exact.length && !bm25.length && !semantic.length && intent !== "code")
-                return typoCandidates(query, (expression) => candidates(db, scope, { literal: expression }));
+            if ((typos || proximity) && !exact.length && !bm25.length && !semantic.length && intent !== "code") {
+                const lookup = (expression: string) => candidates(db, scope, { literal: expression });
+                const nearby = proximity ? proximityCandidates(query, lookup) : [];
+                return nearby.length || !typos ? nearby : typoCandidates(query, lookup);
+            }
             return fuseRanks(intent, {
                 semantic,
                 bm25: bm25.map((row) => row.ref),
