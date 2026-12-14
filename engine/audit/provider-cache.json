@@ -1,0 +1,162 @@
+{
+  "node": "v26.13.1",
+  "source": "c927497c117191da00ab17beabf4c46f43f75e1ab0f323b8a4e44a7f250ba583",
+  "arms": [
+    {
+      "sent": [
+        {
+          "hash": "69e862be00ebfb1160f0bc9549edf1e3b2925cd856e9f79a4b4165ea71281fe0",
+          "bytes": 22395,
+          "messages": 2,
+          "historyAppend": false,
+          "cached": null
+        },
+        {
+          "hash": "46a8886c43d8835f7c7317744ef9c34b237cc35d83256f53542db00402d61db6",
+          "bytes": 23167,
+          "messages": 4,
+          "historyAppend": true,
+          "cached": 0
+        },
+        {
+          "hash": "1763b3fb13db4267fdad742f8611d945e6dd0597c672e0c53f9c69410bdbdf67",
+          "bytes": 23939,
+          "messages": 6,
+          "historyAppend": true,
+          "cached": 800
+        },
+        {
+          "hash": "c0df95ba40956122a254e37c73b312bea966ced1e410ab3c81fecce127370363",
+          "bytes": 24711,
+          "messages": 8,
+          "historyAppend": true,
+          "cached": 400
+        },
+        {
+          "hash": "8f71cfeba51858ed07ffd88d3d2afdd1bc36e30eab83015596490d5e016c209d",
+          "bytes": 25483,
+          "messages": 10,
+          "historyAppend": true,
+          "cached": null
+        },
+        {
+          "hash": "0853e08f94770c4262ff7a7e3a2193c01a8ee03d729f4eef6cea0efeaf90f0d9",
+          "bytes": 26255,
+          "messages": 12,
+          "historyAppend": true,
+          "cached": 0
+        },
+        {
+          "hash": "ce4fac4b0c3e3c3979427cdb167a251b3a04892cbe4e4a79eca63463da63c634",
+          "bytes": 27027,
+          "messages": 14,
+          "historyAppend": true,
+          "cached": 800
+        },
+        {
+          "hash": "66046ac1e996ee902808d818dff8b1a69855cd973321dcab9d9a72aba288569a",
+          "bytes": 27799,
+          "messages": 16,
+          "historyAppend": true,
+          "cached": 400
+        }
+      ]
+    },
+    {
+      "sent": [
+        {
+          "hash": "69e862be00ebfb1160f0bc9549edf1e3b2925cd856e9f79a4b4165ea71281fe0",
+          "bytes": 22395,
+          "messages": 2,
+          "historyAppend": false,
+          "cached": null
+        },
+        {
+          "hash": "46a8886c43d8835f7c7317744ef9c34b237cc35d83256f53542db00402d61db6",
+          "bytes": 23167,
+          "messages": 4,
+          "historyAppend": true,
+          "cached": 0
+        },
+        {
+          "hash": "1763b3fb13db4267fdad742f8611d945e6dd0597c672e0c53f9c69410bdbdf67",
+          "bytes": 23939,
+          "messages": 6,
+          "historyAppend": true,
+          "cached": 800
+        },
+        {
+          "hash": "c0df95ba40956122a254e37c73b312bea966ced1e410ab3c81fecce127370363",
+          "bytes": 24711,
+          "messages": 8,
+          "historyAppend": true,
+          "cached": 400
+        },
+        {
+          "hash": "8f71cfeba51858ed07ffd88d3d2afdd1bc36e30eab83015596490d5e016c209d",
+          "bytes": 25483,
+          "messages": 10,
+          "historyAppend": true,
+          "cached": null
+        },
+        {
+          "hash": "0853e08f94770c4262ff7a7e3a2193c01a8ee03d729f4eef6cea0efeaf90f0d9",
+          "bytes": 26255,
+          "messages": 12,
+          "historyAppend": true,
+          "cached": 0
+        },
+        {
+          "hash": "ce4fac4b0c3e3c3979427cdb167a251b3a04892cbe4e4a79eca63463da63c634",
+          "bytes": 27027,
+          "messages": 14,
+          "historyAppend": true,
+          "cached": 800
+        },
+        {
+          "hash": "66046ac1e996ee902808d818dff8b1a69855cd973321dcab9d9a72aba288569a",
+          "bytes": 27799,
+          "messages": 16,
+          "historyAppend": true,
+          "cached": 400
+        }
+      ],
+      "metrics": {
+        "firstTextSamples": 0,
+        "firstTextMicros": 0,
+        "firstTextMaxMicros": 0,
+        "attempts": 8,
+        "first": 1,
+        "credentialChanged": 0,
+        "toolsChanged": 0,
+        "systemChanged": 0,
+        "envelopeChanged": 1,
+        "historyChanged": 0,
+        "identical": 0,
+        "append": 6,
+        "unsupported": 0,
+        "receipts": 8,
+        "inputTokens": 8000,
+        "readReports": 6,
+        "readHits": 4,
+        "inputWithReadReport": 6000,
+        "readTokens": 2400,
+        "writeReports": 0,
+        "writeTokens": 0,
+        "stableReadReports": 6,
+        "stableReadHits": 4
+      },
+      "cost": {
+        "version": "probe",
+        "receipts": 6,
+        "inputTokens": 6000,
+        "outputTokens": 12,
+        "input": "0.0036",
+        "cacheRead": "0.00024",
+        "cacheWrite": "0",
+        "output": "0.000048",
+        "total": "0.003888"
+      }
+    }
+  ]
+}

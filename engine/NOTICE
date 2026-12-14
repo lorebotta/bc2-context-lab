@@ -1,0 +1,24 @@
+Billion Context 2.0, early testing, maintained by lorebotta
+https://github.com/lorebotta/bc2-context-lab
+Copyright 2026 lorebotta for the original BC2 additions.
+The new BC2 modules in src/bc2 are available under the Apache License 2.0
+in ../LICENSE. Upstream files and changes in those files retain their
+original terms. Attribution is required as described in LICENSE.
+This fork uses billion-context and acp-kernel.
+https://github.com/ranxianglei/billion-context
+https://github.com/ranxianglei/acp-kernel
+It also incorporates billion-context-pi-subagents.
+Copyright (c) 2026 ranxianglei
+Commit 935d3ae3255da49070e7916de7e779a2847b4fe7
+LICENSE and kernel/LICENSE each include the MIT text and an Additional Term
+on attribution on product surfaces. See pi-subagents/LICENSE for its MIT text.
+The source checkout retains those files. In the npm package see LICENSE
+and the original texts collected in THIRD_PARTY_NOTICES.
+The original specification archive, session recordings, user databases,
+third-party datasets and model weights are excluded from this source tree.
+
+Additional license evidence for installed dependencies with no lockfile
+license declaration is in THIRD_PARTY_NOTICES for exif-parser (0.1.12)
+and seq-queue (0.0.5). The pinned declaration
+inventory is audit/npm-licenses.json in the source checkout. Distribution
+review for a separate prebuilt npm release is pending.

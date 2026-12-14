@@ -1,0 +1,424 @@
+{
+  "generator": "fc39fe9a86d0e10fd86c78350b8338899a13e21d11365f89adff2abc920e3f39",
+  "config": "b57f40f6bb3b8d013b617dc520a13d22db72a9cb383cfeeacdecc068ef348aa2",
+  "node": "v26.13.1",
+  "tsup": "8.5.1",
+  "outputs": [
+    {
+      "file": "dist/agent/billion-context.js",
+      "sha256": "a77f4225791651d297578ccb9ef22b3bf5f0d8f7745d9d6f478080e86891f00b",
+      "rebuild": "a77f4225791651d297578ccb9ef22b3bf5f0d8f7745d9d6f478080e86891f00b"
+    },
+    {
+      "file": "dist/agent/dsh-acp.js",
+      "sha256": "ca4275357fe78c38232ad5743ff8cdf45bee6764e1adbf8845ba7bf9ad9cfbb9",
+      "rebuild": "ca4275357fe78c38232ad5743ff8cdf45bee6764e1adbf8845ba7bf9ad9cfbb9"
+    },
+    {
+      "file": "dist/agent/dsh-compaction-gate.js",
+      "sha256": "7e0dfa37f7bba6e653ed8647464d31d65485503c7ed9dc75b77803c68cd8b9af",
+      "rebuild": "7e0dfa37f7bba6e653ed8647464d31d65485503c7ed9dc75b77803c68cd8b9af"
+    },
+    {
+      "file": "dist/agent/dsh-native-client.js",
+      "sha256": "a3f762e8759b6a8fc27013e2b192de3d2dd6aa0eddf2af360f5f87f52cebc60f",
+      "rebuild": "a3f762e8759b6a8fc27013e2b192de3d2dd6aa0eddf2af360f5f87f52cebc60f"
+    },
+    {
+      "file": "dist/agent/dsh-native.js",
+      "sha256": "510eea377c9f9c984d1d91c361e5cfd2915b91c85c9cc3ba43bba3d9730db2a7",
+      "rebuild": "510eea377c9f9c984d1d91c361e5cfd2915b91c85c9cc3ba43bba3d9730db2a7"
+    },
+    {
+      "file": "dist/agent/envelope-client.js",
+      "sha256": "8506e13db5de227e50feb139f79b88f10b81fe0fb5ca0aea4bea1fb851e868d4",
+      "rebuild": "8506e13db5de227e50feb139f79b88f10b81fe0fb5ca0aea4bea1fb851e868d4"
+    },
+    {
+      "file": "dist/agent/omp-native.js",
+      "sha256": "6f8619e48bc35e2b1332320b45d2cc006dbee54151030bddaa17109d981e53b3",
+      "rebuild": "6f8619e48bc35e2b1332320b45d2cc006dbee54151030bddaa17109d981e53b3"
+    },
+    {
+      "file": "dist/agent/omp.js",
+      "sha256": "b300e6087f1a64fc07dba2cf2cbb347983593b056379ec417d629ac2da16641f",
+      "rebuild": "b300e6087f1a64fc07dba2cf2cbb347983593b056379ec417d629ac2da16641f"
+    },
+    {
+      "file": "dist/agent/opencode-native.js",
+      "sha256": "f90b2a76d43128b357c10faf75ac8f9ad8af7b86c093478d0e2d38f97c6dad99",
+      "rebuild": "f90b2a76d43128b357c10faf75ac8f9ad8af7b86c093478d0e2d38f97c6dad99"
+    },
+    {
+      "file": "dist/agent/opencode.js",
+      "sha256": "2f60f1800af43990174fa0b65b0751adb7bcd4a84fe45cf3a0d82b791c111a9f",
+      "rebuild": "2f60f1800af43990174fa0b65b0751adb7bcd4a84fe45cf3a0d82b791c111a9f"
+    },
+    {
+      "file": "dist/agent/pi-native.js",
+      "sha256": "1864a1caac9cfc1ae99c1c03af3f5d6d8d8af9f35ff96d3caba1f67292af5777",
+      "rebuild": "1864a1caac9cfc1ae99c1c03af3f5d6d8d8af9f35ff96d3caba1f67292af5777"
+    },
+    {
+      "file": "dist/agent/pi.js",
+      "sha256": "67b0185401a0cd2a98bf9fe826a4ab7662f351227e2337c2291d441f38bb00b3",
+      "rebuild": "67b0185401a0cd2a98bf9fe826a4ab7662f351227e2337c2291d441f38bb00b3"
+    },
+    {
+      "file": "dist/chunks/bili-2B7PYCH2.js",
+      "sha256": "e706bf74a51b824beccf8f815e632ba85493e13836249fef98020d7458676818",
+      "rebuild": "e706bf74a51b824beccf8f815e632ba85493e13836249fef98020d7458676818"
+    },
+    {
+      "file": "dist/chunks/bili-3AY2EVT3.js",
+      "sha256": "a2119ee1595f006fae0d0614631da90c55aca2174e45484854d8c976930867c5",
+      "rebuild": "a2119ee1595f006fae0d0614631da90c55aca2174e45484854d8c976930867c5"
+    },
+    {
+      "file": "dist/chunks/bili-3WRFT6ZY.js",
+      "sha256": "762a156fa599a0ce2fb2a6d9bc1c880bb73e99798b5431664116fbd99e251152",
+      "rebuild": "762a156fa599a0ce2fb2a6d9bc1c880bb73e99798b5431664116fbd99e251152"
+    },
+    {
+      "file": "dist/chunks/bili-5XYJIPDA.js",
+      "sha256": "25e0245265e375938728f6e4c7f418a0cc12d6eef3e949d81d0372dabaf7a1a7",
+      "rebuild": "25e0245265e375938728f6e4c7f418a0cc12d6eef3e949d81d0372dabaf7a1a7"
+    },
+    {
+      "file": "dist/chunks/bili-6J5DWCGO.js",
+      "sha256": "3da9f0117ac3171b28de3dd104ca2844620085add8a230d300efd4de6216f1b1",
+      "rebuild": "3da9f0117ac3171b28de3dd104ca2844620085add8a230d300efd4de6216f1b1"
+    },
+    {
+      "file": "dist/chunks/bili-BPT6LYJD.js",
+      "sha256": "03d440a5667385b972fddb7f3407723247c7800d93bb50b2f9da3cf4f393dd48",
+      "rebuild": "03d440a5667385b972fddb7f3407723247c7800d93bb50b2f9da3cf4f393dd48"
+    },
+    {
+      "file": "dist/chunks/bili-BTZUFPJO.js",
+      "sha256": "b91d07f4f9b6735f6a03cbb6eafe945e314cd99f1481ca0816f6620890676bc2",
+      "rebuild": "b91d07f4f9b6735f6a03cbb6eafe945e314cd99f1481ca0816f6620890676bc2"
+    },
+    {
+      "file": "dist/chunks/bili-C2GB55ZR.js",
+      "sha256": "c35b1fd0fd2b66ec6c72ab935bf9370aa34a7f4a58b5529bddc365a6137f47f4",
+      "rebuild": "c35b1fd0fd2b66ec6c72ab935bf9370aa34a7f4a58b5529bddc365a6137f47f4"
+    },
+    {
+      "file": "dist/chunks/bili-CZHKUIBV.js",
+      "sha256": "efd177b6e39effcff9c9ef65749f42a1ab6f14de2d70cadc0a3855ae699be706",
+      "rebuild": "efd177b6e39effcff9c9ef65749f42a1ab6f14de2d70cadc0a3855ae699be706"
+    },
+    {
+      "file": "dist/chunks/bili-DJX4ZYA5.js",
+      "sha256": "ede606dc6a49582403ec5d49f2a8850700e64af47b870bedf4898a038081a5a1",
+      "rebuild": "ede606dc6a49582403ec5d49f2a8850700e64af47b870bedf4898a038081a5a1"
+    },
+    {
+      "file": "dist/chunks/bili-DMOIRUSS.js",
+      "sha256": "f1ebba0c7d6ced237624712aff9f87b8022694928abc4ed6027cfa044db2d23d",
+      "rebuild": "f1ebba0c7d6ced237624712aff9f87b8022694928abc4ed6027cfa044db2d23d"
+    },
+    {
+      "file": "dist/chunks/bili-DQC7G4PJ.js",
+      "sha256": "174dea13361812e786ff81916df0455f9bf81c0958aac4b011483c0315be7c5f",
+      "rebuild": "174dea13361812e786ff81916df0455f9bf81c0958aac4b011483c0315be7c5f"
+    },
+    {
+      "file": "dist/chunks/bili-E7YQHZ5J.js",
+      "sha256": "a77a9c0b958e744f1899fb59f167ea84df550868884b74f498c878d5c5aa4ef5",
+      "rebuild": "a77a9c0b958e744f1899fb59f167ea84df550868884b74f498c878d5c5aa4ef5"
+    },
+    {
+      "file": "dist/chunks/bili-EP4B7BCG.js",
+      "sha256": "5615ec1dd8665b192d11523c97e673fc4c5d3558a0897e6cf4884777327e779b",
+      "rebuild": "5615ec1dd8665b192d11523c97e673fc4c5d3558a0897e6cf4884777327e779b"
+    },
+    {
+      "file": "dist/chunks/bili-FEDRTW4Y.js",
+      "sha256": "3d83edc4ffec90cd718a77a433f960d6e8a952e259b7f2d4bd61501ae8960d2e",
+      "rebuild": "3d83edc4ffec90cd718a77a433f960d6e8a952e259b7f2d4bd61501ae8960d2e"
+    },
+    {
+      "file": "dist/chunks/bili-HBMGLVDP.js",
+      "sha256": "46dc2e0152210f474d6ad663134cd0bd8519bdeb2b1777bdb3e9d4fe8757d18f",
+      "rebuild": "46dc2e0152210f474d6ad663134cd0bd8519bdeb2b1777bdb3e9d4fe8757d18f"
+    },
+    {
+      "file": "dist/chunks/bili-IUK3CQ2B.js",
+      "sha256": "e5f5ccb45954487c8bfce9b65e6630518cb63dd0f5ecdcd67dd0e640dc8deb9c",
+      "rebuild": "e5f5ccb45954487c8bfce9b65e6630518cb63dd0f5ecdcd67dd0e640dc8deb9c"
+    },
+    {
+      "file": "dist/chunks/bili-JDBFBCEL.js",
+      "sha256": "ffcb0af6fa6259b7b7a1e2d9e3e87160e1f35e993eb8a1cd92862bbc5b22a110",
+      "rebuild": "ffcb0af6fa6259b7b7a1e2d9e3e87160e1f35e993eb8a1cd92862bbc5b22a110"
+    },
+    {
+      "file": "dist/chunks/bili-JDHLI2HF.js",
+      "sha256": "90d57091a9c971019492609233ead1b502b4a52c3f57545d9fe9912041391bf6",
+      "rebuild": "90d57091a9c971019492609233ead1b502b4a52c3f57545d9fe9912041391bf6"
+    },
+    {
+      "file": "dist/chunks/bili-KB5VTT6U.js",
+      "sha256": "f2dc19c8a6cfe653a25349ea48a6a5897cf11bf5d5ee14fc726c028c90ed14c8",
+      "rebuild": "f2dc19c8a6cfe653a25349ea48a6a5897cf11bf5d5ee14fc726c028c90ed14c8"
+    },
+    {
+      "file": "dist/chunks/bili-KI25VIMS.js",
+      "sha256": "d71632d571a7606b931632dfdaf5c7a3260c578df336b1be903d6a8768374716",
+      "rebuild": "d71632d571a7606b931632dfdaf5c7a3260c578df336b1be903d6a8768374716"
+    },
+    {
+      "file": "dist/chunks/bili-NO2DZWOB.js",
+      "sha256": "264fbc0cb66a63adb18441f821f481707978d576b352aba24f8b6403c0d1c824",
+      "rebuild": "264fbc0cb66a63adb18441f821f481707978d576b352aba24f8b6403c0d1c824"
+    },
+    {
+      "file": "dist/chunks/bili-NVEUXNSF.js",
+      "sha256": "93e9b01534d64dd4385be6bd349489117050e117a09c0f8fda5f06fc13edee75",
+      "rebuild": "93e9b01534d64dd4385be6bd349489117050e117a09c0f8fda5f06fc13edee75"
+    },
+    {
+      "file": "dist/chunks/bili-OFMGEKZT.js",
+      "sha256": "966c030e67ab244b32c9c76f0d225e74dead08a0524d56fbdb868f415c62cdcd",
+      "rebuild": "966c030e67ab244b32c9c76f0d225e74dead08a0524d56fbdb868f415c62cdcd"
+    },
+    {
+      "file": "dist/chunks/bili-PM37XZEL.js",
+      "sha256": "bf4ade5854beb8e860b8d7876ce69792e35c1a88b5a7a986793c72aab79be1f7",
+      "rebuild": "bf4ade5854beb8e860b8d7876ce69792e35c1a88b5a7a986793c72aab79be1f7"
+    },
+    {
+      "file": "dist/chunks/bili-YGR223S6.js",
+      "sha256": "8722f2e70b2f82641a04dc1a01a28153e3c8fe5c0b31cdec90905d3008e0fda5",
+      "rebuild": "8722f2e70b2f82641a04dc1a01a28153e3c8fe5c0b31cdec90905d3008e0fda5"
+    },
+    {
+      "file": "dist/chunks/bili-ZA2VCX5G.js",
+      "sha256": "dc65a5c4111c4bfc7dcce0ecd23bdec957ac4052c21a4d2bbeb908ed28d82207",
+      "rebuild": "dc65a5c4111c4bfc7dcce0ecd23bdec957ac4052c21a4d2bbeb908ed28d82207"
+    },
+    {
+      "file": "dist/chunks/bili-ZADQMOTD.js",
+      "sha256": "7d459645650bdbde964fa081b9ae864c93c2c83b7d88b903286e4e234b6cd52f",
+      "rebuild": "7d459645650bdbde964fa081b9ae864c93c2c83b7d88b903286e4e234b6cd52f"
+    },
+    {
+      "file": "dist/chunks/bili-ZHNJLF6N.js",
+      "sha256": "9eddf45f4ca40fe1f1e5876dfbe6b29d7aa602713884628dbfbe8b2dbd786387",
+      "rebuild": "9eddf45f4ca40fe1f1e5876dfbe6b29d7aa602713884628dbfbe8b2dbd786387"
+    },
+    {
+      "file": "dist/claude-mcp-entry.js",
+      "sha256": "b66e5142cc16bf12119162ff582031e0935517c922dc671ebf22a8e7a9b84189",
+      "rebuild": "b66e5142cc16bf12119162ff582031e0935517c922dc671ebf22a8e7a9b84189"
+    },
+    {
+      "file": "dist/claude-native-bootstrap.js",
+      "sha256": "131776f86146fd17e1a1794ba222a453c60d2e3b1c52d979637d1afe2a725024",
+      "rebuild": "131776f86146fd17e1a1794ba222a453c60d2e3b1c52d979637d1afe2a725024"
+    },
+    {
+      "file": "dist/claude-subagent-hook.js",
+      "sha256": "a5352b586256934f8c3379d8ea29d8150a2e33c61d1d40cf381f1fb310c7efb7",
+      "rebuild": "a5352b586256934f8c3379d8ea29d8150a2e33c61d1d40cf381f1fb310c7efb7"
+    },
+    {
+      "file": "dist/index.js",
+      "sha256": "fdbed2a6c09e9bb33748386f3808f6895da53a09f02fe78eaef06de8bf8f776e",
+      "rebuild": "fdbed2a6c09e9bb33748386f3808f6895da53a09f02fe78eaef06de8bf8f776e"
+    },
+    {
+      "file": "dist/inline-engine.js",
+      "sha256": "925b5c6fbc309391a32a4738304a7663106fc1dceef4c858a89451a09e5b939d",
+      "rebuild": "925b5c6fbc309391a32a4738304a7663106fc1dceef4c858a89451a09e5b939d"
+    },
+    {
+      "file": "dist/kimi/bootstrap-hook.js",
+      "sha256": "8ed6f0a58999448c2d8b3abc05acdad369df4052dee7bc20e03b9924b122a07c",
+      "rebuild": "8ed6f0a58999448c2d8b3abc05acdad369df4052dee7bc20e03b9924b122a07c"
+    },
+    {
+      "file": "dist/kimi/native-mcp.js",
+      "sha256": "ac9b75fe602bdbe17ae0185ad740068272cc9b2653eecbecbe5130c87c5e0907",
+      "rebuild": "ac9b75fe602bdbe17ae0185ad740068272cc9b2653eecbecbe5130c87c5e0907"
+    },
+    {
+      "file": "dist/mcp.js",
+      "sha256": "9cc2b709df107cfffa5d47cfadb897f85718a981eebc9011493c10de20b75e63",
+      "rebuild": "9cc2b709df107cfffa5d47cfadb897f85718a981eebc9011493c10de20b75e63"
+    },
+    {
+      "file": "dist/zcode/bootstrap-hook.js",
+      "sha256": "b90c733233d03f8d2842dd8b7e65185a40d5a220db8985ffcbdf92069ea4284f",
+      "rebuild": "b90c733233d03f8d2842dd8b7e65185a40d5a220db8985ffcbdf92069ea4284f"
+    },
+    {
+      "file": "dist/zcode/mcp-entry.js",
+      "sha256": "1bf5afe7bdd33b6177367246c47b9aba004a3e9f7321a8f4c180a0b84cfba15c",
+      "rebuild": "1bf5afe7bdd33b6177367246c47b9aba004a3e9f7321a8f4c180a0b84cfba15c"
+    }
+  ],
+  "intermediates": [
+    "kernel/dist/chunk-IAOCHL54.js",
+    "kernel/dist/chunk-KW5XKWQH.js",
+    "kernel/dist/chunk-QDREJ37J.js",
+    "kernel/dist/index.js",
+    "kernel/dist/panel/index.js",
+    "kernel/dist/persist/index.js",
+    "kernel/dist/wire/index.js",
+    "pi-subagents/dist/index.js"
+  ],
+  "inputs": [
+    {
+      "path": "node_modules/@earendil-works/pi-tui",
+      "version": "0.83.0",
+      "integrity": "sha512-IoYrb0rORjELmEpNtoCA/U8je3KopMkRAVJRdSzvXRvgb+Huo1gNh8Q5CSZvNOiYtDxJdj2tYZZHZ4B3+IN3hA==",
+      "license": "MIT",
+      "files": 24,
+      "intermediate": true,
+      "notices": []
+    },
+    {
+      "path": "node_modules/fzstd",
+      "version": "0.1.1",
+      "integrity": "sha512-dkuVSOKKwh3eas5VkJy1AW1vFpet8TA/fGmVA5krThl8YcOVE/8ZIoEA1+U1vEn5ckxxhLirSdY837azmbaNHA==",
+      "license": "MIT",
+      "files": 1,
+      "intermediate": false,
+      "notices": [
+        {
+          "name": "LICENSE",
+          "sha256": "62249119bb7df6e54300f37a37145c26a6d4420410aac8881a119c5b427cf751"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/get-east-asian-width",
+      "version": "1.6.0",
+      "integrity": "sha512-QRbvDIbx6YklUe6RxeTeleMR0yv3cYH6PsPZHcnVn7xv7zO1BHN8r0XETu8n6Ye3Q+ahtSarc3WgtNWmehIBfA==",
+      "license": "MIT",
+      "files": 4,
+      "intermediate": true,
+      "notices": [
+        {
+          "name": "license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/jsonc-parser",
+      "version": "3.3.1",
+      "integrity": "sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==",
+      "license": "MIT",
+      "files": 6,
+      "intermediate": false,
+      "notices": [
+        {
+          "name": "LICENSE.md",
+          "sha256": "c3a24c02d678e5f0711623dcf3ab3f243b273c2633f638a1fa8e35fb7c7f8e4d"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/marked",
+      "version": "18.0.5",
+      "integrity": "sha512-S6GcvALHg6K4ohtu4E7x0a1AqhAjp6cV8KhLSyN9qVapnzJkusVBxZRcIU9AeYsbe6P1hKDusSbEOzGyyuce6w==",
+      "license": "MIT",
+      "files": 12,
+      "intermediate": true,
+      "notices": [
+        {
+          "name": "LICENSE",
+          "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/node-forge",
+      "version": "1.4.0",
+      "integrity": "sha512-LarFH0+6VfriEhqMMcLX2F7SwSXeWwnEAJEsYm5QKWchiVYVvJyV9v7UDvUv+w5HO23ZpQTXDv/GxdDdMyOuoQ==",
+      "license": "(BSD-3-Clause OR GPL-2.0)",
+      "files": 42,
+      "intermediate": false,
+      "notices": [
+        {
+          "name": "LICENSE",
+          "sha256": "f63ff0e4e239244aa79280da2dd4811a0469e5e201caf5cbc0d97c3a1dff8e82"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/semver",
+      "version": "7.8.5",
+      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+      "license": "ISC",
+      "files": 46,
+      "intermediate": false,
+      "notices": [
+        {
+          "name": "LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/tar",
+      "version": "7.5.22",
+      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
+      "license": "BlueOak-1.0.0",
+      "files": 1,
+      "intermediate": false,
+      "notices": [
+        {
+          "name": "LICENSE.md",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/typebox",
+      "version": "1.3.35",
+      "integrity": "sha512-gNcaAKuh/4JpDHHyo9AfXOtwlpVUMIHhhdJBEY+1x6rnRFB9usGGo6QfnwAadVbO7J6AptAZwGsi1ZMEObIS3g==",
+      "license": "MIT",
+      "files": 271,
+      "intermediate": true,
+      "notices": [
+        {
+          "name": "license",
+          "sha256": "e8a7cc256941a26ba8234f04390165243a4d42f74fd6491934140605bf7eae2d"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/undici",
+      "version": "7.29.0",
+      "integrity": "sha512-IDxfleLmmbSskfWSUATiN1nfn2rDuvnMOqb5CWR92iIfojA0Ud+ulOAAEQ57LPr9rWmsreUyf5lwyao+7GNNVw==",
+      "license": "MIT",
+      "files": 112,
+      "intermediate": false,
+      "notices": [
+        {
+          "name": "LICENSE",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/ws",
+      "version": "8.22.0",
+      "integrity": "sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==",
+      "license": "MIT",
+      "files": 14,
+      "intermediate": false,
+      "notices": [
+        {
+          "name": "LICENSE",
+          "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
+        }
+      ]
+    }
+  ]
+}

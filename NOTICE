@@ -1,12 +1,13 @@
-BC2 Context Lab
+Billion Context 2.0
 Copyright 2026 lorebotta
 https://github.com/lorebotta/bc2-context-lab
 
-The original BC2 contributions in src/bc2, the preview launcher, documentation
-and tests are licensed under the Apache License, Version 2.0 (LICENSE).
+The original BC2 contributions in src/bc2, engine/src/bc2, src/project-memory.ts,
+the root launchers, original documentation and original tests are licensed
+under the Apache License, Version 2.0 (LICENSE).
 
-This product uses billion-context by ranxianglei, whose compression kernel
-is acp-kernel. The kernel is not bundled in this retrieval preview.
+This product uses billion-context and acp-kernel by ranxianglei.
+The engine includes the kernel and billion-context-pi-subagents.
 https://github.com/ranxianglei/billion-context
 https://github.com/ranxianglei/acp-kernel
 
@@ -19,3 +20,6 @@ The same terms apply to the changes in that file by lorebotta, which add
 tuple reads and online backup and adapt the error class for direct Node use.
 
 The Apache License does not replace these upstream terms.
+See engine/LICENSE, engine/kernel/LICENSE, engine/pi-subagents/LICENSE,
+engine/NOTICE and engine/THIRD_PARTY_NOTICES for the source distribution.
+Changes to existing upstream files retain the terms of their source files.

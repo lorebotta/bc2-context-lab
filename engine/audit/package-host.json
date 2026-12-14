@@ -1,0 +1,39 @@
+{
+  "generator": "8e29dc7ba3de702342491e6b13787153cb9f58a880bb72e2c986e23b107135ac",
+  "package": "cec0174be6bf3b4e052058bbc8025dd279679c6fb2f37630101e886915dd1bb0",
+  "node": "v26.13.1",
+  "sample": "4a3fd54e02d99054530d1e7b605c20821e3053aab35c605fd24195338564e35e",
+  "packed": 81,
+  "installedDependencies": 0,
+  "entry": "dist/index.js",
+  "plugin": "dist/agent/dsh-native.js",
+  "api": [
+    "compareContextRuns",
+    "createByteBpeCounter",
+    "createContextOrchestrator",
+    "openContextIndex",
+    "openRepositoryIndex",
+    "restoreContextIndex"
+  ],
+  "outcome": {
+    "counts": {
+      "perStep": [
+        2,
+        2
+      ],
+      "any": 3,
+      "all": 1
+    },
+    "authority": "data",
+    "bytes": 1620,
+    "allowance": 7698,
+    "planned": 4,
+    "recovered": 4,
+    "tools": 4,
+    "cacheHits": 1,
+    "revokedReads": 0,
+    "modelCalls": 0,
+    "userOutput": "SCOPE_DENIED",
+    "tightBudget": "BUDGET_EXCEEDED"
+  }
+}

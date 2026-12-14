@@ -1,0 +1,1461 @@
+{
+  "platform": "win32",
+  "node": "v26.13.1",
+  "cpu": "AMD Ryzen 7 PRO 4750G with Radeon Graphics",
+  "source": "ac0b2697bdcdc832b89bc9f241a114f81dddbb8d11c78bd582256d7ff4bb5f1f",
+  "lagMs": 8,
+  "pairs": [
+    {
+      "first": "fresh",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 82029,
+          "cpuUs": 0,
+          "rss": 94834688,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 59874,
+          "cpuUs": 0,
+          "rss": 96395264,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 58329,
+          "cpuUs": 0,
+          "rss": 98709504,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 56667,
+          "cpuUs": 0,
+          "rss": 101351424,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 8027,
+          "cpuUs": 0,
+          "rss": 101662720,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 6428,
+          "cpuUs": 16000,
+          "rss": 102731776,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "reuse",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 53175,
+          "cpuUs": 125000,
+          "rss": 99065856,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 56995,
+          "cpuUs": 47000,
+          "rss": 99913728,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57116,
+          "cpuUs": 32000,
+          "rss": 100777984,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 47662,
+          "cpuUs": 47000,
+          "rss": 103182336,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 6402,
+          "cpuUs": 0,
+          "rss": 103624704,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5451,
+          "cpuUs": 0,
+          "rss": 104013824,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "fresh",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 58434,
+          "cpuUs": 32000,
+          "rss": 101543936,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 59563,
+          "cpuUs": 47000,
+          "rss": 99962880,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57935,
+          "cpuUs": 16000,
+          "rss": 101351424,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 59426,
+          "cpuUs": 31000,
+          "rss": 101634048,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 4872,
+          "cpuUs": 16000,
+          "rss": 102154240,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5255,
+          "cpuUs": 0,
+          "rss": 102797312,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "reuse",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 55174,
+          "cpuUs": 47000,
+          "rss": 102445056,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 59617,
+          "cpuUs": 15000,
+          "rss": 101285888,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 60258,
+          "cpuUs": 47000,
+          "rss": 101572608,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 55692,
+          "cpuUs": 47000,
+          "rss": 101175296,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5125,
+          "cpuUs": 16000,
+          "rss": 101154816,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5648,
+          "cpuUs": 0,
+          "rss": 101756928,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "fresh",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 56912,
+          "cpuUs": 46000,
+          "rss": 102211584,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 56511,
+          "cpuUs": 16000,
+          "rss": 102727680,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 53341,
+          "cpuUs": 0,
+          "rss": 101011456,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 58232,
+          "cpuUs": 0,
+          "rss": 101851136,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5309,
+          "cpuUs": 16000,
+          "rss": 101834752,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5640,
+          "cpuUs": 15000,
+          "rss": 102359040,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "reuse",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 56459,
+          "cpuUs": 0,
+          "rss": 102547456,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 45835,
+          "cpuUs": 0,
+          "rss": 103170048,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57565,
+          "cpuUs": 0,
+          "rss": 101429248,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 54968,
+          "cpuUs": 0,
+          "rss": 101031936,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5003,
+          "cpuUs": 0,
+          "rss": 101560320,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5226,
+          "cpuUs": 15000,
+          "rss": 101744640,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "fresh",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 58661,
+          "cpuUs": 0,
+          "rss": 101761024,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 45977,
+          "cpuUs": 16000,
+          "rss": 102682624,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57387,
+          "cpuUs": 0,
+          "rss": 103284736,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 58695,
+          "cpuUs": 0,
+          "rss": 101462016,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 4838,
+          "cpuUs": 0,
+          "rss": 101666816,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 4492,
+          "cpuUs": 0,
+          "rss": 102227968,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "reuse",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 55275,
+          "cpuUs": 0,
+          "rss": 102236160,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 59223,
+          "cpuUs": 0,
+          "rss": 102903808,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 55842,
+          "cpuUs": 0,
+          "rss": 103501824,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57434,
+          "cpuUs": 0,
+          "rss": 103063552,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 4896,
+          "cpuUs": 0,
+          "rss": 103575552,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 6714,
+          "cpuUs": 15000,
+          "rss": 101691392,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "fresh",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 58354,
+          "cpuUs": 0,
+          "rss": 104026112,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57519,
+          "cpuUs": 0,
+          "rss": 102531072,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57659,
+          "cpuUs": 0,
+          "rss": 103383040,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57935,
+          "cpuUs": 0,
+          "rss": 103550976,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5311,
+          "cpuUs": 0,
+          "rss": 104103936,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 4856,
+          "cpuUs": 0,
+          "rss": 104656896,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "reuse",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 59193,
+          "cpuUs": 0,
+          "rss": 104140800,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57913,
+          "cpuUs": 0,
+          "rss": 102248448,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 56393,
+          "cpuUs": 46000,
+          "rss": 103219200,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57761,
+          "cpuUs": 0,
+          "rss": 102301696,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 4827,
+          "cpuUs": 0,
+          "rss": 102834176,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5115,
+          "cpuUs": 0,
+          "rss": 103456768,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "fresh",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 56273,
+          "cpuUs": 47000,
+          "rss": 103411712,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 58613,
+          "cpuUs": 47000,
+          "rss": 104067072,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 56439,
+          "cpuUs": 46000,
+          "rss": 102379520,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 58394,
+          "cpuUs": 31000,
+          "rss": 103309312,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 4412,
+          "cpuUs": 16000,
+          "rss": 103620608,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 4299,
+          "cpuUs": 0,
+          "rss": 104075264,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    },
+    {
+      "first": "reuse",
+      "fresh": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 54324,
+          "cpuUs": 48000,
+          "rss": 104091648,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 57138,
+          "cpuUs": 16000,
+          "rss": 104648704,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 55503,
+          "cpuUs": 16000,
+          "rss": 105271296,
+          "verified": 4,
+          "shown": 4
+        }
+      ],
+      "reuse": [
+        {
+          "revision": 4,
+          "calls": 3,
+          "selectedBytes": 17588,
+          "reads": 32,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "3b251cae14bf706c0d69308a39959545322f3ba38890ab9afb976f344789e91a",
+          "price": 1605,
+          "compared": 3608,
+          "us": 59671,
+          "cpuUs": 31000,
+          "rss": 104730624,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 5,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "067d9db763aacabf86d9d802c09b8cbfc69e19a9fdb2ad4e7f58537724e24b99",
+          "price": 1605,
+          "compared": 3608,
+          "us": 5312,
+          "cpuUs": 16000,
+          "rss": 105529344,
+          "verified": 4,
+          "shown": 4
+        },
+        {
+          "revision": 6,
+          "calls": 0,
+          "selectedBytes": 0,
+          "reads": 16,
+          "ids": [
+            "857c54c88c2fd6de9dfa86f1c935fe997c0f21c8e3e60f5c110a83fae65a947d",
+            "d95a7a4adb7946cccb21b97b31ab626f8ab6ddea843f769de80838f500e4a4c5",
+            "6460ea2c5a32572a42bb99e03333d414d981db9c4abb63fa9bcc938d064992c8"
+          ],
+          "viewHash": "36382cec4d84a6ab04be0e21b3d8347df5bb5b1d06c18d52520b04dc2faaf40d",
+          "price": 1605,
+          "compared": 3608,
+          "us": 4400,
+          "cpuUs": 0,
+          "rss": 103239680,
+          "verified": 4,
+          "shown": 4
+        }
+      ]
+    }
+  ]
+}

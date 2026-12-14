@@ -1,0 +1,31 @@
+{
+  "checksums": {
+    "audit/lexical-long.ts": "2b0f9a63c7f71f72025a52c935412d8f18e579beeb7dc125fe5587a73cdd36fb",
+    "src/bc2/memory/episodic.ts": "17e7b1d3426a999acd33792355c87642ac41f365241ae6934bf5329edf688697",
+    "src/bc2/retrieval/hybrid-search.ts": "9f36a96b570c99b4140ec5c9bb0de3215c7d4a74e07b3f81862e1b327f2b1f19"
+  },
+  "node": "v26.13.1",
+  "cpu": "AMD Ryzen 7 PRO 4750G with Radeon Graphics",
+  "sourceBytes": 16777216,
+  "n": 256,
+  "size": 65536,
+  "offset": 61435,
+  "sha256": "179599da5be3a1fb399970120b47224295044098215ee516b0281d0303973bbc",
+  "timings": {
+    "hit": [
+      45.16469999999998,
+      42.24129999999991,
+      42.37670000000003,
+      42.71289999999999,
+      43.01070000000004
+    ],
+    "miss": [
+      41.86169999999993,
+      41.66009999999994,
+      41.59109999999998,
+      41.764099999999985,
+      41.77249999999992
+    ]
+  },
+  "maxRSSKiB": 96884
+}

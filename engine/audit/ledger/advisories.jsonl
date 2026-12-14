@@ -1,0 +1,2 @@
+{"path":"advisories/README.md","mode":"100644","oid":"394deb1bf261e981efe8e1917cd2ba9ba152b0cb","bytes":2745,"sha256":"20a341f173b6fdfbfc916b439104f403f358042e71e0a797f5fd7077d10d5bd8","lines":40,"imports":[],"directTests":[],"reviewed":[],"method":"git-hash+utf8+line-count"}
+{"path":"advisories/package.json","mode":"100644","oid":"6c5a38257387b611df6b83741c4e9cecb7eac673","bytes":518,"sha256":"0d0fce0134d7c7125661297029fb6f038549ec7a5d8ea2d5bae717b7eb26bb57","lines":15,"imports":[],"directTests":[],"reviewed":[],"method":"git-hash+utf8+line-count"}

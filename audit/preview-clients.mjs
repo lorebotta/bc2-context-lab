@@ -1,16 +1,48 @@
-// Opt-in local checks with isolated homes. No chat prompt, model or tool permission.
+// Opt-in local checks with isolated homes. No chat prompts or model calls. Synthetic notes only.
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { clientCommand } from "../prova-bc2.mjs";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 
 const expected = ["bc2_load", "bc2_pack", "bc2_search", "bc2_status"];
+const memory = process.argv.includes("--memory");
+const key = memory ? "bc2_memory" : "bc2_demo";
+if (memory) expected.push("bc2_remember");
+function verifyNote(receipt, page) {
+    assert.equal(page.authority, "data");
+    assert.match(page.text, /Girasole.*17:40.*[0-9a-f]{10}\./);
+    assert.equal(createHash("sha256").update(page.text).digest("hex"), receipt.sha256);
+}
+async function codexRead(call, cwd) {
+    const { thread } = await call(20, "thread/start", { cwd, ephemeral: true, sandbox: "read-only" });
+    const invoke = async (id, tool, args) => {
+        const answer = await call(id, "mcpServer/tool/call", {
+            threadId: thread.id, server: key, tool, arguments: args,
+        });
+        assert.ok(!answer.isError);
+        const result = JSON.parse(answer.content[0].text);
+        assert.equal(result.ok, true);
+        return result.value;
+    };
+    if (memory) {
+        const saved = await invoke(23, "bc2_remember", { text: "Girasole alle 17:40. Codice 0123456789." });
+        assert.equal(saved.verified, false);
+    }
+    const [hit] = await invoke(21, "bc2_search", { query: "Girasole" });
+    const page = await invoke(22, "bc2_load", { ref: hit.ref, revision: hit.revision });
+    verifyNote(hit, page);
+    console.log("codex: search, load, digest OK");
+}
 async function check(client) {
-    const [command, flags] = clientCommand(client);
     const home = mkdtempSync(join(tmpdir(), "bc2 client test "));
+    const cwd = join(home, "project");
+    mkdirSync(cwd);
+    const [command, flags] = clientCommand(client, memory ? { cwd, write: true } : undefined);
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
         /^(PATH|SystemRoot|WINDIR|COMSPEC|PATHEXT|TEMP|TMP|LANG|TERM)$/i.test(key)));
     const dead = "http://127.0.0.1:1";
@@ -25,7 +57,7 @@ async function check(client) {
     const args = codex
         ? [...flags, "-c", "check_for_update_on_startup=false", "-c", "analytics.enabled=false", "app-server"]
         : [...flags, "--bare", "--print", "--verbose", "--input-format", "stream-json", "--output-format", "stream-json"];
-    const proc = spawn(command, args, { env, cwd: home, windowsHide: true, stdio: "pipe" });
+    const proc = spawn(command, args, { env, cwd, windowsHide: true, stdio: "pipe" });
     const done = once(proc, "close");
     const lines = createInterface({ input: proc.stdout })[Symbol.asyncIterator]();
     proc.stderr.resume();
@@ -53,10 +85,13 @@ async function check(client) {
         if (codex) send({ method: "initialized" });
         for (let id = 2; id < 12; id++) {
             const answer = await call(id, codex ? "mcpServerStatus/list" : "mcp_status");
-            const server = (codex ? answer.data : answer.mcpServers)?.find(s => s.name === "bc2_demo");
+            const server = (codex ? answer.data : answer.mcpServers)?.find(s => s.name === key);
             const names = Array.isArray(server?.tools) ? server.tools.map(tool => tool.name) : Object.keys(server?.tools ?? {});
             console.log(JSON.stringify({ client, status: server?.status, tools: names }));
-            if (names.length === expected.length && expected.every(name => names.includes(name))) return;
+            if (names.length === expected.length && expected.every(name => names.includes(name))) {
+                if (codex && process.argv.includes("--roundtrip")) await codexRead(call, cwd);
+                return;
+            }
             await new Promise(resolve => setTimeout(resolve, 400));
         }
         throw new Error(client + " missing tools");

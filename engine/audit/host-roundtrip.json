@@ -1,0 +1,22 @@
+{
+  "source": "4a3fd54e02d99054530d1e7b605c20821e3053aab35c605fd24195338564e35e",
+  "counts": {
+    "perStep": [
+      2,
+      2
+    ],
+    "any": 3,
+    "all": 1
+  },
+  "authority": "data",
+  "bytes": 1620,
+  "allowance": 7698,
+  "planned": 4,
+  "recovered": 4,
+  "tools": 4,
+  "cacheHits": 1,
+  "revokedReads": 0,
+  "modelCalls": 0,
+  "userOutput": "SCOPE_DENIED",
+  "tightBudget": "BUDGET_EXCEEDED"
+}

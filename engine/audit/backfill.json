@@ -1,0 +1,60 @@
+{
+  "node": "v26.13.1",
+  "cpu": "AMD Ryzen 7 PRO 4750G with Radeon Graphics",
+  "source": "b64fe0c1e385a4449c6a2625a8aff0b6a3c492adf04640e94afc9b1909af4937",
+  "n": 2048,
+  "scan": [
+    "SEARCH c USING INDEX bc2_origin (scope_id=? AND session_id=?)",
+    "CORRELATED SCALAR SUBQUERY 1",
+    "SEARCH e USING COVERING INDEX sqlite_autoindex_bc2_embedding_1 (scope_id=? AND session_id=? AND generation=? AND chunk_id=?)",
+    "USE TEMP B-TREE FOR ORDER BY"
+  ],
+  "seek": [
+    "SEARCH c USING INTEGER PRIMARY KEY (rowid>?)",
+    "CORRELATED SCALAR SUBQUERY 1",
+    "SEARCH e USING COVERING INDEX sqlite_autoindex_bc2_embedding_1 (scope_id=? AND session_id=? AND generation=? AND chunk_id=?)"
+  ],
+  "digest": "a707a48e000a17dde4605c08ee0f5c98d275bdb4a62fa16b2e51a6c29bde81c4",
+  "blocks": [
+    {
+      "seq": 256,
+      "scanMs": 323.93770000000075,
+      "seekMs": 19.9675000000002
+    },
+    {
+      "seq": 512,
+      "scanMs": 329.3817999999985,
+      "seekMs": 18.514799999999696
+    },
+    {
+      "seq": 768,
+      "scanMs": 304.5632999999998,
+      "seekMs": 23.862500000000182
+    },
+    {
+      "seq": 1024,
+      "scanMs": 274.629100000001,
+      "seekMs": 19.31909999999857
+    },
+    {
+      "seq": 1280,
+      "scanMs": 228.3002000000006,
+      "seekMs": 18.482100000000173
+    },
+    {
+      "seq": 1536,
+      "scanMs": 182.41389999999728,
+      "seekMs": 17.442299999998795
+    },
+    {
+      "seq": 1792,
+      "scanMs": 142.32750000000306,
+      "seekMs": 18.9924999999962
+    },
+    {
+      "seq": 2048,
+      "scanMs": 84.05540000000155,
+      "seekMs": 15.608499999997548
+    }
+  ]
+}

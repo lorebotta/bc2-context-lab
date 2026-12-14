@@ -1,0 +1,324 @@
+{
+  "engine": "tokenizers 0.23.3",
+  "sha256": "fae5159157e13728818c2850739367918c98d82ce36bfccb3bd50879ea8fd9dd",
+  "samples": [
+    [
+      "aaa",
+      1
+    ],
+    [
+      "aaaaaa",
+      3
+    ],
+    [
+      "abc",
+      2
+    ],
+    [
+      "aba",
+      1
+    ],
+    [
+      "abcaba",
+      3
+    ],
+    [
+      "aaaaaaaaaaaaaaaaa",
+      8
+    ],
+    [
+      "Hello world\r\n",
+      3
+    ],
+    [
+      "a\u0000b",
+      3
+    ],
+    [
+      "漢字 你好",
+      3
+    ],
+    [
+      "こんにちは 👩‍💻🧪",
+      13
+    ],
+    [
+      "ภาษาไทย",
+      14
+    ],
+    [
+      "é é",
+      5
+    ],
+    [
+      "אבג",
+      6
+    ],
+    [
+      "a​b",
+      5
+    ],
+    [
+      "<|endoftext|>",
+      13
+    ],
+    [
+      "漢你a0ab字漢b字a你c😆éa你abé字aba😆 é你aca字a  a好好b11éa好acba好1",
+      66
+    ],
+    [
+      " a你 😆bb好bc",
+      13
+    ],
+    [
+      "é aac好漢c0你b😆好c😆b你0字漢baaabé你1好0字aé0bé漢c字你ccbééaabcaccb",
+      64
+    ],
+    [
+      "é0字😆c你你漢字bbcba101好好你a1cc1😆你0acb字你0字😆好 c 你cbc字a😆cba😆aéc字0101 好c0b漢cb好0a好b1c0😆0好1abc 1a  c你你 你b漢é字é好 bcbb1aac",
+      141
+    ],
+    [
+      "a好字cb好b😆baa漢b你你bcbbab漢é字0c字你é1  bcé",
+      43
+    ],
+    [
+      "cb好aaéccé你c0你你1字ba0 漢céc😆cca0bccaa漢你c好 bc字漢 cac漢ca你ac字bab0 a你好1😆😆a好a b你1c0é0ac😆abaé好漢a0b 漢1éé漢a a",
+      111
+    ],
+    [
+      "字é字ccb0😆你a😆éac0écb a1😆你aaa字céaé好é你漢你 a好cbb😆0cé😆好cb1你acc😆b1好b好éc😆漢b漢😆a0b1ca00é漢b字 aéc0a0cb ",
+      122
+    ],
+    [
+      "b好😆cbc你 ac你1你 11cb1cac字cbbbab0a漢你😆aa漢a好c字a0漢 😆c字好漢字",
+      65
+    ],
+    [
+      "😆c😆漢bb字a😆é你 ab好😆bc漢ac好aéaaa字b😆好é0cbc字漢漢漢漢好é ba😆你漢 b😆你0 aa字c001你你10c😆好b😆aa你漢aa漢字1 a你éc b字",
+      116
+    ],
+    [
+      "a😆ba 1a你éa你cab字b0 aac漢0ab你c你caab1a0你c好c1好é字c0a😆好ba1c你éb1😆baaba1好你c你你😆acc😆1c字bbb0😆b0ccba",
+      108
+    ],
+    [
+      "écéébcb1 ba1好ééé😆01😆cé a1漢1é😆a好0cbabé好😆 a110字bac漢1bb字c你bbc 字a😆a1😆a1你 ac0漢好b😆a0c0字c😆1字0😆a字bb1é😆a你aéa字好c11a字aaaba0ab好漢a01c好 cb字bba字cc你aac0漢aac你你",
+      187
+    ],
+    [
+      "a1a好ac1b你0a0bc1ab😆cc1caba😆漢好abc好0😆0a",
+      42
+    ],
+    [
+      "c00cbé0漢0字é漢a😆ééab字 好 cb  é漢1aabacc漢ca😆你bbcba😆béac11漢c1b你1a好ca漢b céb😆你 你aabacabcéa好b你é字1 aa a11 a漢",
+      112
+    ],
+    [
+      "bba0bb1😆a你漢漢字c你b字01bcb漢 你漢1",
+      29
+    ],
+    [
+      "😆 b😆abé0b你bc01ba好好éabaé😆",
+      30
+    ],
+    [
+      "c漢a你00漢bbc字c😆aa漢ca 😆bc ac😆 漢你b 你你字aa好b你baaca0bb你c好a你0éa漢céba好bcb cc字c10b字aéa😆 b0a0好é漢b😆abc漢😆ca0漢b漢aba0ba漢b 😆ba漢acéb1😆bc漢漢a好漢1😆é a你c00好aaca好 😆",
+      171
+    ],
+    [
+      "字 aab你a你b字0aaa漢b1字abaca😆 字漢a漢好ab你baa你漢a字c",
+      47
+    ],
+    [
+      "bac你你cbb1😆1😆 1好c1😆 字😆你😆c0字字c你a好a漢a1c0 1a字b你bc1a111c你a 0aa漢ac1aa漢1b好é好bcé漢字字caabc你漢 bé 好漢éba😆",
+      117
+    ],
+    [
+      "字好ba字cb你字你a😆ba字c好ab你c字abbb😆 漢a好a漢é ca 字aa😆é漢😆a你漢é 1cca😆😆1c好a漢好你好 好字0a1😆",
+      105
+    ],
+    [
+      "aaab漢漢ba1字1你 bbbccéa字a漢aab 好1a 漢cc漢bab好c你😆éabé好你b 😆baa漢a你0字1b你a字aabbba漢c好好漢c1 0 0c漢字aa",
+      98
+    ],
+    [
+      "😆1aéa",
+      7
+    ],
+    [
+      "a好😆b漢字漢漢字0字a😆  你😆字 caa你é😆0字 1aaccbcb字a字c1 a0aéa你ba11ab00😆好字😆baa你0aa漢a 字 你ac漢ac😆😆漢babaccb b😆c好aaac漢1b0cac好a0你ca1c00c c好0b",
+      150
+    ],
+    [
+      "é0😆0好aéa b好1é😆b1aaé漢aa你字😆baabc字 0你aba😆acaa  好你baac c0好a bbcb a你éébbé1漢字漢好b你a好é bac你010éa😆 😆你aba😆b01漢😆aa1c0bba字字bb  😆a你b1a你好😆a字漢cbé0b好😆caé0b",
+      169
+    ],
+    [
+      "漢你caac你字é 好1a0a你aé aé漢1a0字0céa a😆好 0你0好aaé0baa好a1aa你bbac字 b你b 你0b 1c你字😆😆accac0你你漢好b0c ba漢bb漢1字 0a字cé0b好0",
+      127
+    ],
+    [
+      "c漢c字ba0aaca0漢b漢é😆é c漢 b0好aab你aé11béaa你caéccé漢baa😆好aa你你漢c😆0aba好a你ab漢漢",
+      74
+    ],
+    [
+      "你b0c好a ab😆0aaaa0a1字aa好ba😆字ba漢😆1漢1b漢cca😆1好b 好1好bé1ab b",
+      70
+    ],
+    [
+      "漢00bc字1 abc ac好caé0字好0a你a字c字aéécébé 😆 1😆ca漢a1acbc好a好éc0cé bb你字ca好😆你c你bcéb你c ab漢1c你c你10漢字好 b😆c你 1c😆0b你你 é字😆漢好漢你你b你漢字好bébc1c你aba字你a😆bbc漢",
+      165
+    ],
+    [
+      "a好aca你1éc好你1 0ééaé你 你b漢1c字0b0字字字😆好0好好好c1字😆漢a漢1字aa😆字字1ca你好😆a漢a漢babc b0bc0céaca😆c你😆 1  c 0好好😆你漢😆 1aa0",
+      142
+    ],
+    [
+      "b 0漢bbc0a😆aébccbbbc好1字bc😆 a1é漢bé0ab1aaaa0éébb你 11你bb你é0好00字ba😆😆c0a ébb你b😆cb0é字ab",
+      92
+    ],
+    [
+      "你你ab0ba漢😆😆漢0c0你a0c0a好😆你babb",
+      33
+    ],
+    [
+      "b漢1你漢 😆  你b1éb好😆baa 你你ca漢0字0字你😆éaac1é0😆0😆é0éb漢字b0  aé a  é 1a字1a漢1éa漢好bbab你a好 好😆c漢1éba0ac字好😆  a好b好c好你b😆 abbaaabbbébb字好1好01a ca1你é é1éa你bbcbacc ",
+      180
+    ],
+    [
+      "a😆你 字 aé你1bcb你cé0好漢😆ac好ab字c0漢bca字1é😆ba好a字字cc漢😆aaa1c好aab😆漢",
+      79
+    ],
+    [
+      "😆 aéabb字b漢bb0c0漢a字b你é你b你你ccaé你好aba字1漢ac1字a😆1好 😆aa字bba cc1a漢😆好😆1好a1aéab0 bca1b0你a你漢😆字caaba1aca漢漢aaac你a好 字c ab好0c好c0bc漢 你好 0😆a漢漢c好ca 字aa字b",
+      168
+    ],
+    [
+      "😆c字bcb10b漢aa漢你a字 é0a字好字好漢a😆😆你 a 漢b好abé",
+      55
+    ],
+    [
+      " 😆好a1bc😆ab你你0漢abb漢好é1cb字 😆c好1好漢 béac😆0字1cb😆abca字a  b 😆你baaaa你字字ab 😆b字1字b1é字b字好漢a  ca漢你 aéaé字a漢b好béac字cc01好a字c0",
+      153
+    ],
+    [
+      "bc😆0😆你漢ac你aébab你c0好好😆b你 acb aaa 漢b字bac漢0é😆ba字aca1好 a😆abbc",
+      71
+    ],
+    [
+      "a漢 b漢b漢a你aa1你字你漢ac bc字éaaa字0好é0你 bacé你好好好 😆",
+      51
+    ],
+    [
+      "字1你bac漢1 c字你字字ba漢0b0bacaé你c你bébaéccc ab a你b😆a😆c1a 😆ccéba漢好😆c0c😆😆ca漢c漢b",
+      89
+    ],
+    [
+      "b",
+      1
+    ],
+    [
+      "a好字漢好ba好1ca😆好béa你ba0ba 你字0bab",
+      40
+    ],
+    [
+      " 你😆1bcc漢字1c0😆b😆字字a😆0cbcac你字aé1 cab😆c你baab字b漢1漢b你a😆cc😆",
+      69
+    ],
+    [
+      "字é céa你漢😆bcc你cbc好abéaac好a0c你1bba 字😆你😆a 好aébaé0你 éa好字b漢好0 acé好bcc1c",
+      84
+    ],
+    [
+      "a1a好你1c漢你  é00a字éé字bbcacab字b11漢0 b你acb字字b1béa a😆c好 éb abc éb1b漢你éaabbé漢bcaaa😆漢a好😆你ba😆é好0b cc你bcaac漢bé好 bcac好a你abbaca漢aa",
+      137
+    ],
+    [
+      "ba字cbc0bcb你😆10aacb 漢c aca00é0b字漢ba漢c0ca漢ba01c ba0😆a😆ab字",
+      63
+    ],
+    [
+      "😆a你01cé你b10bbb😆b好a😆 a1你b 字aa😆0c漢0cé你b c1c 你éa漢a😆ccba字aa😆😆a",
+      76
+    ],
+    [
+      "éb 0a漢b你1c1好ac漢1你a字cbacacacaa1 cb漢éécccaa好cbb你bb漢字cbb0aac0a1漢好好bé你 b字字cabbb字好ab0éaa你好",
+      94
+    ],
+    [
+      "字 好a😆 1你0😆漢你a1accc你a字bcc😆a ba ca你字漢1cbcéb1c cb0é字aa0好😆你1b你b11b你éca漢ab字aa😆 😆漢0😆cé好écb漢1c1a0aacacc1ac你a漢好ba字bé漢1漢0éa好b好c😆你a b好b 00é漢😆c bc0漢",
+      172
+    ],
+    [
+      "110 a你字 好漢 好0漢c你漢aa1aa  é漢a1好你字bbca字ccc😆b漢你0cbcabbé😆aa0你字😆好éac1😆1c😆 éé字é你aécca字bb1你a 字好 ac",
+      115
+    ],
+    [
+      "字你ca字漢a漢😆a0ab0aécaa漢é漢baabéa cébc 你a1cba😆bb漢c0字0c字b😆b你a你0漢aéc你a1b你😆ca😆éb1b你c漢 01cb0éb你你a字好a😆😆好bc字好你bbb漢",
+      130
+    ],
+    [
+      "漢bb aca好0字  😆你漢aac字漢a 0c漢 😆bb b   abécbcé1好bécb好bbc😆éc1好b 😆b你é😆c 字a字 b你0b0 aé00你a0c0好a好aaa0aac1babcb好1漢你0 好a字好1é漢c 字你0 0c字漢漢你10cc你😆ab ",
+      169
+    ],
+    [
+      "éccc0字aébaa漢😆abc😆好a😆 cb baabaa你好你😆1漢 ",
+      44
+    ],
+    [
+      "a好 ccc0éé1é好a😆éba1c acbba1你a é漢ab字字ébébé字漢a好漢caa11aa",
+      63
+    ],
+    [
+      "好bb😆11a字aba cé c0😆a好漢字é漢好a你ac😆c漢c😆好漢a0漢😆é你b0漢cac1aa0字aé0😆éaé 漢好😆c c你漢c0aé字ba好a1b0好 1a你ca字1ba好 c a10a漢😆b字 10bcb字好c a0ac字a字字a11漢 1a好 0cac😆漢ac a你",
+      191
+    ],
+    [
+      "😆ba1ac😆 aé0aac字😆aa漢bcc 0c0cab0字a😆 bca你😆好好0a字a1😆éccéc0ab1c漢1好c字cca字好😆cc0c字漢",
+      102
+    ],
+    [
+      "字1ca😆b cb",
+      13
+    ],
+    [
+      "你c😆你01aabc1a11cb1b你你01你好é你aa字漢0éa你漢1c好😆100bé你aaaéa0字a好0",
+      61
+    ],
+    [
+      "aab1 a1abb  a漢c1字漢0cbac ba你aa漢b好1你a0a 1éc漢é你a😆字0c0你b好😆 000字b1b字caaaba0ccaa b你 好你c11 a好a caabaaac你好aa😆b你字a好😆漢你 a110cabé你1好漢 c你ébc 😆",
+      148
+    ],
+    [
+      "😆11aaca好好b字字漢1你😆ccc好😆bcaab0漢aaé你😆  1é漢ac你bcéaaababa😆a你c好a11a好0c0baa字bacb😆字😆cééba0abb好好b 好c0é漢😆c😆cbca😆caa漢c01😆ba漢a",
+      146
+    ],
+    [
+      "0漢b1c你 好字a cc漢éé😆ba漢aa0a 0 1éc漢bc  ba0c😆c11 字céc a漢好0a漢b b ccc0ca😆é0好bcac😆é你0c1字 漢ébéacc 😆0a好cc字0a好😆漢0字a好a c你11你漢0字b1ac0好a0a😆你漢0好1b你好éaa0001c",
+      177
+    ],
+    [
+      "ccé你c1cbbab你好bcbcacc好c0😆好c字00字😆c字ab好1漢a",
+      50
+    ],
+    [
+      "好a1b漢😆😆béa1",
+      17
+    ],
+    [
+      "你1b你ab好😆ca好b a你b😆字0好c字éc0 漢c😆 b1c你ac a漢0字éa你béac好a01ca",
+      73
+    ],
+    [
+      "bb你a 好b😆10漢céa字b0cb字漢ac好😆ab0好漢a好字ébé漢0字好 c c你b字😆字0好éé😆b好 aacabcaa 1字é漢1你0 bcc a漢1éé1 aa你a0c0bb0😆1a漢c你漢你écb你éb好a😆a漢  c",
+      153
+    ],
+    [
+      "ab漢b漢é字你漢 好éc😆字 字a0c0好c你字a10字c0é好a a11a😆 éa1caa😆b1漢a01😆é好a1a漢ac1a字ac字é字1你aéab01字0aaa😆é 😆😆c漢a好😆😆😆字ba好好好b 好1 漢c你😆😆0b",
+      170
+    ]
+  ],
+  "long": 100000,
+  "repeated": 32768
+}

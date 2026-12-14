@@ -1,0 +1,2716 @@
+{
+  "localTypos": false,
+  "checksums": {
+    "src/bc2/retrieval/rank-fusion.ts": "ebb2c1e028187bd1b97ad45d242d9fb42fe31eb59c3a5bb58fa0e9455dfb8edc",
+    "src/bc2/retrieval/lexical-fallback.ts": "a20d501255c71bc8395b6219752cddcd6bb2cd3ce443c97735b5edf161cf853b",
+    "src/bc2/retrieval/hybrid-search.ts": "1bced0a3b70112e4c4b5738e64d14f4b4ef10c8f235d275c5e6b23639c447d55",
+    "src/bc2/memory/episodic.ts": "12bd597cca15e37a746ed285f68bdbd15e42f9f689983c071e67dc824b6f277b",
+    "src/bc2/security/scope-isolation.ts": "61351a2f646e93968887de4b3ea6da156fdd421a65a3f8786daa5d93dd750850",
+    "src/bc2/security/memory-policy.ts": "2cb8c34c80ee8b19b11b85045b489f3c1445b8d5caba5ce761f2ab7420990583",
+    "audit/lexical-cohort.ts": "071d8567f2b99bbe04a2b20c4c5df5791f5626c1ad2a828741d1d1291b0334fe"
+  },
+  "node": "v26.13.1",
+  "platform": "win32",
+  "arch": "x64",
+  "cpu": "AMD Ryzen 7 PRO 4750G with Radeon Graphics",
+  "entries": 10000,
+  "bytes": 947853,
+  "ingestMs": 2553.7859,
+  "maxRSSKiB": 119372,
+  "summary": [
+    {
+      "mode": "phrase",
+      "searches": 130,
+      "gold": 95,
+      "negative": 35,
+      "found": 60,
+      "recall20": 0.631578947368421,
+      "precision": 0.6,
+      "mrr": 0.5789473684210527,
+      "ndcg20": 0.592729447744364,
+      "abstained": 25,
+      "errors": 0,
+      "p50": 0.2878000000000611,
+      "p95": 0.5010999999999513,
+      "p99": 1.9483000000000175
+    },
+    {
+      "mode": "adaptive",
+      "searches": 130,
+      "gold": 95,
+      "negative": 35,
+      "found": 70,
+      "recall20": 0.7368421052631579,
+      "precision": 0.875,
+      "mrr": 0.7368421052631579,
+      "ndcg20": 0.7368421052631579,
+      "abstained": 35,
+      "errors": 0,
+      "p50": 5.083900000000085,
+      "p95": 5.575199999999768,
+      "p99": 6.837400000000343
+    }
+  ],
+  "results": [
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 1.9483000000000175
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 6.971299999999701
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 5.273299999999836
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 0.34819999999990614
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 0.28890000000001237
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 5.331000000000131
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 5.049399999999878
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 4.979600000000119
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.29730000000017753
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.9365999999999985
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.93769999999995
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.20710000000008222
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.16489999999976135
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.721300000000156
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.234099999999671
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.17969999999968422
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 8,
+      "gold": 5,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 1.4357999999997446
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 8,
+      "gold": 5,
+      "ids": [
+        5
+      ],
+      "outcome": "OK",
+      "ms": 5.585799999999836
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        6
+      ],
+      "outcome": "OK",
+      "ms": 4.967000000000098
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.43859999999995125
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.3277000000002772
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 5.358900000000176
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.272199999999884
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.612800000000334
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.5010999999999513
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        9,
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.575199999999768
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 5.326399999999921
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 0.37980000000015934
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 0.48210000000017317
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 5.286000000000058
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 5.277000000000044
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 0.35210000000006403
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 16,
+      "gold": 13,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.22530000000006112
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 16,
+      "gold": 13,
+      "ids": [
+        13
+      ],
+      "outcome": "OK",
+      "ms": 5.252800000000207
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 5.240699999999833
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 0.3393999999998414
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.23739999999997963
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.862099999999828
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 19,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.871099999999842
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 19,
+      "gold": null,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.4459999999999127
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 20,
+      "gold": null,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.4345000000002983
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 20,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.178300000000036
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.24330000000009
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.19659999999976208
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1491000000000895
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.700600000000122
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.913900000000012
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.16979999999966822
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1687000000001717
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.971700000000055
+    },
+    {
+      "trial": 0,
+      "mode": "adaptive",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.829200000000128
+    },
+    {
+      "trial": 0,
+      "mode": "phrase",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.21590000000014697
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 4.909799999999905
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 0.3136999999996988
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 0.34110000000009677
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 5.194599999999809
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 5.159799999999905
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 0.2717999999999847
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 0.2761999999997897
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 5.198100000000068
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.782400000000052
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.2118000000000393
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1538999999997941
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.660699999999906
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.709299999999985
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.16570000000001528
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.14509999999972933
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.129599999999755
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 8,
+      "gold": 5,
+      "ids": [
+        5
+      ],
+      "outcome": "OK",
+      "ms": 5.1138999999998305
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 8,
+      "gold": 5,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.22069999999985157
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.41600000000016735
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        6
+      ],
+      "outcome": "OK",
+      "ms": 4.798099999999977
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 5.180299999999988
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.3136999999996988
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.3407000000001972
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.083900000000085
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        9,
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.738499999999931
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.48070000000006985
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 0.2878000000000611
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 5.199799999999868
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 5.5929000000001
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 0.31900000000041473
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 0.30290000000013606
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 4.938599999999951
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 16,
+      "gold": 13,
+      "ids": [
+        13
+      ],
+      "outcome": "OK",
+      "ms": 5.173999999999978
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 16,
+      "gold": 13,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.21729999999979555
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 0.3093999999996413
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 5.322799999999916
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.1095000000000255
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.24030000000038854
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 19,
+      "gold": null,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.4728999999997541
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 19,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.908100000000104
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 20,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.154700000000048
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 20,
+      "gold": null,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.5045000000000073
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.17810000000008586
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.314199999999801
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.730000000000018
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.22879999999986467
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.17029999999977008
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.041299999999865
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.979499999999916
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.21309999999994034
+    },
+    {
+      "trial": 1,
+      "mode": "phrase",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1594000000000051
+    },
+    {
+      "trial": 1,
+      "mode": "adaptive",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.910100000000057
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 0.43509999999969295
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 5.00420000000031
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 5.2116000000000895
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 0.3722000000002481
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 0.37469999999984793
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 5.291600000000017
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 5.211800000000039
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 0.280699999999797
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.16060000000015862
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.936400000000049
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.6927999999998065
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1651000000001659
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1487000000001899
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.8060999999997875
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.136099999999715
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.19090000000005602
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 8,
+      "gold": 5,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.15810000000010405
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 8,
+      "gold": 5,
+      "ids": [
+        5
+      ],
+      "outcome": "OK",
+      "ms": 5.158199999999852
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        6
+      ],
+      "outcome": "OK",
+      "ms": 4.803699999999935
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.3488999999999578
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.30989999999974316
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 5.102499999999964
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.275199999999586
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.530500000000302
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.4198999999998705
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        9,
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.597600000000057
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 5.235599999999977
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 0.378400000000056
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 0.4535999999998239
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 5.265899999999874
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 5.040799999999763
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 0.3180999999999585
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 16,
+      "gold": 13,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.2056999999999789
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 16,
+      "gold": 13,
+      "ids": [
+        13
+      ],
+      "outcome": "OK",
+      "ms": 5.086999999999989
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 5.286600000000362
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 0.46610000000009677
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.34009999999989304
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.028800000000047
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 19,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.732500000000073
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 19,
+      "gold": null,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.3966000000000349
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 20,
+      "gold": null,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.3573999999998705
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 20,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.038299999999708
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.2651999999998225
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.16509999999971114
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.14239999999972497
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.806299999999737
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.967699999999695
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1675000000000182
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.17250000000012733
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.931700000000092
+    },
+    {
+      "trial": 2,
+      "mode": "adaptive",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.761500000000069
+    },
+    {
+      "trial": 2,
+      "mode": "phrase",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.228099999999813
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 4.86640000000034
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 0.4453000000003158
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 0.3388999999997395
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 5.014700000000175
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 5.175200000000132
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 0.3245999999999185
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 0.2901000000001659
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 5.073800000000119
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.812799999999697
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.2153000000002976
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.15039999999999054
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.530499999999847
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.784799999999905
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.16600000000016735
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1410000000000764
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 6.837400000000343
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 8,
+      "gold": 5,
+      "ids": [
+        5
+      ],
+      "outcome": "OK",
+      "ms": 5.301800000000185
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 8,
+      "gold": 5,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.18499999999994543
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.3206999999997606
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        6
+      ],
+      "outcome": "OK",
+      "ms": 4.93119999999999
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 5.123699999999644
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.3322000000002845
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.3433999999997468
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.255900000000111
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        9,
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.4999000000002525
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.35370000000011714
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 0.2161999999998443
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 5.173499999999876
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 5.3659999999999854
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 0.3955000000000837
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 0.40020000000004075
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 4.9275000000002365
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 16,
+      "gold": 13,
+      "ids": [
+        13
+      ],
+      "outcome": "OK",
+      "ms": 5.060800000000199
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 16,
+      "gold": 13,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.17489999999997963
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 0.2644999999997708
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 5.123199999999997
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.967099999999846
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.28330000000005384
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 19,
+      "gold": null,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.4045000000000982
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 19,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.715900000000147
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 20,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.097699999999804
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 20,
+      "gold": null,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.45679999999993015
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1507000000001426
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.3233000000000175
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.843599999999697
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.2524999999995998
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.17630000000008295
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.9827000000000226
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.953599999999824
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.18739999999979773
+    },
+    {
+      "trial": 3,
+      "mode": "phrase",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.14019999999982247
+    },
+    {
+      "trial": 3,
+      "mode": "adaptive",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.740800000000036
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 0.42810000000008586
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 0,
+      "gold": 1,
+      "ids": [
+        1
+      ],
+      "outcome": "OK",
+      "ms": 4.916800000000421
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 5.066299999999956
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 1,
+      "gold": 2,
+      "ids": [
+        2
+      ],
+      "outcome": "OK",
+      "ms": 0.37229999999999563
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 0.3202000000001135
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 2,
+      "gold": 3,
+      "ids": [
+        3
+      ],
+      "outcome": "OK",
+      "ms": 5.140900000000329
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 5.17450000000008
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 3,
+      "gold": 4,
+      "ids": [
+        4
+      ],
+      "outcome": "OK",
+      "ms": 0.27149999999983265
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.16200000000026193
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 4,
+      "gold": 1,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.819799999999759
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.69380000000001
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 5,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.20100000000002183
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.16869999999971697
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 6,
+      "gold": 3,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.780899999999747
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.1129000000000815
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 7,
+      "gold": 4,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.18360000000029686
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 8,
+      "gold": 5,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1505000000001928
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 8,
+      "gold": 5,
+      "ids": [
+        5
+      ],
+      "outcome": "OK",
+      "ms": 5.090500000000247
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        6
+      ],
+      "outcome": "OK",
+      "ms": 4.757799999999861
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 9,
+      "gold": 6,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.41220000000021173
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.38469999999961146
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 10,
+      "gold": 7,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 5.195099999999911
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.13799999999992
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 11,
+      "gold": 8,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.41640000000006694
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.3350000000000364
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 12,
+      "gold": 9,
+      "ids": [
+        9,
+        8
+      ],
+      "outcome": "OK",
+      "ms": 5.49330000000009
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 5.272100000000137
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 13,
+      "gold": 10,
+      "ids": [
+        10
+      ],
+      "outcome": "OK",
+      "ms": 0.2594000000003689
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 0.300499999999829
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 14,
+      "gold": 11,
+      "ids": [
+        11
+      ],
+      "outcome": "OK",
+      "ms": 5.174599999999828
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 5.080300000000079
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 15,
+      "gold": 12,
+      "ids": [
+        12
+      ],
+      "outcome": "OK",
+      "ms": 0.30700000000024374
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 16,
+      "gold": 13,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1671000000001186
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 16,
+      "gold": 13,
+      "ids": [
+        13
+      ],
+      "outcome": "OK",
+      "ms": 5.098300000000108
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 5.156400000000303
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 17,
+      "gold": 14,
+      "ids": [
+        14
+      ],
+      "outcome": "OK",
+      "ms": 0.31340000000000146
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.22870000000011714
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 18,
+      "gold": 2,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.9202000000000226
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 19,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.7117999999995845
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 19,
+      "gold": null,
+      "ids": [
+        7,
+        6
+      ],
+      "outcome": "OK",
+      "ms": 0.4018999999998414
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 20,
+      "gold": null,
+      "ids": [
+        8,
+        9
+      ],
+      "outcome": "OK",
+      "ms": 0.3362999999999374
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 20,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.041500000000269
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.328400000000329
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 21,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.2278999999998632
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1823999999996886
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 22,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.794200000000274
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.996300000000247
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 23,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.1671000000001186
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.16850000000022192
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 24,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 5.004900000000362
+    },
+    {
+      "trial": 4,
+      "mode": "adaptive",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 4.868600000000242
+    },
+    {
+      "trial": 4,
+      "mode": "phrase",
+      "id": 25,
+      "gold": null,
+      "ids": [],
+      "outcome": "NO_MATCH",
+      "ms": 0.20739999999977954
+    }
+  ]
+}

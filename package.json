@@ -1,17 +1,20 @@
 {
   "name": "bc2-context-lab",
-  "version": "0.1.0-preview.1",
+  "version": "0.2.0-alpha.1",
   "private": true,
-  "description": "A local, read-only MCP retrieval preview for Codex CLI and Claude Code.",
+  "description": "Billion Context 2.0 — Context compression, persistent project memory and source retrieval for AI agents. Early testing.",
   "author": "lorebotta",
   "repository": "github:lorebotta/bc2-context-lab",
   "type": "module",
   "license": "SEE LICENSE IN NOTICE",
   "engines": { "node": "^24.24.0 || ^26.13.1" },
   "scripts": {
-    "test": "node --test audit/preview.test.ts",
+    "test": "node --test audit/preview.test.ts audit/memory.test.ts",
+    "setup:engine": "npm --prefix engine ci --ignore-scripts --no-audit --no-fund && npm --prefix engine run build",
+    "bili": "node bili.mjs",
+    "memory": "node memory.mjs",
     "demo": "node prova-bc2.mjs",
-    "check:clients": "node audit/preview-clients.mjs",
+    "check:clients": "node audit/preview-clients.mjs --memory --roundtrip",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

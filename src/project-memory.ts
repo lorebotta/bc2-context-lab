@@ -1,0 +1,224 @@
+import { createHash, randomUUID } from "node:crypto";
+import { lstatSync, realpathSync, mkdirSync, openSync, closeSync } from "node:fs";
+import { homedir } from "node:os";
+import { join, dirname, resolve } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { openContextIndex } from "./bc2/retrieval/hybrid-search.ts";
+import { safeForContext } from "./bc2/security/memory-policy.ts";
+import { fail, failure } from "./bc2/security/scope-isolation.ts";
+import { readSession } from "./bc2/integration/mcp-session.ts";
+import type { PageRequest } from "./bc2/retrieval/source-page.ts";
+import type { PackRequest } from "./bc2/retrieval/evidence-pack.ts";
+
+const hash = (value: string) => createHash("sha256").update(value).digest("hex");
+const ok = <T>(value: T) => ({ ok: true as const, value });
+const MAX_NOTES = 512;
+const MAX_EVENTS = 8192;
+const MAX_BYTES = 4096;
+
+function local(path: string) {
+    if (path.startsWith("\\\\") || path.startsWith("//")) fail("SCOPE_DENIED");
+    const folder = realpathSync.native(path);
+    if (dirname(folder) === folder || folder.startsWith("\\\\") || !lstatSync(folder).isDirectory()) fail("SCOPE_DENIED");
+    return folder;
+}
+
+function protect(file: string, directory: boolean) {
+    const info = lstatSync(file);
+    if (info.isSymbolicLink() || realpathSync.native(file) !== file ||
+        (directory ? !info.isDirectory() : !info.isFile() || info.nlink !== 1 || info.size > 64 * 1024 * 1024) ||
+        (process.platform !== "win32" && (info.uid !== process.getuid?.() || (info.mode & 0o077))))
+        fail("SCOPE_DENIED");
+}
+
+function openArchive(folder: string) {
+    const home = local(homedir());
+    const path = local(resolve(folder));
+    if (path === home) fail("SCOPE_DENIED");
+    const { dev, ino } = lstatSync(path, { bigint: true });
+    const scope = hash(JSON.stringify([path, String(dev), String(ino)]));
+    const root = join(home, ".bc2-context-lab");
+    mkdirSync(root, { mode: 0o700, recursive: true });
+    protect(root, true);
+    const file = join(root, scope + ".sqlite");
+    if (!lstatSync(file, { throwIfNoEntry: false })) closeSync(openSync(file, "wx", 0o600));
+    protect(file, false);
+    for (const suffix of ["-journal", "-wal", "-shm"]) {
+        if (lstatSync(file + suffix, { throwIfNoEntry: false })) protect(file + suffix, false);
+    }
+    const db = new DatabaseSync(file, { allowExtension: false });
+    try {
+        db.exec(`PRAGMA trusted_schema=OFF; PRAGMA busy_timeout=250; PRAGMA secure_delete=ON;
+            PRAGMA synchronous=FULL; PRAGMA temp_store=MEMORY;
+            CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY, id TEXT NOT NULL, stamp INTEGER NOT NULL,
+                digest TEXT NOT NULL, entry TEXT NOT NULL, removed INTEGER NOT NULL, body TEXT) STRICT;`);
+        return { db, scope };
+    } catch (error) {
+        db.close();
+        throw error;
+    }
+}
+
+type Note = { id: string; seq: number; stamp: number; digest: string; body: string };
+function screened(text: string) {
+    if (!text.trim() || /[\0\p{Cs}]/u.test(text) || !safeForContext(text)) fail("SCOPE_DENIED");
+    if (text.length > 2048 || Buffer.byteLength(text) > MAX_BYTES) fail("BUDGET_EXCEEDED");
+}
+
+// Original notes and deletion receipts live outside the disposable search index.
+// The chain detects damage, not a local administrator rewriting the database.
+export function projectMemory(folder: string, writable: boolean) {
+    const { db, scope } = openArchive(folder);
+    let closed = false;
+    const revision = () => Number(db.prepare("SELECT coalesce(max(seq),0) AS rev FROM events").get()!.rev);
+    const check = () => { if (closed) fail("SCOPE_DENIED"); };
+    function current(rev: number) {
+        check();
+        if (rev !== revision()) fail("STALE_REVISION");
+    }
+    const link = (prior: string, n: Note, removed: number) =>
+        hash(JSON.stringify([scope, prior, n.seq, n.id, n.stamp, n.digest, removed]));
+    function snapshot() {
+        check();
+        const notes = new Map<string, Note>();
+        let prior = "", rev = 0;
+        const rows = db.prepare("SELECT * FROM events ORDER BY seq LIMIT ?").iterate(MAX_EVENTS + 1);
+        for (const row of rows) {
+            const note = row as unknown as Note;
+            if (note.seq !== ++rev || rev > MAX_EVENTS || ![0, 1].includes(Number(row.removed)) ||
+                link(prior, note, Number(row.removed)) !== row.entry) fail("INTEGRITY_ERROR");
+            prior = String(row.entry);
+            if (row.removed === 1) {
+                const old = notes.get(note.id);
+                if (!old || old.digest !== note.digest || old.body !== null || note.body !== null) fail("INTEGRITY_ERROR");
+                notes.delete(note.id);
+            } else {
+                if (notes.has(note.id) || notes.size >= MAX_NOTES) fail("INTEGRITY_ERROR");
+                notes.set(note.id, note);
+            }
+        }
+        for (const note of notes.values()) {
+            if (typeof note.body !== "string" || hash(note.body) !== note.digest) fail("INTEGRITY_ERROR");
+            screened(note.body);
+        }
+        return { prior, rev, notes };
+    }
+    function change(input: { text: string } | { remove: string }, signal?: AbortSignal) {
+        check();
+        if (!writable || signal?.aborted) fail("SCOPE_DENIED");
+        if ("text" in input) screened(input.text);
+        db.exec("BEGIN IMMEDIATE");
+        try {
+            const { notes, rev, prior } = snapshot();
+            let note: Note;
+            const seq = rev + 1, stamp = Date.now();
+            if ("text" in input) {
+                const digest = hash(input.text);
+                const known = [...notes.values()].find(n => n.digest === digest && n.body === input.text);
+                if (known) {
+                    db.exec("COMMIT");
+                    return { id: known.id, revision: rev, verified: false, duplicate: true };
+                }
+                if (notes.size >= MAX_NOTES || rev + notes.size + 2 > MAX_EVENTS) fail("BUDGET_EXCEEDED");
+                note = { id: randomUUID(), seq, stamp, body: input.text, digest };
+            } else {
+                const old = notes.get(input.remove);
+                if (!old) fail("SOURCE_GONE");
+                if (db.prepare("UPDATE events SET body=NULL WHERE seq=? AND body IS NOT NULL").run(old.seq).changes !== 1)
+                    fail("INTEGRITY_ERROR");
+                note = { ...old, stamp, seq };
+            }
+            const removed = Number("remove" in input);
+            if (signal?.aborted) fail("CANCELLED");
+            const result = db.prepare("INSERT INTO events VALUES(?,?,?,?,?,?,?)")
+                .run(seq, note.id, stamp, note.digest, link(prior, note, removed), removed, removed ? null : note.body);
+            if (result.changes !== 1) fail("INTEGRITY_ERROR");
+            db.exec("COMMIT");
+            return { id: note.id, revision: seq, verified: false, duplicate: false };
+        } catch (error) {
+            db.exec("ROLLBACK");
+            throw error;
+        }
+    }
+
+    const signals = new WeakMap<AbortSignal, () => void>();
+    const allowed = new Set(["open", "ingest", "load", "index", "pack", "search", "status"]);
+    async function read(kind: "search" | "load" | "pack", args: PageRequest | PackRequest | { query: string }, signal: AbortSignal) {
+        const start = performance.now();
+        try {
+            const { rev, notes } = snapshot();
+            const guard = () => {
+                if (signal.aborted) fail("CANCELLED");
+                if (performance.now() - start > 3000) fail("BUDGET_EXCEEDED");
+                current(rev);
+            };
+            signals.set(signal, guard);
+            if ("revision" in args && args.revision !== undefined && args.revision !== rev) fail("STALE_REVISION");
+            const dbIndex = openContextIndex({
+                authorize: action => allowed.has(action)
+                    ? { principalId: "os-owner", scopeId: scope, sessionId: "memory", version: 1 } : null,
+                localElisions: true, localTypos: true,
+                localTokenizer: { revision: "bytes-v1", count: text => ({ revision: "bytes-v1", upper: Buffer.byteLength(text) }) },
+                async readSource(s, originRef) {
+                    guard();
+                    const n = notes.get(originRef);
+                    return n ? { ...s, originRef, seq: n.seq, occurredAt: n.stamp, visibility: "indexable", bytes: Buffer.from(n.body) } : null;
+                },
+            });
+            try {
+                for (const originRef of notes.keys()) {
+                    guard();
+                    const added = await dbIndex.ingest({ originRef }, signal);
+                    if (!added.ok) return added;
+                }
+                guard();
+                if (kind === "load") {
+                    const page = await dbIndex.load({ ...args as PageRequest, revision: notes.size || undefined }, signal);
+                    if (!page.ok) return page;
+                    return ok({ ...page.value, receipt: { ...page.value.receipt, revision: rev } });
+                }
+                if (kind === "pack") {
+                    const pack = await dbIndex.pack(args as PackRequest, signal);
+                    if (!pack.ok) return pack;
+                    const json = JSON.stringify({ ...JSON.parse(pack.value.json), revision: rev });
+                    const bytes = Buffer.byteLength(json);
+                    if (bytes > (args as PackRequest).maxTokens! || bytes > ((args as PackRequest).maxBytes ?? 65536))
+                        fail("BUDGET_EXCEEDED");
+                    return { ...pack, value: { ...pack.value, json, bytes, revision: rev,
+                        tokens: { ...pack.value.tokens, upper: bytes } } };
+                }
+                const hits = await dbIndex.search(args as { query: string }, signal);
+                if (!hits.ok) return hits;
+                return { ...hits, value: hits.value.map(hit => ({ ...hit, revision: rev })) };
+            } finally { dbIndex.close(); }
+        } catch (error) { return failure(error); }
+    }
+    const port = {
+        status() {
+            const { rev, notes } = snapshot();
+            return ok({ revision: rev, notes: notes.size, writable, capacity: MAX_NOTES });
+        },
+        search: (args: { query: string }, signal: AbortSignal) => read("search", args, signal),
+        pack: (args: PackRequest, signal: AbortSignal) => read("pack", args, signal),
+        async load(args: PageRequest, signal: AbortSignal) {
+            const result = await read("load", args, signal);
+            if (!result.ok) return result;
+            if (!("receipt" in result.value)) fail("INTEGRITY_ERROR");
+            return ok(result.value);
+        },
+        remember: writable ? async (text: string, signal: AbortSignal) => {
+            try {
+                const saved = change({ text }, signal);
+                signals.set(signal, () => current(saved.revision));
+                return ok(saved);
+            } catch (e) { return failure(e); }
+        } : undefined,
+    };
+    return {
+        list: () => [...snapshot().notes.values()].map(({ id, stamp, body }) => ({ id, stamp, body })),
+        remember: (text: string) => change({ text }),
+        forget: (remove: string) => change({ remove }),
+        connect: () => readSession(port, true, check, signals, () => {}),
+        close() { closed = true; db.close(); },
+    };
+}

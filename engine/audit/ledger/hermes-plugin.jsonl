@@ -1,0 +1,2 @@
+{"path":"hermes-plugin/__init__.py","mode":"100644","oid":"6db1693fbe6c2963e0eaf813814d50e88b5e5593","bytes":98465,"sha256":"caa13e2e090781e7602486fd356980a35c31931e40808d4b5a90865432435325","lines":2063,"imports":[],"directTests":[],"reviewed":[],"method":"git-hash+utf8+line-count"}
+{"path":"hermes-plugin/plugin.yaml","mode":"100644","oid":"c46874b10c6931e1356c078b551e95d8eb171899","bytes":694,"sha256":"bb8f9b7cd93eba480ed0bd6ebbdbded759f9147564022f30dc03bebc4077735c","lines":19,"imports":[],"directTests":[],"reviewed":[],"method":"git-hash+utf8+line-count"}

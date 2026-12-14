@@ -1,0 +1,2 @@
+{"path":"release-notes/README.md","mode":"100644","oid":"6d15803e096af13d0892c40c6c527a9dce5deb20","bytes":3937,"sha256":"e5c58c40960b37ac04bb359c2a4ddf95c4067c34ceeec9881e597843b273cefe","lines":71,"imports":[],"directTests":[],"reviewed":[],"method":"git-hash+utf8+line-count"}
+{"path":"release-notes/package.json","mode":"100644","oid":"069b904ec0b7d8e0c2ec8782b7f07213c5150a27","bytes":8761,"sha256":"062970e168dfaa255b59cbe47cf905b98573822dc574e02d60a893e344a25289","lines":118,"imports":[],"directTests":[],"reviewed":[],"method":"git-hash+utf8+line-count"}

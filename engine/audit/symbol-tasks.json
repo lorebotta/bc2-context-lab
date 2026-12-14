@@ -1,0 +1,35 @@
+{
+    "pin": "550c407d8d1ecce9683c0e6421f59aa0282466f8",
+    "dev": [
+        ["src/bc2/cognitive/byte-bpe.ts", "createByteBpeCounter", "count tokens with byte pair encoding"],
+        ["src/bc2/compression/async-compaction.ts", "SummaryPool", "limit concurrency of summary jobs"],
+        ["src/bc2/memory/claim-archive.ts", "retainClaimArchive", "persist history of claims"],
+        ["src/bc2/retrieval/vector-index.ts", "vectorRanks", "rank candidates by vector similarity"],
+        ["src/bc2/security/memory-policy.ts", "remotePolicy", "verify current remote consent"],
+        ["src/request-body-budget.ts", "checkOutboundBody", "reject oversized outbound body"]
+    ],
+    "evaluation": [
+        ["src/bc2/code-intelligence/ast-index.ts", "parseSymbols", "parse typescript declarations into symbols"],
+        ["src/bc2/cognitive/deployment-meter.ts", "deploymentMeter", "measure model input for each deployment"],
+        ["src/bc2/compression/cache-optimizer.ts", "embeddingCache", "reuse cached embedding vectors"],
+        ["src/bc2/compression/summary-jobs.ts", "summaryJobs", "lease jobs for summary generation"],
+        ["src/bc2/evaluation/ablation.ts", "compareContextRuns", "compare paired experiment runs"],
+        ["src/bc2/integration/mcp-stdio.ts", "exchange", "process an mcp request on stdio"],
+        ["src/bc2/memory/consolidation.ts", "groupEvents", "group duplicate events together"],
+        ["src/bc2/memory/temporal-graph.ts", "historySnapshot", "snapshot the history of recorded changes"],
+        ["src/bc2/retrieval/evidence-pack.ts", "packEvidence", "pack search evidence within token limits"],
+        ["src/bc2/retrieval/hybrid-search.ts", "restoreContextIndex", "restore a damaged index from backup"],
+        ["src/bc2/retrieval/source-page.ts", "decodeBookmark", "decode a bookmark into byte offsets"],
+        ["src/bc2/wire-budget.ts", "enforceWireBudget", "validate request budget before transmission"]
+    ],
+    "absent": [
+        "compile shaders for vulkan",
+        "estimate tides on mars",
+        "render a mermaid diagram",
+        "parse java bytecode instructions",
+        "invalidate redis cache on cluster failover",
+        "restore postgres database from tape",
+        "compute payroll tax for a deployment",
+        "decode video frames with hardware acceleration"
+    ]
+}

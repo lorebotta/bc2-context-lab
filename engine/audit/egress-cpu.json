@@ -1,0 +1,511 @@
+{
+  "sha256": "d2a2c6a05dc9bebadae5e3b6ac182599bccf62842eb8b50ae11d949a4e6576e0",
+  "durationMs": 235209.892,
+  "samples": 94915,
+  "idle": 2605,
+  "busy": 92310,
+  "envelope": [
+    {
+      "file": "src/server/envelope.ts",
+      "name": "checkAppendReplay",
+      "self": 186,
+      "stack": 1693
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "(anonymous)",
+      "self": 36,
+      "stack": 36
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "resolveAnchorIndex",
+      "self": 35,
+      "stack": 35
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "buildAck",
+      "self": 27,
+      "stack": 2554
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "rebuildAppendPrefix",
+      "self": 22,
+      "stack": 1900
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "parseEnvelope",
+      "self": 11,
+      "stack": 100
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "checkAppendAnchor",
+      "self": 3,
+      "stack": 1563
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "assertWireEntry",
+      "self": 3,
+      "stack": 3
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "parseEnvelopeForLane",
+      "self": 0,
+      "stack": 100
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "stripEnvelopeField",
+      "self": 0,
+      "stack": 57
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "envelopeGateOn",
+      "self": 0,
+      "stack": 57
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "envelopePinHandoff",
+      "self": 0,
+      "stack": 43
+    },
+    {
+      "file": "src/server/envelope.ts",
+      "name": "envelopeElementCount",
+      "self": 0,
+      "stack": 43
+    }
+  ],
+  "hottest": [
+    {
+      "file": "src/storage/driver.ts",
+      "name": "(anonymous)",
+      "self": 26754,
+      "stack": 28866
+    },
+    {
+      "file": "(other)",
+      "name": "(anonymous)",
+      "self": 5862,
+      "stack": 47704
+    },
+    {
+      "file": "kernel/dist/index.js",
+      "name": "syncBlocks",
+      "self": 4166,
+      "stack": 4185
+    },
+    {
+      "file": "(other)",
+      "name": "(garbage collector)",
+      "self": 3761,
+      "stack": 3761
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "(anonymous)",
+      "self": 3703,
+      "stack": 24641
+    },
+    {
+      "file": "kernel/dist/chunk-IAOCHL54.js",
+      "name": "assignRefs",
+      "self": 3579,
+      "stack": 3602
+    },
+    {
+      "file": "src/session.ts",
+      "name": "(anonymous)",
+      "self": 3376,
+      "stack": 3401
+    },
+    {
+      "file": "node:internal/crypto/hash",
+      "name": "update",
+      "self": 2171,
+      "stack": 2176
+    },
+    {
+      "file": "node:internal/crypto/hash",
+      "name": "Hash",
+      "self": 1837,
+      "stack": 1962
+    },
+    {
+      "file": "kernel/dist/wire/index.js",
+      "name": "next",
+      "self": 1590,
+      "stack": 1590
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "match",
+      "self": 1571,
+      "stack": 1595
+    },
+    {
+      "file": "src/server/prepare-openai.ts",
+      "name": "prepareOpenai",
+      "self": 1428,
+      "stack": 57580
+    },
+    {
+      "file": "kernel/dist/chunk-IAOCHL54.js",
+      "name": "highestUsedIndex",
+      "self": 1410,
+      "stack": 2043
+    },
+    {
+      "file": "src/storage/egress-record.ts",
+      "name": "buildEgressViewRows",
+      "self": 1363,
+      "stack": 1525
+    },
+    {
+      "file": "src/storage/egress-record.ts",
+      "name": "applyEgressFreeze",
+      "self": 1177,
+      "stack": 2384
+    },
+    {
+      "file": "src/storage/egress-serve.ts",
+      "name": "rebuildCoreFromLog",
+      "self": 1163,
+      "stack": 1163
+    },
+    {
+      "file": "kernel/dist/index.js",
+      "name": "renderMessage",
+      "self": 1118,
+      "stack": 1496
+    },
+    {
+      "file": "src/plugin.ts",
+      "name": "stableJson",
+      "self": 1033,
+      "stack": 1198
+    },
+    {
+      "file": "src/cache-ledger.ts",
+      "name": "canonicalJson",
+      "self": 930,
+      "stack": 1219
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "assertStateTwinOfFlow",
+      "self": 857,
+      "stack": 13431
+    },
+    {
+      "file": "node:internal/crypto/hash",
+      "name": "digest",
+      "self": 831,
+      "stack": 831
+    },
+    {
+      "file": "src/storage/store.ts",
+      "name": "egressRowPinId",
+      "self": 749,
+      "stack": 749
+    },
+    {
+      "file": "node:internal/worker/js_transferable",
+      "name": "structuredClone",
+      "self": 714,
+      "stack": 735
+    },
+    {
+      "file": "src/storage/egress-record.ts",
+      "name": "egressContentKey",
+      "self": 687,
+      "stack": 1389
+    },
+    {
+      "file": "src/persist.ts",
+      "name": "metaFingerprint",
+      "self": 672,
+      "stack": 1982
+    },
+    {
+      "file": "kernel/dist/index.js",
+      "name": "(anonymous)",
+      "self": 601,
+      "stack": 2683
+    },
+    {
+      "file": "node:internal/child_process",
+      "name": "spawnSync",
+      "self": 593,
+      "stack": 593
+    },
+    {
+      "file": "src/storage/egress-record.ts",
+      "name": "egressStableStringify",
+      "self": 580,
+      "stack": 702
+    },
+    {
+      "file": "src/storage/egress-record.ts",
+      "name": "assertEgressOpsInvariants",
+      "self": 560,
+      "stack": 1951
+    },
+    {
+      "file": "src/server/egress-lane-io.ts",
+      "name": "(anonymous)",
+      "self": 554,
+      "stack": 780
+    }
+  ],
+  "project": [
+    {
+      "file": "src/server/prepare-openai.ts",
+      "name": "prepareOpenai",
+      "self": 1428,
+      "stack": 57580
+    },
+    {
+      "file": "src/storage/driver.ts",
+      "name": "(anonymous)",
+      "self": 26754,
+      "stack": 28866
+    },
+    {
+      "file": "src/server/handle.ts",
+      "name": "(anonymous)",
+      "self": 58,
+      "stack": 28444
+    },
+    {
+      "file": "src/session.ts",
+      "name": "withSessionLock",
+      "self": 2,
+      "stack": 27369
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "(anonymous)",
+      "self": 3703,
+      "stack": 24641
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "egressStateRead",
+      "self": 3,
+      "stack": 21605
+    },
+    {
+      "file": "src/storage/store.ts",
+      "name": "egressStateView",
+      "self": 6,
+      "stack": 17786
+    },
+    {
+      "file": "kernel/dist/index.js",
+      "name": "processTurn",
+      "self": 12,
+      "stack": 13987
+    },
+    {
+      "file": "kernel/dist/index.js",
+      "name": "runPipeline",
+      "self": 57,
+      "stack": 13973
+    },
+    {
+      "file": "kernel/dist/index.js",
+      "name": "run",
+      "self": 475,
+      "stack": 13914
+    },
+    {
+      "file": "src/storage/egress-record.ts",
+      "name": "recordEgressTurn",
+      "self": 282,
+      "stack": 13454
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "assertStateTwinOfFlow",
+      "self": 857,
+      "stack": 13431
+    },
+    {
+      "file": "src/server/handle.ts",
+      "name": "handleRequest",
+      "self": 136,
+      "stack": 13269
+    },
+    {
+      "file": "src/cache-ledger.ts",
+      "name": "(anonymous)",
+      "self": 293,
+      "stack": 10148
+    },
+    {
+      "file": "src/server/relay.ts",
+      "name": "forwardCaptured",
+      "self": 476,
+      "stack": 9119
+    },
+    {
+      "file": "src/server/relay.ts",
+      "name": "forward",
+      "self": 1,
+      "stack": 8962
+    },
+    {
+      "file": "src/cache-ledger.ts",
+      "name": "withCacheCapture",
+      "self": 4,
+      "stack": 8961
+    },
+    {
+      "file": "src/server/relay.ts",
+      "name": "(anonymous)",
+      "self": 25,
+      "stack": 8951
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "egressStateView",
+      "self": 106,
+      "stack": 8624
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "readStateRows",
+      "self": 21,
+      "stack": 8518
+    },
+    {
+      "file": "src/plugin.ts",
+      "name": "pipePluginJson",
+      "self": 67,
+      "stack": 8010
+    },
+    {
+      "file": "src/snapshot/stage0.ts",
+      "name": "runStage0",
+      "self": 8,
+      "stack": 7326
+    },
+    {
+      "file": "src/server/handoff-response.ts",
+      "name": "save",
+      "self": 143,
+      "stack": 7239
+    },
+    {
+      "file": "src/storage/store.ts",
+      "name": "egressAppendFold",
+      "self": 0,
+      "stack": 6389
+    },
+    {
+      "file": "src/storage/egress-fold.ts",
+      "name": "egressAppendFoldTurn",
+      "self": 0,
+      "stack": 6389
+    },
+    {
+      "file": "src/server/egress-lane-io.ts",
+      "name": "stampEgressRids",
+      "self": 23,
+      "stack": 5517
+    },
+    {
+      "file": "src/storage/store.ts",
+      "name": "snapPinLiveIds",
+      "self": 31,
+      "stack": 4670
+    },
+    {
+      "file": "kernel/dist/wire/index.js",
+      "name": "deriveCanonicalMessageId",
+      "self": 159,
+      "stack": 4247
+    },
+    {
+      "file": "src/server/egress-lane-io.ts",
+      "name": "resolveEgressAuthority",
+      "self": 392,
+      "stack": 4231
+    },
+    {
+      "file": "kernel/dist/index.js",
+      "name": "syncBlocks",
+      "self": 4166,
+      "stack": 4185
+    },
+    {
+      "file": "kernel/dist/wire/index.js",
+      "name": "hashId",
+      "self": 19,
+      "stack": 4088
+    },
+    {
+      "file": "src/storage/egress-fold.ts",
+      "name": "(anonymous)",
+      "self": 1,
+      "stack": 3896
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "egressAppendTurnBody",
+      "self": 22,
+      "stack": 3895
+    },
+    {
+      "file": "src/snapshot/stage0.ts",
+      "name": "tryIncrementalPin",
+      "self": 18,
+      "stack": 3870
+    },
+    {
+      "file": "kernel/dist/wire/index.js",
+      "name": "openaiToCore",
+      "self": 290,
+      "stack": 3761
+    },
+    {
+      "file": "kernel/dist/chunk-IAOCHL54.js",
+      "name": "assignRefs",
+      "self": 3579,
+      "stack": 3602
+    },
+    {
+      "file": "src/storage/egress-state.ts",
+      "name": "diffEgressView",
+      "self": 284,
+      "stack": 3508
+    },
+    {
+      "file": "src/session.ts",
+      "name": "sessionWeight",
+      "self": 3,
+      "stack": 3404
+    },
+    {
+      "file": "src/session.ts",
+      "name": "releaseInFlight",
+      "self": 0,
+      "stack": 3403
+    },
+    {
+      "file": "src/session.ts",
+      "name": "residentBytes",
+      "self": 0,
+      "stack": 3403
+    }
+  ]
+}

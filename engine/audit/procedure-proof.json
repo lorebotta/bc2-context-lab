@@ -1,0 +1,127 @@
+{
+  "runner": "69d3ec11500901b8f7fd997f6b636d09ee85369619747cf237d0ad643efe2d2e",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "test": "78b560d057a47ac8fb3bdd533541709034e507b32bfad99010fa10151f269de5",
+    "data": "4f418322026cf225e3d6d6efa62896cfad06b9e983fe4fccfbf2f73af6a0fd4c",
+    "harness": "456fe2f63708c931a53de36082b6221a260d364033d8714360c120109e79dde9",
+    "isolation": "4cc2abadb934e3135b13963092d8618705cc62e13aac45ff232eaaaa123f7ac6"
+  },
+  "workflow": {
+    "schema": 1,
+    "id": "check-temporal-grid",
+    "version": "v1",
+    "commit": "2ecfafbda368821828b84768e0ca70559763fac0",
+    "environment": "9e2a92cd23c9bb07879f16a79ea7f34bd985452177a35ad431fb69bdb8b282f4",
+    "context": "Check the labels on the development grid",
+    "prerequisites": [
+      "Pinned claim-history fixture"
+    ],
+    "commands": [
+      "node --import ./audit/preload-local.mjs --test --test-reporter=tap audit/claim-history.test.ts"
+    ],
+    "expected": "# pass 1",
+    "failures": [
+      "Fixture or digest mismatch"
+    ],
+    "risks": [
+      "read"
+    ],
+    "expiresAt": 1797198943912
+  },
+  "proof": {
+    "schema": 2,
+    "workflowSha256": "624b338418d674d29393119ba4a71808b0b3ddca9606974a3056a27180ea2c68",
+    "commit": "2ecfafbda368821828b84768e0ca70559763fac0",
+    "environment": "9e2a92cd23c9bb07879f16a79ea7f34bd985452177a35ad431fb69bdb8b282f4",
+    "completedAt": 1797198884088,
+    "exitCode": 0,
+    "observed": "# pass 1",
+    "outputSha256": "2734d0d26f7706f7dedd210ca565fd680ab652afbe16e078aacbc9aec83139d7"
+  },
+  "output": "TAP version 13\n# Subtest: M05 history lookup matches the labeled ordinal grid, conflicts, source receipts and no-answer cases\nok 1 - M05 history lookup matches the labeled ordinal grid, conflicts, source receipts and no-answer cases\n  ---\n  duration_ms: 6.3956\n  type: 'test'\n  ...\n# {\"mode\":\"history\",\"exact\":192,\"tp\":168,\"fp\":0,\"fn\":0,\"emptyCases\":58,\"emptyHits\":58,\"reads\":1344,\"cited\":422,\"bytes\":411078,\"us\":[1830,3332,10381]}\n# {\"mode\":\"latest\",\"exact\":85,\"tp\":113,\"fp\":135,\"fn\":55,\"emptyCases\":58,\"emptyHits\":36,\"reads\":2688,\"cited\":792,\"bytes\":720760,\"us\":[3158,6394,14276]}\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 116.8831\n",
+  "view": {
+    "authority": "data",
+    "requiresApproval": true,
+    "revision": 3,
+    "workflow": {
+      "schema": 1,
+      "id": "check-temporal-grid",
+      "version": "v1",
+      "commit": "2ecfafbda368821828b84768e0ca70559763fac0",
+      "environment": "9e2a92cd23c9bb07879f16a79ea7f34bd985452177a35ad431fb69bdb8b282f4",
+      "context": "Check the labels on the development grid",
+      "prerequisites": [
+        "Pinned claim-history fixture"
+      ],
+      "commands": [
+        "node --import ./audit/preload-local.mjs --test --test-reporter=tap audit/claim-history.test.ts"
+      ],
+      "expected": "# pass 1",
+      "failures": [
+        "Fixture or digest mismatch"
+      ],
+      "risks": [
+        "read"
+      ],
+      "expiresAt": 1797198943912
+    },
+    "proof": {
+      "schema": 2,
+      "workflowSha256": "624b338418d674d29393119ba4a71808b0b3ddca9606974a3056a27180ea2c68",
+      "commit": "2ecfafbda368821828b84768e0ca70559763fac0",
+      "environment": "9e2a92cd23c9bb07879f16a79ea7f34bd985452177a35ad431fb69bdb8b282f4",
+      "completedAt": 1797198884088,
+      "exitCode": 0,
+      "observed": "# pass 1",
+      "outputSha256": "2734d0d26f7706f7dedd210ca565fd680ab652afbe16e078aacbc9aec83139d7"
+    },
+    "supports": [
+      {
+        "ref": "b1.GBwdJisf-UhPqekHJD5snCadpJcxm1leLY_LFYH7zKYAAAH5ktUYIfIqr4APr3YRrVZJ8uTgtI-ON2zpnlUewuFUKBc",
+        "startByte": 0,
+        "endByte": 506,
+        "sha256": "624b338418d674d29393119ba4a71808b0b3ddca9606974a3056a27180ea2c68",
+        "revision": 3
+      },
+      {
+        "ref": "b1.ibEC03sn2UCv1E6p4I0QDUk2eWZSsq5EaiYROJAsHxcAAAF1Nct9ETSsM_FtY6BXRPVepioTbWLzKcNQ1pKRHXJ4268",
+        "startByte": 0,
+        "endByte": 374,
+        "sha256": "c9f29ed9bb88b75c4f2d13d1218ee1c16366b137434916a72d310dbf4917c843",
+        "revision": 3
+      },
+      {
+        "ref": "b1.zVy6dLYtb06aOCZThwuxPXiIXbmyDqAN0SQZ8uSR5TcAAAKs5vdEY09zxAADnSCAMOfTzsBNO1Ac1zm4vYen0g7cSr0",
+        "startByte": 0,
+        "endByte": 685,
+        "sha256": "2734d0d26f7706f7dedd210ca565fd680ab652afbe16e078aacbc9aec83139d7",
+        "revision": 3
+      }
+    ]
+  },
+  "manifest": {
+    "schema": 1,
+    "revision": 3,
+    "bytes": 69632,
+    "sha256": "e5bf1a95992f3c47ddf05ca2227e13039dfb6ba3c43abc27e56f2e3bab20070d"
+  },
+  "loaded": [
+    "624b338418d674d29393119ba4a71808b0b3ddca9606974a3056a27180ea2c68",
+    "c9f29ed9bb88b75c4f2d13d1218ee1c16366b137434916a72d310dbf4917c843",
+    "2734d0d26f7706f7dedd210ca565fd680ab652afbe16e078aacbc9aec83139d7"
+  ],
+  "original": "ae57affc2e185c0721361a65d02145f1f98a5b80f5ee35d0c8f89ce40e3468c1",
+  "restored": "ae57affc2e185c0721361a65d02145f1f98a5b80f5ee35d0c8f89ce40e3468c1",
+  "invalidated": "SCOPE_DENIED",
+  "reads": [
+    6,
+    6
+  ],
+  "wallUs": [
+    4121,
+    2717
+  ]
+}

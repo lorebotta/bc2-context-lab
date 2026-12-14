@@ -1,0 +1,2 @@
+{"path":".claude-plugin/marketplace.json","mode":"100644","oid":"9aa3b8f23cc42bfa08af5b585cdc55c435fc68d8","bytes":895,"sha256":"641d855a86e0ecfeb064ca57caed52dc704628b8cf2b95b304c5ebd8603e2b88","lines":29,"imports":[],"directTests":[],"reviewed":[],"method":"git-hash+utf8+line-count"}
+{"path":".claude-plugin/plugin.json","mode":"100644","oid":"a944ab433b3c167324dfaaa551eda6b965963f2b","bytes":488,"sha256":"bab2cd099c184e1dc8f6e6579abdab587481ebd991197926c7fcc99a4d9d9659","lines":16,"imports":[],"directTests":[],"reviewed":[],"method":"git-hash+utf8+line-count"}

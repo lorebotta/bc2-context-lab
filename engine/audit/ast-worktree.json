@@ -1,0 +1,96 @@
+{
+  "snapshot": {
+    "commit": "edd40fd12cc71973cbe5e7d44806886c89ccab13",
+    "repoId": "bc2",
+    "overlayHash": "f09e1351e2739b9f17eaea1c9313a9e9eca8b145eb3c35290e300378ba6e00cc"
+  },
+  "node": "v26.13.1",
+  "ts": "5.9.3",
+  "files": [
+    "src/bc2/retrieval/hybrid-search.ts",
+    "src/bc2/retrieval/inference-pool.ts",
+    "src/bc2/retrieval/rank-fusion.ts",
+    "src/bc2/retrieval/reranker.ts",
+    "src/bc2/retrieval/vector-index.ts"
+  ],
+  "refresh": [
+    {
+      "parsed": 5,
+      "parseErrors": 0,
+      "symbols": 53,
+      "ms": 47.633800000000065
+    },
+    {
+      "parsed": 0,
+      "parseErrors": 0,
+      "symbols": 53,
+      "ms": 6.09699999999998
+    },
+    {
+      "parsed": 0,
+      "parseErrors": 0,
+      "symbols": 53,
+      "ms": 4.586300000000051
+    },
+    {
+      "parsed": 0,
+      "parseErrors": 0,
+      "symbols": 53,
+      "ms": 3.8370000000001028
+    },
+    {
+      "parsed": 0,
+      "parseErrors": 0,
+      "symbols": 53,
+      "ms": 3.7673999999999523
+    },
+    {
+      "parsed": 0,
+      "parseErrors": 0,
+      "symbols": 53,
+      "ms": 3.9301999999998998
+    }
+  ],
+  "evidence": [
+    {
+      "symbol": "fuseRanks",
+      "pages": 1,
+      "caller": "search",
+      "ref": "649bb85fc1a0e89506dfc3f37f28b17921f6ae44d03769d9799e8fc3419438f4",
+      "sha256": "16e682b6108abfe3641f034261c1d2ace53a50b94e7d25d6c21be67f08b81443",
+      "startByte": 8714,
+      "endByte": 14350,
+      "citation": "bc2/src/bc2/retrieval/hybrid-search.ts@edd40fd12cc71973cbe5e7d44806886c89ccab13:L210-L315"
+    },
+    {
+      "symbol": "localEncoder",
+      "pages": 2,
+      "caller": "openContextIndex",
+      "ref": "9659055c05a5dd7c2e3650f6b2bc3760a522ddf8d5591df7c1e9f265405ecce5",
+      "sha256": "82b8f31bca44478de8bed668860d739c3508c4b730818dfe1222e1902ac6f7e0",
+      "startByte": 1290,
+      "endByte": 17934,
+      "citation": "bc2/src/bc2/retrieval/hybrid-search.ts@edd40fd12cc71973cbe5e7d44806886c89ccab13:L37-L403"
+    },
+    {
+      "symbol": "inferencePool",
+      "pages": 2,
+      "caller": "openContextIndex",
+      "ref": "9659055c05a5dd7c2e3650f6b2bc3760a522ddf8d5591df7c1e9f265405ecce5",
+      "sha256": "82b8f31bca44478de8bed668860d739c3508c4b730818dfe1222e1902ac6f7e0",
+      "startByte": 1290,
+      "endByte": 17934,
+      "citation": "bc2/src/bc2/retrieval/hybrid-search.ts@edd40fd12cc71973cbe5e7d44806886c89ccab13:L37-L403"
+    },
+    {
+      "symbol": "localReranker",
+      "pages": 2,
+      "caller": "openContextIndex",
+      "ref": "9659055c05a5dd7c2e3650f6b2bc3760a522ddf8d5591df7c1e9f265405ecce5",
+      "sha256": "82b8f31bca44478de8bed668860d739c3508c4b730818dfe1222e1902ac6f7e0",
+      "startByte": 1290,
+      "endByte": 17934,
+      "citation": "bc2/src/bc2/retrieval/hybrid-search.ts@edd40fd12cc71973cbe5e7d44806886c89ccab13:L37-L403"
+    }
+  ]
+}

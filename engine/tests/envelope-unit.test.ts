@@ -1,0 +1,443 @@
+// Plugin envelope (discussions/7978) — protocol unit tests: parse/validation
+// (P1: malformed is a 400 fault, never a degrade), the append anchor check
+// (id-only: the anchor row is NEVER re-sent, owner ruling 2026-11-30), the
+// replay fence, and the ack builder.
+
+import assert from "node:assert/strict";
+import test from "node:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import {
+    buildAck,
+    checkAppendAnchor,
+    checkAppendReplay,
+    envelopeGateOn,
+    EnvelopeRejectError,
+    parseEnvelope,
+    parseEnvelopeForLane,
+    rebuildAppendPrefix,
+    type Envelope,
+} from "../src/server/envelope.js";
+import { _resetStoreForTest, _setStoreForTest } from "../src/persist.js";
+
+const SID = "sess-env-unit";
+const entry = (id: string, role: string, text: string) => ({ id, msg: { role, content: text } });
+
+test("parseEnvelope: create with valid entries (v5 — wire messages)", () => {
+    const env = parseEnvelope({ v: 1, cmd: "create", entries: [entry("u1", "user", "hi"), entry("a1", "assistant", "yo")] }, SID);
+    assert.equal(env.cmd, "create");
+    assert.deepEqual(env.ids, ["u1", "a1"]);
+    assert.deepEqual(env.entries[0]!.msg, { role: "user", content: "hi" }, "the wire message is carried verbatim");
+});
+
+test("parseEnvelope: v5 agentic wire shapes pass", () => {
+    const parts: Record<string, unknown> = {
+        id: "u1",
+        msg: {
+            role: "user",
+            content: [
+                { type: "text", text: "look" },
+                { type: "image_url", image_url: { url: "data:image/png;base64,AAAA" } },
+            ],
+        },
+    };
+    const toolCall: Record<string, unknown> = {
+        id: "a1",
+        msg: {
+            role: "assistant",
+            content: null,
+            tool_calls: [{ id: "call_1", type: "function", function: { name: "read", arguments: "{\"path\":\"x\"}" } }],
+        },
+    };
+    const toolRes: Record<string, unknown> = {
+        id: "t1",
+        msg: { role: "tool", tool_call_id: "call_1", content: "file body" },
+    };
+    const thinking: Record<string, unknown> = {
+        id: "a2",
+        msg: { role: "assistant", content: "done", reasoning_content: "let me see" },
+    };
+    const env = parseEnvelope({ v: 1, cmd: "create", entries: [parts, toolCall, toolRes, thinking] }, SID);
+    assert.deepEqual(env.ids, ["u1", "a1", "t1", "a2"]);
+    assert.equal(env.entries.length, 4, "one entry per WIRE ELEMENT — the kernel splits them into cores downstream");
+});
+
+test("parseEnvelope: system/developer and core-shaped entries are faults (v5)", () => {
+    const cases: { name: string; msg: Record<string, unknown> }[] = [
+        { name: "system in entries", msg: { role: "system", content: "you are" } },
+        { name: "developer in entries", msg: { role: "developer", content: "you are" } },
+        { name: "core-shaped (no content)", msg: { role: "user", text: "hi", contentType: "text" } },
+        { name: "assistant without tool_calls and without content", msg: { role: "assistant" } },
+        { name: "tool without content", msg: { role: "tool", tool_call_id: "c1" } },
+        { name: "missing role", msg: { content: "hi" } },
+    ];
+    for (const c of cases) {
+        assert.throws(
+            () => parseEnvelope({ v: 1, cmd: "create", entries: [{ id: "u1", msg: c.msg }] }, SID),
+            (e: unknown) => e instanceof EnvelopeRejectError && e.fault === "envelope_malformed",
+            `${c.name} must throw envelope_malformed`,
+        );
+    }
+    // the system fault says where the system belongs
+    assert.throws(
+        () => parseEnvelope({ v: 1, cmd: "create", entries: [{ id: "s1", msg: { role: "system", content: "x" } }] }, SID),
+        (e: unknown) => e instanceof EnvelopeRejectError && e.message.includes("x_bili_system"),
+    );
+});
+
+test("parseEnvelope: append = anchorId + only the new entries (no row re-send)", () => {
+    const env = parseEnvelope({ v: 1, cmd: "append", anchorId: "u1", entries: [entry("a1", "assistant", "again")] }, SID);
+    assert.equal(env.cmd, "append");
+    assert.equal(env.anchorId, "u1");
+    assert.deepEqual(env.ids, ["a1"], "the anchor id is not in the entry ids — it is a ledger lookup, not an entry");
+    assert.equal("seq" in env, false, "the Envelope type has no seq field");
+});
+
+test("parseEnvelope: malformed shapes are faults (P1 — never degrade)", () => {
+    const good = [entry("u1", "user", "hi")];
+    const cases: { name: string; raw: unknown }[] = [
+        { name: "not an object", raw: "envelope" },
+        { name: "array", raw: [] },
+        { name: "null", raw: null },
+        { name: "wrong v", raw: { v: 2, cmd: "create", entries: good } },
+        { name: "missing v", raw: { cmd: "create", entries: good } },
+        { name: "bad cmd", raw: { v: 1, cmd: "patch", entries: good } },
+        { name: "entries not an array", raw: { v: 1, cmd: "create", entries: { u1: 1 } } },
+        { name: "empty entries", raw: { v: 1, cmd: "create", entries: [] } },
+        { name: "entry not an object", raw: { v: 1, cmd: "create", entries: ["u1"] } },
+        { name: "entry without id", raw: { v: 1, cmd: "create", entries: [{ msg: { role: "user", content: "hi" } }] } },
+        { name: "entry id not a string", raw: { v: 1, cmd: "create", entries: [{ id: 7, msg: { role: "user", content: "hi" } }] } },
+        { name: "msg not an object", raw: { v: 1, cmd: "create", entries: [{ id: "u1", msg: "hi" }] } },
+        { name: "bad role", raw: { v: 1, cmd: "create", entries: [{ id: "u1", msg: { role: "toolresult", content: "hi" } }] } },
+        { name: "reserved-prefix id", raw: { v: 1, cmd: "create", entries: [{ id: "acp_summary_p", msg: { role: "user", content: "hi" } }] } },
+        { name: "duplicate id", raw: { v: 1, cmd: "create", entries: [entry("u1", "user", "a"), entry("u1", "assistant", "b")] } },
+        { name: "append without anchorId", raw: { v: 1, cmd: "append", entries: good } },
+        { name: "append with empty anchorId", raw: { v: 1, cmd: "append", anchorId: "", entries: good } },
+    ];
+    for (const c of cases) {
+        assert.throws(
+            () => parseEnvelope(c.raw, SID),
+            (e: unknown) => e instanceof EnvelopeRejectError && e.fault === "envelope_malformed",
+            `${c.name} must throw envelope_malformed`,
+        );
+    }
+});
+
+function fakeEgressStore(maxSeq: number, view: { msgid: string; partNum?: number }[]): () => void {
+    const fake = {
+        egressStateMaxSeq: (sid: string) => (sid === SID ? maxSeq : 0),
+        egressStateView: (sid: string) => (sid === SID ? view : []),
+        closeQuietly: () => undefined, // _resetStoreForTest closes whatever is installed
+    };
+    const prev = (globalThis as Record<string, unknown>).__envPrevUnset;
+    _setStoreForTest({
+        egressOpLogStore: () => fake,
+        closeQuietly: () => undefined, // _resetStoreForTest closes whatever is installed
+        setSessionCommitListener: (_fn: unknown) => undefined,
+    } as never);
+    return () => { if (prev === undefined) _resetStoreForTest(); else _setStoreForTest(prev as never); };
+}
+
+test("checkAppendAnchor: the anchor must be a LIVE ledger row (id lookup, no bytes)", () => {
+    const mk = (cmd: "create" | "append", anchorId: string | undefined, ids: string[]): Envelope =>
+        ({ cmd, anchorId, ids, entries: ids.map((id) => ({ id, msg: { role: "user", content: "x" } })) });
+    const ledger = () => fakeEgressStore(9, [{ msgid: "u1" }, { msgid: "a1" }]);
+    let restore = ledger();
+    try {
+        // known anchor passes — the position proof the tail continues from
+        checkAppendAnchor(mk("append", "a1", ["u2"]), SID);
+    } finally { restore(); }
+    restore = ledger();
+    try {
+        // never recorded → re-anchor (one create re-converges the ledger)
+        assert.throws(() => checkAppendAnchor(mk("append", "u9", ["u2"]), SID), (e: unknown) => e instanceof EnvelopeRejectError && e.fault === "envelope_reanchor");
+    } finally { restore(); }
+    restore = fakeEgressStore(99, []);
+    try {
+        // empty ledger (fresh session must not append) → re-anchor
+        assert.throws(() => checkAppendAnchor(mk("append", "u1", ["u2"]), SID), (e: unknown) => e instanceof EnvelopeRejectError && e.fault === "envelope_reanchor");
+    } finally { restore(); }
+    restore = fakeEgressStore(9, [{ msgid: "u1" }]);
+    try {
+        // create never anchor-checks
+        checkAppendAnchor(mk("create", undefined, ["u1", "a1"]), SID);
+    } finally { restore(); _resetStoreForTest(); }
+});
+
+test("checkAppendReplay: full replay re-anchors, partial drift and create pass", () => {
+    const mk = (cmd: "create" | "append", anchorId: string | undefined, ids: string[]): Envelope => ({ cmd, anchorId, ids, entries: ids.map((id) => ({ id, msg: { role: "user", content: "x" } })) });
+    const ledger = () => fakeEgressStore(9, [{ msgid: "u1" }, { msgid: "a1" }]);
+    let restore = ledger();
+    try {
+        // full replay — every append id already live
+        assert.throws(() => checkAppendReplay(mk("append", "a1", ["u1", "a1"]), SID), (e: unknown) => e instanceof EnvelopeRejectError && e.fault === "envelope_reanchor");
+    } finally { restore(); }
+    restore = ledger();
+    try {
+        // partial drift — one new id converges in the content diff
+        checkAppendReplay(mk("append", "a1", ["a1", "u2"]), SID);
+    } finally { restore(); }
+    restore = fakeEgressStore(0, []);
+    try {
+        // empty ledger passes
+        checkAppendReplay(mk("append", "a1", ["a1"]), SID);
+    } finally { restore(); }
+    restore = fakeEgressStore(99, [{ msgid: "u1" }, { msgid: "a1" }]);
+    try {
+        // create never fences
+        checkAppendReplay(mk("create", undefined, ["u1", "a1"]), SID);
+    } finally { restore(); _resetStoreForTest(); }
+});
+
+test("buildAck: '<seq>,<non-system count>' — system rows excluded", () => {
+    const restore = fakeEgressStore(12, [
+        { msgid: "egress-system" },
+        { msgid: "u1" },
+        { msgid: "a1" },
+        { msgid: "u2" },
+    ]);
+    try {
+        assert.equal(buildAck(SID), "12,3");
+    } finally {
+        restore();
+        _resetStoreForTest();
+    }
+});
+
+test("buildAck: v5 element count — Path A part rows (one element msgid across cores) count once", () => {
+    const restore = fakeEgressStore(7, [
+        { msgid: "egress-system" },
+        { msgid: "u1" },
+        { msgid: "u1" }, // the kernel split the element into cores — same element msgid
+        { msgid: "a1" },
+    ]);
+    try {
+        assert.equal(buildAck(SID), "7,2");
+    } finally {
+        restore();
+        _resetStoreForTest();
+    }
+});
+
+test("buildAck counts literal suffixes and consecutive unnamed messages independently", () => {
+    const restore = fakeEgressStore(18, [
+        { msgid: "egress-system" },
+        { msgid: "a" }, { msgid: "a" },
+        { msgid: "a#p1" }, { msgid: "a#p1" },
+        { msgid: "" }, { msgid: "", partNum: 1 }, { msgid: "" },
+    ]);
+    try {
+        assert.equal(buildAck(SID), "18,4");
+    } finally {
+        restore();
+        _resetStoreForTest();
+    }
+});
+
+test("buildAck: no store / empty flow -> undefined (client stays in create mode)", () => {
+    _resetStoreForTest();
+    assert.equal(buildAck(SID), undefined);
+    const restore = fakeEgressStore(0, []);
+    try {
+        assert.equal(buildAck(SID), undefined);
+    } finally {
+        restore();
+        _resetStoreForTest();
+    }
+});
+
+test("envelopeGateOn: egress plane AND the pluginEnvelope feature", () => {
+    const dir = mkdtempSync(join(tmpdir(), "envelope-gate-"));
+    const prevXdg = process.env.XDG_CONFIG_HOME;
+    const prevPlane = process.env.BILI_ROLLOUT_EGRESS_PLANE;
+    const prevEnv = process.env.BILI_ROLLOUT_PLUGIN_ENVELOPE;
+    process.env.XDG_CONFIG_HOME = dir;
+    try {
+        delete process.env.BILI_ROLLOUT_EGRESS_PLANE;
+        delete process.env.BILI_ROLLOUT_PLUGIN_ENVELOPE;
+        // #8452 flipped the egress-plane default ON and pluginEnvelope ships
+        // percent 100, so ABSENT env now means ON for BOTH gates (the old
+        // "plane off dominates" premise is gone).
+        assert.equal(envelopeGateOn(SID), true, "both gates absent → both default ON");
+        // the egress plane is the MASTER gate: explicitly off → envelope off.
+        process.env.BILI_ROLLOUT_EGRESS_PLANE = "0";
+        assert.equal(envelopeGateOn(SID), false, "plane explicitly off → envelope off regardless of the feature");
+        process.env.BILI_ROLLOUT_EGRESS_PLANE = "1";
+        // #8279 GA: pluginEnvelope ships percent 100, so "feature off" is now an
+        // EXPLICIT "0" — deleting the env means ON.
+        process.env.BILI_ROLLOUT_PLUGIN_ENVELOPE = "0";
+        assert.equal(envelopeGateOn(SID), false, "plane on, feature off (explicit 0)");
+        process.env.BILI_ROLLOUT_PLUGIN_ENVELOPE = "1";
+        assert.equal(envelopeGateOn(SID), true, "both on");
+    } finally {
+        if (prevXdg === undefined) delete process.env.XDG_CONFIG_HOME; else process.env.XDG_CONFIG_HOME = prevXdg;
+        if (prevPlane === undefined) delete process.env.BILI_ROLLOUT_EGRESS_PLANE; else process.env.BILI_ROLLOUT_EGRESS_PLANE = prevPlane;
+        if (prevEnv === undefined) delete process.env.BILI_ROLLOUT_PLUGIN_ENVELOPE; else process.env.BILI_ROLLOUT_PLUGIN_ENVELOPE = prevEnv;
+        rmSync(dir, { recursive: true, force: true });
+    }
+});
+
+// ---------------------------------------------------------------------------
+// Fold-aware anchor resolution (resolveAnchorIndex, 2026-12-10 fold-retired-anchor fix). When a
+// fold retires the append anchor into a block, the anchor is no longer a live
+// row, but the block's summary carrier (acp_summary_<blockId>) sits at the fold
+// point in the live view. resolveAnchorIndex maps the anchor to that carrier so
+// the append continues from the fold point instead of faulting. checkAppendAnchor
+// is the gate that 400'd; rebuildAppendPrefix shares the same resolveAnchorIndex
+// call. Pinned here: the fold resolution + every safe-degradation path (a
+// corrupt/absent block view, or a block without effectiveMessageIds, degrades to
+// the direct -1 answer → envelope_reanchor — NEVER a false resolution).
+// ---------------------------------------------------------------------------
+
+/** A fake egress store whose op-log view also carries a block snapshot map
+ *  (egressBlockView), so resolveAnchorIndex can resolve a folded anchor. */
+function fakeEgressStoreWithBlocks(
+    view: { msgid: string }[],
+    blocks: Map<string, { effectiveMessageIds?: string[] }>,
+    opts: { blockViewThrows?: boolean } = {},
+): () => void {
+    const fake = {
+        egressStateMaxSeq: (sid: string) => (sid === SID ? view.length : 0),
+        egressStateView: (sid: string) => (sid === SID ? view : []),
+        egressBlockView: (sid: string) => {
+            if (opts.blockViewThrows) throw new Error("corrupt block store");
+            return sid === SID ? blocks : new Map();
+        },
+        closeQuietly: () => undefined,
+    };
+    _setStoreForTest({
+        egressOpLogStore: () => fake,
+        closeQuietly: () => undefined,
+        setSessionCommitListener: (_fn: unknown) => undefined,
+    } as never);
+    return () => _resetStoreForTest();
+}
+
+const appendEnv = (anchorId: string): Envelope => ({
+    cmd: "append",
+    anchorId,
+    ids: ["u-new"],
+    entries: [{ id: "u-new", msg: { role: "user", content: "the next turn" } }],
+});
+
+test("checkAppendAnchor: a folded anchor resolves to its block's summary carrier (fold-aware, no 400)", () => {
+    // The anchor "folded-anchor" is NOT a live row — a fold retired it into
+    // block b1. Block b1's effectiveMessageIds carries it, and the live view
+    // holds b1's summary carrier "acp_summary_b1" at the fold point.
+    // resolveAnchorIndex maps the anchor → the carrier → the append passes.
+    const view = [{ msgid: "egress-system" }, { msgid: "u1" }, { msgid: "acp_summary_b1" }];
+    const blocks = new Map([["b1", { effectiveMessageIds: ["folded-anchor", "u1", "more"] }]]);
+    const restore = fakeEgressStoreWithBlocks(view, blocks);
+    try {
+        checkAppendAnchor(appendEnv("folded-anchor"), SID); // must NOT throw
+    } finally { restore(); }
+});
+
+test("checkAppendAnchor: a genuinely absent anchor (not live, not in any block) still faults envelope_reanchor", () => {
+    // Never recorded / branch divergence — no block carries it → -1 → 400.
+    const view = [{ msgid: "egress-system" }, { msgid: "acp_summary_b1" }];
+    const blocks = new Map([["b1", { effectiveMessageIds: ["some-other-anchor"] }]]);
+    const restore = fakeEgressStoreWithBlocks(view, blocks);
+    try {
+        assert.throws(
+            () => checkAppendAnchor(appendEnv("never-recorded"), SID),
+            (e: unknown) => e instanceof EnvelopeRejectError && e.fault === "envelope_reanchor",
+        );
+    } finally { restore(); _resetStoreForTest(); }
+});
+
+test("checkAppendAnchor: a block WITHOUT effectiveMessageIds degrades to envelope_reanchor (never a false resolution)", () => {
+    // Pre-#7658 block snapshots carry no effectiveMessageIds → the includes()
+    // short-circuits → -1 → the OLD 400. The fix degrades safely (no false
+    // resolution), it does not silently invent a position.
+    const view = [{ msgid: "egress-system" }, { msgid: "acp_summary_b1" }];
+    const blocks = new Map([["b1", {}]]); // no effectiveMessageIds
+    const restore = fakeEgressStoreWithBlocks(view, blocks);
+    try {
+        assert.throws(
+            () => checkAppendAnchor(appendEnv("folded-anchor"), SID),
+            (e: unknown) => e instanceof EnvelopeRejectError && e.fault === "envelope_reanchor",
+        );
+    } finally { restore(); _resetStoreForTest(); }
+});
+
+test("checkAppendAnchor: a corrupt block view (egressBlockView throws) degrades to envelope_reanchor", () => {
+    // resolveAnchorIndex wraps egressBlockView in try/catch → a throwing block
+    // store degrades to the direct -1 answer → 400, never a crash / false hit.
+    const view = [{ msgid: "egress-system" }, { msgid: "acp_summary_b1" }];
+    const restore = fakeEgressStoreWithBlocks(view, new Map(), { blockViewThrows: true });
+    try {
+        assert.throws(
+            () => checkAppendAnchor(appendEnv("folded-anchor"), SID),
+            (e: unknown) => e instanceof EnvelopeRejectError && e.fault === "envelope_reanchor",
+        );
+    } finally { restore(); _resetStoreForTest(); }
+});
+
+test("checkAppendAnchor: a LIVE anchor wins over the block view (live row preferred, fold resolution not consulted)", () => {
+    // The anchor IS a live row (not folded) → resolveAnchorIndex returns the
+    // live index immediately; the block view is never consulted (a stale block
+    // that also carries the id must not redirect a live anchor).
+    const view = [{ msgid: "egress-system" }, { msgid: "live-anchor" }, { msgid: "acp_summary_b1" }];
+    const blocks = new Map([["b1", { effectiveMessageIds: ["live-anchor"] }]]);
+    const restore = fakeEgressStoreWithBlocks(view, blocks);
+    try {
+        checkAppendAnchor(appendEnv("live-anchor"), SID); // passes on the live row
+    } finally { restore(); }
+});
+
+test("minimal append evidence is local to one synchronous splice, session, store and anchor", async () => {
+    const rows = ["a", "a", "b"].map((msgid, i) => ({
+        msgid,
+        bytes: JSON.stringify({ id: "p" + i, role: "user", contentType: "text", text: "PRIVATE_" + i, wireIndex: i < 2 ? 0 : 1 }),
+    }));
+    const env: Envelope = { cmd: "append", anchorId: "a", ids: ["new"], entries: [entry("new", "user", "ok")] };
+    const fault = (e: unknown) => e instanceof EnvelopeRejectError && e.fault === "envelope_reanchor";
+    let restore = fakeEgressStore(3, rows);
+    try {
+        const { prefix, snapshot } = rebuildAppendPrefix(SID, "a");
+        assert.deepEqual(prefix.map((m) => m.id), ["p0", "p1"]);
+        assert.doesNotMatch(JSON.stringify(snapshot), /PRIVATE/);
+        checkAppendAnchor(env, SID, snapshot);
+        checkAppendReplay(env, SID, snapshot);
+        // Replay uses all live ids, including those after the anchor.
+        assert.throws(() => checkAppendReplay({ ...env, ids: ["b"] }, SID, snapshot), fault);
+        assert.throws(() => checkAppendAnchor(env, "different", snapshot), fault);
+        assert.throws(() => checkAppendReplay(env, "different", snapshot), fault);
+        assert.throws(() => checkAppendAnchor({ ...env, anchorId: "b" }, SID, snapshot), fault);
+        await Promise.resolve();
+        assert.throws(() => checkAppendAnchor(env, SID, snapshot), fault);
+        assert.throws(() => checkAppendReplay(env, SID, snapshot), fault);
+        const fresh = rebuildAppendPrefix(SID, "a").snapshot;
+        checkAppendAnchor(env, SID, fresh);
+        restore();
+        restore = fakeEgressStore(3, rows);
+        assert.throws(() => checkAppendAnchor(env, SID, fresh), fault);
+        assert.throws(() => checkAppendReplay(env, SID, fresh), fault);
+    } finally { restore(); }
+});
+
+test("envelope block containers must be safe to iterate before canonical conversion", () => {
+    const raw = (msg: Record<string, unknown>) => ({ v: 1, cmd: "create", entries: [{ id: "host", msg }] });
+    const fault = (e: unknown) => e instanceof EnvelopeRejectError &&
+        e.fault === "envelope_malformed" && !e.message.includes("PRIVATE_BLOCK");
+    const block = { type: "text", text: "PRIVATE_BLOCK" };
+    // The OpenAI converter also supports individual strings in arrays.
+    const chat = ["hello", block];
+    assert.deepEqual(parseEnvelopeForLane(raw({ role: "user", content: chat }), "openai", SID).entries[0].msg.content, chat);
+    const google = (parts: unknown) => parseEnvelopeForLane(raw({ role: "model", parts }), "google", SID);
+    const signed = [{ thought: true, text: "PRIVATE_BLOCK", thoughtSignature: "opaque_sig" }];
+    assert.deepEqual(google(signed).entries[0].msg.parts, signed);
+    for (const invalid of [[null], [["PRIVATE_BLOCK"]], [42]]) assert.throws(() => google(invalid), fault, "google");
+    for (const lane of ["anthropic", "responses"] as const) {
+        const parse = (content: unknown) => parseEnvelopeForLane(raw({ role: "user", content }), lane, SID);
+        const invalid = [block, [null], ["PRIVATE_BLOCK"], [[block]], [42]];
+        if (lane === "anthropic") assert.throws(() => parse(null), fault, lane);
+        else assert.equal(parse(null).entries[0].msg.content, null);
+        for (const value of invalid) assert.throws(() => parse(value), fault, lane);
+        for (const value of ["hello", [block], [{ type: "opaque", opaque: { untouched: true } }]]) {
+            assert.deepEqual(parse(value).entries[0].msg.content, value);
+        }
+    }
+});

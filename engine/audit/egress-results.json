@@ -1,0 +1,80 @@
+{
+  "pin": {
+    "counts": {
+      "tests": 250,
+      "suites": 0,
+      "pass": 232,
+      "fail": 16,
+      "cancelled": 0,
+      "skipped": 2,
+      "todo": 0,
+      "duration_ms": 49298.3451
+    },
+    "failures": [
+      "#7658 T11: the fork route must not leak a raw corruption error as FORK_FAILED (review fix)",
+      "#7658 T1: fork-to-now — egress-on parent, child flow is the verbatim whole-table copy",
+      "#7658 T2: mid-history fork — child's first turn converges one D-run, rid never re-issues",
+      "#7658 T3: cold parent — restart, snapshot via reconstruction, fork still 201",
+      "#7658 T4: capped egress-on parent — snapshot and fork serve from the op log",
+      "#7658 T5: fork-then-compress — the child's client-side fold books correctly in its own flow",
+      "#7658 T6: real client adoption — tryForkAdoption (the #2399 client half) end to end",
+      "#7658 T7: compression blocks fork, and both sides keep folding independently",
+      "#7658 T8: fork-after-fork — the grandchild inherits the whole chain",
+      "#7658 T9: the egress BLOCK LEDGER is written on the egress record path (the #7577 second leg)",
+      "#8453: an egress-only session exports its conversation from the op log (not header-only)",
+      "C3 a pinned session on a damaged log fails with 500 on every wire — the client bytes are never forwarded",
+      "T10 kstate retirement: the cold egress-on load rebuilds blocks/refs/tsStamps from the op log (PR-B)",
+      "egress flow: a fold carries its EXACT flow-space coordinates through the real pipeline — renumbered citation numbering, kernel-attested fold bounds, and the rollback re-ingest (#7439)",
+      "pinned lane: bootstrap, steady serve, unpinned control, hard-fail (#7439-5)",
+      "switch + fold across three wires: exact live sets, folds before AND after switches, DB tables exactly right (#7684 items 6-8)"
+    ]
+  },
+  "fork": {
+    "counts": {
+      "tests": 274,
+      "suites": 0,
+      "pass": 256,
+      "fail": 16,
+      "cancelled": 0,
+      "skipped": 2,
+      "todo": 0,
+      "duration_ms": 52050.1668
+    },
+    "failures": [
+      "#7658 T11: the fork route must not leak a raw corruption error as FORK_FAILED (review fix)",
+      "#7658 T1: fork-to-now — egress-on parent, child flow is the verbatim whole-table copy",
+      "#7658 T2: mid-history fork — child's first turn converges one D-run, rid never re-issues",
+      "#7658 T3: cold parent — restart, snapshot via reconstruction, fork still 201",
+      "#7658 T4: capped egress-on parent — snapshot and fork serve from the op log",
+      "#7658 T5: fork-then-compress — the child's client-side fold books correctly in its own flow",
+      "#7658 T6: real client adoption — tryForkAdoption (the #2399 client half) end to end",
+      "#7658 T7: compression blocks fork, and both sides keep folding independently",
+      "#7658 T8: fork-after-fork — the grandchild inherits the whole chain",
+      "#7658 T9: the egress BLOCK LEDGER is written on the egress record path (the #7577 second leg)",
+      "#8453: an egress-only session exports its conversation from the op log (not header-only)",
+      "C3 a pinned session on a damaged log fails with 500 on every wire — the client bytes are never forwarded",
+      "T10 kstate retirement: the cold egress-on load rebuilds blocks/refs/tsStamps from the op log (PR-B)",
+      "egress flow: a fold carries its EXACT flow-space coordinates through the real pipeline — renumbered citation numbering, kernel-attested fold bounds, and the rollback re-ingest (#7439)",
+      "pinned lane: bootstrap, steady serve, unpinned control, hard-fail (#7439-5)",
+      "switch + fold across three wires: exact live sets, folds before AND after switches, DB tables exactly right (#7684 items 6-8)"
+    ]
+  },
+  "strictFixture": {
+    "base": "1da8b978a",
+    "counts": {
+      "tests": 285,
+      "suites": 0,
+      "pass": 283,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2,
+      "todo": 0,
+      "duration_ms": 67318.7557
+    },
+    "failures": [],
+    "skips": [
+      "egress plane bench: growing pinned session stays within 20% of baseline (#7474) (0.8902ms) # gated off (ACP_TEST_EG_BENCH=1)",
+      "egress restart-survival e2e (real model): fold lands after window-shrink, survives kill/restart (37.1518ms) # model http://127.0.0.1:8499 unreachable — e2e needs a live model"
+    ]
+  }
+}

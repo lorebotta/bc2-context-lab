@@ -1,0 +1,51 @@
+{
+  "before": 79,
+  "after": 81,
+  "added": [
+    "NOTICE",
+    "THIRD_PARTY_NOTICES"
+  ],
+  "removed": [],
+  "intermediateAdded": [
+    "NOTICE",
+    "audit/README.md",
+    "audit/third-party/exif-parser.LICENSE",
+    "audit/third-party/seq-queue.LICENSE",
+    "kernel/LICENSE",
+    "kernel/README.md",
+    "pi-subagents/LICENSE",
+    "pi-subagents/README.md"
+  ],
+  "distChanged": false,
+  "distEntries": 53,
+  "entries": [
+    "dist/agent/billion-context.js",
+    "dist/agent/dsh-compaction-gate.js",
+    "dist/agent/dsh-native-client.js",
+    "dist/agent/dsh-native.js",
+    "dist/agent/envelope-client.js",
+    "dist/agent/opencode-native.js",
+    "dist/index.js",
+    "dsh.bundle.patch.yml",
+    "package.json"
+  ],
+  "entriesMissing": [],
+  "privateFiles": [],
+  "notices": [
+    {
+      "path": "LICENSE",
+      "lfBytes": 2652,
+      "sha256": "f27574cd3f4b0b4877da2869953945d66d76a665e7ebb9320a5e87aa76f7ab58"
+    },
+    {
+      "path": "NOTICE",
+      "lfBytes": 1033,
+      "sha256": "847b62b6bd73a98d4b217b53d90866d2f7e2c78f064c0e3776b515ce608f8160"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES",
+      "lfBytes": 6060,
+      "sha256": "b7e62ffd0014f40e37bde912511c6e7cd85422cb3100d15ee13a4efba0689418"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1138" viewBox="0 0 1400 1138">
+  <style>
+    text { font-family: sans-serif; }
+    .tt { font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #475569; }
+    .h  { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .b  { font-size: 11.5px; fill: #1e293b; }
+    .s  { font-size: 10.5px; fill: #475569; }
+    .chip { font-size: 10.5px; fill: #334155; }
+    .warn { font-size: 11.5px; fill: #7f1d1d; font-weight: 700; }
+    .warnb { font-size: 10.5px; fill: #991b1b; }
+    .ok { font-size: 11px; fill: #166534; }
+  </style>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="arra" markerWidth="10" markerHeight="8" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1400" height="1138" fill="#ffffff"/>
+  <text x="30" y="40" class="tt">Module · Unified storage (src/persist.ts + src/storage/)</text>
+  <text x="30" y="62" class="sub">One SQLite file, one WAL writer — the row-level source of truth; kstate JSON is the parallel second source (pain point 1)</text>
+
+  <!-- writers -->
+  <text x="30" y="100" class="h">Write side (who writes)</text>
+  <rect x="30" y="112" width="300" height="76" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="46" y="136" class="b">src/storage/ingest.ts — unified-view batch writes</text>
+  <text x="46" y="154" class="s">stable seq · hash ids via identityOfStoredContent</text>
+  <text x="46" y="170" class="s">boundary frame boundaryMsgId lands with the batch</text>
+
+  <rect x="30" y="200" width="300" height="66" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="46" y="224" class="b">src/persist.ts — session persistence (StateStore)</text>
+  <text x="46" y="242" class="s">session file save/load · EPERM alert layer persist-eperm</text>
+
+  <rect x="30" y="278" width="300" height="66" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="46" y="302" class="b">kernel/ — compression-state writes</text>
+  <text x="46" y="320" class="s">blocks / refs / dead_refs / checkpoints</text>
+  <text x="46" y="336" class="s">kernel StateStore interface · host implementation</text>
+
+  <rect x="30" y="356" width="300" height="66" rx="8" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="46" y="380" class="warn">kstate JSON — parallel hydration state</text>
+  <text x="46" y="398" class="warnb">mergeState() serializes surviving state fields</text>
+  <text x="46" y="414" class="warnb">reads and writes both JSON and tables</text>
+
+  <!-- DB band -->
+  <rect x="430" y="112" width="480" height="378" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="450" y="140" class="h">Unified SQLite · schema v11 (#5539 FK sub-index)</text>
+  <g>
+    <rect x="450" y="156" width="130" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="515" y="175" class="chip" text-anchor="middle">sessions</text>
+    <rect x="590" y="156" width="130" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="655" y="175" class="chip" text-anchor="middle">content</text>
+    <rect x="730" y="156" width="160" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="810" y="175" class="chip" text-anchor="middle">messages (msgId = canonical id)</text>
+    <rect x="450" y="192" width="130" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="515" y="211" class="chip" text-anchor="middle">blocks</text>
+    <rect x="590" y="192" width="130" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="655" y="211" class="chip" text-anchor="middle">dead_refs</text>
+    <rect x="730" y="192" width="160" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="810" y="211" class="chip" text-anchor="middle">refs</text>
+    <rect x="450" y="228" width="130" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="515" y="247" class="chip" text-anchor="middle">checkpoints</text>
+    <rect x="590" y="228" width="130" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="655" y="247" class="chip" text-anchor="middle">ccr_entries</text>
+    <rect x="730" y="228" width="160" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="810" y="247" class="chip" text-anchor="middle">kv_store</text>
+    <rect x="450" y="264" width="130" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="515" y="283" class="chip" text-anchor="middle">message_media</text>
+    <rect x="590" y="264" width="130" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="655" y="283" class="chip" text-anchor="middle">conversations</text>
+    <rect x="730" y="264" width="160" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/><text x="810" y="283" class="chip" text-anchor="middle">session_ext</text>
+  </g>
+  <rect x="450" y="308" width="210" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="555" y="327" class="chip" text-anchor="middle">egress_flow (op log, clocks, BC2 spans)</text><rect x="670" y="308" width="180" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="760" y="327" class="chip" text-anchor="middle">egress_state (bounded read replica)</text><rect x="450" y="344" width="180" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="540" y="363" class="chip" text-anchor="middle">egress_block_flow (#7581)</text><rect x="640" y="344" width="180" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="730" y="363" class="chip" text-anchor="middle">egress_block_state (#7581)</text><rect x="830" y="344" width="160" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-dasharray="4 3"/><text x="910" y="363" class="chip" text-anchor="middle">l1_world (placeholder, retiring)</text>
+  <text x="450" y="464" class="s">egress-on · op log owns session identity and authority (KDD #24)</text>
+  <rect x="450" y="376" width="440" height="20" rx="5" fill="#fff" stroke="#6366f1" stroke-dasharray="5 4"/>
+  <text x="670" y="390" class="chip" text-anchor="middle">PF (#5855 pending) · pf_rows / pf_log / pf_ckpt / render face</text>
+  <text x="450" y="408" class="s">single file, single WAL writer · migrations = versioned DDL (CREATE IF NOT EXISTS, additive)</text>
+  <text x="450" y="426" class="s">optional AES-256-GCM (#708) + zstd (#1080) · MySQL test mirror</text>
+  <text x="450" y="444" class="s">checkpoint signatures + S4 row checksums · trust the chain</text>
+
+  <!-- readers -->
+  <text x="1030" y="100" class="h">Read side (who reads)</text>
+  <rect x="1030" y="112" width="340" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="1046" y="136" class="b">Hydration — src/state-hydration.ts mergeState()</text>
+  <text x="1046" y="154" class="s">single source for surviving fields (tables + kstate assembled)</text>
+
+  <rect x="1030" y="184" width="340" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="1046" y="208" class="b">Egress — fold-reconcile / snapshot-render (#3756)</text>
+  <text x="1046" y="226" class="s">check coverage · desync restores legacy for the whole turn</text>
+
+  <rect x="1030" y="256" width="340" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="1046" y="280" class="b">Billing &amp; cache ledger — cache-ledger / billing</text>
+  <text x="1046" y="298" class="s">per-round token/USD accounting · CCR content retrieval store.ts</text>
+
+  <rect x="1030" y="328" width="340" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="1046" y="352" class="b">Display &amp; export — sessions-data / acp_status / export</text>
+  <text x="1046" y="370" class="s">session tree · status · session export (#155)</text>
+
+  <rect x="1030" y="400" width="340" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="1046" y="424" class="b">Maintenance — state-gc / storage-maintenance / orphan-gc</text>
+  <text x="1046" y="442" class="s">orphan GC · opt-in sessions.gc.* · dead-ref reclaim</text>
+
+  <!-- bottom invariants -->
+  <rect x="30" y="510" width="1340" height="118" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="50" y="538" class="h">Hard invariants (read AGENTS.md before touching this)</text>
+  <text x="50" y="564" class="b">· message ids are never reused (kernel contract): messages.msgId is the bili/kernel canonical id — the host msgid still has no landing spot (pain point 2; #5842 only covers in-flight)</text>
+  <text x="50" y="588" class="b">· stable absolute seq (#421 fix): row order is the primary identity carrier; folding = an inactive mark, never a physical delete (GC purges by cover-block lifecycle)</text>
+  <text x="50" y="612" class="b">· upgrades are purely additive: schema version only moves forward, old DBs land via CREATE IF NOT EXISTS — any breaking migration needs a rollback drill first (T1 discipline)</text>
+
+  <!-- arrows -->
+  <g stroke="#334155" fill="none" stroke-width="1.6">
+    <path d="M330,150 H430" marker-end="url(#ar)"/>
+    <path d="M330,233 H430" marker-end="url(#ar)"/>
+    <path d="M330,311 H430" marker-end="url(#ar)"/>
+    <path d="M910,242 H1000"/>
+    <path d="M1030,142 H1000"/>
+    <path d="M1000,142 V430"/>
+    <path d="M1000,142 H1030" marker-end="url(#ar)"/>
+    <path d="M1000,214 H1030" marker-end="url(#ar)"/>
+    <path d="M1000,286 H1030" marker-end="url(#ar)"/>
+    <path d="M1000,358 H1030" marker-end="url(#ar)"/>
+    <path d="M1000,430 H1030" marker-end="url(#ar)"/>
+  </g>
+  <g stroke="#b91c1c" fill="none" stroke-width="1.4" stroke-dasharray="5 4">
+    <path d="M330,389 H430" marker-end="url(#arra)"/>
+  </g>
+  <text x="352" y="380" class="warnb">dual channel</text>
+
+  <text x="30" y="678" class="s">Replay-local rid positions · presence + producer tuples · src/storage/schema.ts (DDL) · src/storage/store.ts (row read/write) · src/storage/ingest.ts (batch entry) · src/persist.ts (StateStore wrapper) · src/state-hydration.ts (field list)</text>
+  <text x="30" y="702" class="s">v1 files · authenticate encrypted body → verify mode → bound warm output and zstd window → validate UTF-8 → parse session</text>
+  <text x="30" y="730" class="s">Optional BC2 · host grant → RAM or verified private WAL (backup ↔ host manifest) → check event / chunk / FTS5 / audit → revision / confirmed v2 purge → BM25 + spans + v3 LRU/ANN/RRF → typos / elisions → groups → rerank → page / bookmark / pack → verify sources after metering</text>
+  <text x="30" y="756" class="s">Optional BC2 repository · host grant + commit + overlay → authorized local files → trusted TS syntax parser → catalog + syntax edges → verify file → byte pages</text>
+<text x="30" y="782" class="s">BC2 measured preflight · verify both cursors + block hashes → one transaction (flow + blocks + F events, check row counts) → acknowledge or stop before dispatch</text>
+  <text x="30" y="808" class="s">BC2 v4/v5 · seal + originals → optional job lease → worker → validate → revision + lease + DAG commit → T1/T2 + bookmarks → optional metered JSON → purge parents first</text>
+  <text x="30" y="834" class="s">Optional BC2 claims · verify full events → host labels bound to hashes → group by source, meaning and period → preserve conflicts and bookmarks → meter → compare budget before and after rereading sources</text>
+  <text x="30" y="860" class="s">Optional BC2 history · authorized host ledger → knownAt prefix → verify events → transitions and withdrawals → asOf interval and conflicts → meter and recheck</text>
+  <text x="30" y="886" class="s">Optional BC2 v6 · verify full ledger → compare host seal → append annotations atomically → backup and restore → check seal and originals on recall → purge dependent catalog</text>
+  <text x="30" y="912" class="s">Optional BC2 procedures · host checkout and environment → workflow → optional full output and result line → passing test → expiry and budget → recheck originals → data and bookmarks only</text>
+  <text x="30" y="938" class="s">Optional BC2 project memory · host manifest and worktree → branch, commit and overlay → digest and size check → verify originals → decisions, constraints, tasks and TODOs → meter and recheck</text>
+  <text x="30" y="964" class="s">Optional BC2 query plan · one literal or up to three list items → deduplicate → share 20 matches round-robin → verify byte spans → meter and reread sources</text>
+  <text x="30" y="990" class="s">Optional BC2 counts · active events → reserve both reads → split into up to four disjoint leaves → count events → meter coverage → reread matches and non-matches</text>
+  <text x="30" y="1016" class="s">Optional BC2 lessons · failing output and test → hypothesis → passing output and same test → check scope, expiry and regression → meter → reread five sources</text>
+  <text x="30" y="1042" class="s">BC2 local reads · optional bounded literal cache or SQLite → verify hits and joins → recheck grants and revision even on misses or missing pages</text>
+  <text x="30" y="1068" class="s">Optional BC2 symbol terms · check file list → rank names and filenames → keep up to 20 declarations → verify file hashes → recheck grants and snapshot even on a miss</text>
+  <text x="30" y="1094" class="s">BC2 cold load · read message and block cursors together → bind to resident session → check both on first commit → refuse stale writes before dispatch</text>
+  <text x="30" y="1120" class="s">BC2 pending folds · pin until commit  |  explicit recovery → check idle receipt + replay limits + refs → retain old instance locally → install verified view</text>
+</svg>

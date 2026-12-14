@@ -1,0 +1,2653 @@
+{
+  "source": "2cb48e1d6c9475edc8d1fe332e903c351c211d65ecd060cfb800d26b8c6cb52e",
+  "build": {
+    "commit": "fd04b384-dirty",
+    "channel": "dev",
+    "builtAt": "2026-12-13T20:33:18.430Z",
+    "source": {
+      "kind": "git",
+      "ref": "2026-12-13_bc2"
+    }
+  },
+  "entry": "0e4e3dac74643d27b299cc2695b8ec6b0ec69317273eabfe769587b5dc42bc4f",
+  "node": "v26.13.1",
+  "cpu": "AMD Ryzen 7 PRO 4750G with Radeon Graphics",
+  "platform": "win32",
+  "arch": "x64",
+  "model": "bc2-test",
+  "prices": {
+    "version": "probe",
+    "input": 1,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25,
+    "output": 4
+  },
+  "lanes": [
+    "proxy/openai",
+    "proxy/responses",
+    "proxy/anthropic",
+    "proxy/google",
+    "plugin/openai",
+    "plugin/responses",
+    "plugin/anthropic",
+    "plugin/google"
+  ],
+  "columns": [
+    "wallUs",
+    "answerSeenUs",
+    "cpuUs",
+    "rssBytes"
+  ],
+  "pairs": [
+    {
+      "first": "off",
+      "off": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            182707,
+            182576,
+            296000,
+            118968320
+          ],
+          [
+            38827,
+            38763,
+            47000,
+            126193664
+          ],
+          [
+            43946,
+            43902,
+            32000,
+            123752448
+          ],
+          [
+            34154,
+            34112,
+            62000,
+            127533056
+          ],
+          [
+            35418,
+            35362,
+            31000,
+            129585152
+          ],
+          [
+            26316,
+            26275,
+            31000,
+            130732032
+          ],
+          [
+            34100,
+            34052,
+            31000,
+            133439488
+          ],
+          [
+            27837,
+            27797,
+            48000,
+            137986048
+          ],
+          [
+            29350,
+            29311,
+            63000,
+            140288000
+          ],
+          [
+            26990,
+            26947,
+            15000,
+            140718080
+          ],
+          [
+            25982,
+            25939,
+            31000,
+            141180928
+          ],
+          [
+            20511,
+            20481,
+            16000,
+            141418496
+          ],
+          [
+            27563,
+            27535,
+            47000,
+            141918208
+          ],
+          [
+            28150,
+            28120,
+            47000,
+            142348288
+          ],
+          [
+            33420,
+            33391,
+            31000,
+            142802944
+          ],
+          [
+            20904,
+            20876,
+            16000,
+            143261696
+          ]
+        ]
+      },
+      "on": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            177377,
+            177242,
+            172000,
+            118853632
+          ],
+          [
+            38344,
+            38285,
+            32000,
+            125734912
+          ],
+          [
+            42027,
+            41983,
+            46000,
+            124178432
+          ],
+          [
+            45582,
+            45535,
+            47000,
+            128065536
+          ],
+          [
+            39136,
+            39076,
+            47000,
+            129134592
+          ],
+          [
+            26156,
+            26113,
+            31000,
+            129978368
+          ],
+          [
+            36447,
+            36388,
+            63000,
+            133881856
+          ],
+          [
+            26270,
+            26226,
+            15000,
+            139177984
+          ],
+          [
+            36283,
+            36234,
+            79000,
+            140718080
+          ],
+          [
+            20045,
+            20003,
+            15000,
+            141299712
+          ],
+          [
+            23091,
+            23052,
+            15000,
+            141721600
+          ],
+          [
+            23959,
+            23926,
+            32000,
+            142106624
+          ],
+          [
+            25605,
+            25573,
+            31000,
+            143032320
+          ],
+          [
+            28607,
+            28578,
+            31000,
+            143216640
+          ],
+          [
+            21529,
+            21499,
+            47000,
+            143446016
+          ],
+          [
+            17457,
+            17428,
+            16000,
+            143933440
+          ]
+        ],
+        "metrics": {
+          "firstTextSamples": 16,
+          "firstTextMicros": 158006,
+          "firstTextMaxMicros": 24996,
+          "attempts": 16,
+          "first": 8,
+          "credentialChanged": 0,
+          "toolsChanged": 0,
+          "systemChanged": 0,
+          "envelopeChanged": 0,
+          "historyChanged": 0,
+          "identical": 0,
+          "append": 8,
+          "unsupported": 0,
+          "receipts": 16,
+          "inputTokens": 128000,
+          "readReports": 16,
+          "readHits": 8,
+          "inputWithReadReport": 128000,
+          "readTokens": 40000,
+          "writeReports": 4,
+          "writeTokens": 0,
+          "stableReadReports": 8,
+          "stableReadHits": 8
+        },
+        "cost": {
+          "version": "probe",
+          "receipts": 16,
+          "inputTokens": 128000,
+          "outputTokens": 32,
+          "input": "0.088",
+          "cacheRead": "0.004",
+          "cacheWrite": "0",
+          "output": "0.000128",
+          "total": "0.092128"
+        }
+      }
+    },
+    {
+      "first": "on",
+      "on": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            181223,
+            181090,
+            250000,
+            118460416
+          ],
+          [
+            36758,
+            36706,
+            16000,
+            126214144
+          ],
+          [
+            40085,
+            40038,
+            78000,
+            123932672
+          ],
+          [
+            33219,
+            33173,
+            16000,
+            127860736
+          ],
+          [
+            35653,
+            35590,
+            30000,
+            129482752
+          ],
+          [
+            25251,
+            25209,
+            15000,
+            130625536
+          ],
+          [
+            30185,
+            30140,
+            31000,
+            134184960
+          ],
+          [
+            28608,
+            28567,
+            32000,
+            139153408
+          ],
+          [
+            36264,
+            36155,
+            16000,
+            140754944
+          ],
+          [
+            50451,
+            50392,
+            47000,
+            141082624
+          ],
+          [
+            44916,
+            44846,
+            46000,
+            141479936
+          ],
+          [
+            29935,
+            29824,
+            32000,
+            141922304
+          ],
+          [
+            26392,
+            26357,
+            15000,
+            142778368
+          ],
+          [
+            29072,
+            29044,
+            48000,
+            143589376
+          ],
+          [
+            26980,
+            26949,
+            30000,
+            143872000
+          ],
+          [
+            21294,
+            21264,
+            16000,
+            144105472
+          ]
+        ],
+        "metrics": {
+          "firstTextSamples": 16,
+          "firstTextMicros": 134430,
+          "firstTextMaxMicros": 20804,
+          "attempts": 16,
+          "first": 8,
+          "credentialChanged": 0,
+          "toolsChanged": 0,
+          "systemChanged": 0,
+          "envelopeChanged": 0,
+          "historyChanged": 0,
+          "identical": 0,
+          "append": 8,
+          "unsupported": 0,
+          "receipts": 16,
+          "inputTokens": 128000,
+          "readReports": 16,
+          "readHits": 8,
+          "inputWithReadReport": 128000,
+          "readTokens": 40000,
+          "writeReports": 4,
+          "writeTokens": 0,
+          "stableReadReports": 8,
+          "stableReadHits": 8
+        },
+        "cost": {
+          "version": "probe",
+          "receipts": 16,
+          "inputTokens": 128000,
+          "outputTokens": 32,
+          "input": "0.088",
+          "cacheRead": "0.004",
+          "cacheWrite": "0",
+          "output": "0.000128",
+          "total": "0.092128"
+        }
+      },
+      "off": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            193266,
+            193107,
+            203000,
+            118448128
+          ],
+          [
+            41131,
+            41045,
+            31000,
+            125886464
+          ],
+          [
+            42378,
+            42329,
+            64000,
+            123207680
+          ],
+          [
+            42270,
+            42226,
+            31000,
+            127930368
+          ],
+          [
+            35687,
+            35625,
+            31000,
+            129916928
+          ],
+          [
+            33263,
+            33218,
+            31000,
+            130207744
+          ],
+          [
+            35760,
+            35718,
+            46000,
+            133275648
+          ],
+          [
+            30891,
+            30851,
+            32000,
+            138317824
+          ],
+          [
+            37104,
+            37066,
+            47000,
+            140394496
+          ],
+          [
+            25878,
+            25835,
+            47000,
+            140779520
+          ],
+          [
+            36363,
+            36322,
+            31000,
+            141176832
+          ],
+          [
+            25891,
+            25856,
+            31000,
+            141422592
+          ],
+          [
+            38538,
+            38500,
+            16000,
+            142340096
+          ],
+          [
+            22806,
+            22775,
+            32000,
+            142270464
+          ],
+          [
+            33307,
+            33276,
+            15000,
+            142696448
+          ],
+          [
+            21537,
+            21507,
+            0,
+            143093760
+          ]
+        ]
+      }
+    },
+    {
+      "first": "off",
+      "off": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            180587,
+            180453,
+            202000,
+            118247424
+          ],
+          [
+            33403,
+            33348,
+            47000,
+            126029824
+          ],
+          [
+            41248,
+            41197,
+            47000,
+            123277312
+          ],
+          [
+            31978,
+            31934,
+            32000,
+            126971904
+          ],
+          [
+            32331,
+            32258,
+            31000,
+            128958464
+          ],
+          [
+            29416,
+            29375,
+            31000,
+            129732608
+          ],
+          [
+            34853,
+            34785,
+            31000,
+            132841472
+          ],
+          [
+            27889,
+            27850,
+            47000,
+            137285632
+          ],
+          [
+            34268,
+            34207,
+            31000,
+            140238848
+          ],
+          [
+            27091,
+            27045,
+            32000,
+            140595200
+          ],
+          [
+            24286,
+            24223,
+            15000,
+            140910592
+          ],
+          [
+            23695,
+            23666,
+            31000,
+            141271040
+          ],
+          [
+            24544,
+            24514,
+            16000,
+            141926400
+          ],
+          [
+            30323,
+            30280,
+            16000,
+            142213120
+          ],
+          [
+            27019,
+            26990,
+            15000,
+            142602240
+          ],
+          [
+            19728,
+            19697,
+            16000,
+            142913536
+          ]
+        ]
+      },
+      "on": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            176786,
+            176656,
+            234000,
+            118706176
+          ],
+          [
+            39287,
+            39235,
+            62000,
+            126484480
+          ],
+          [
+            38241,
+            38198,
+            63000,
+            124035072
+          ],
+          [
+            27086,
+            27045,
+            15000,
+            128040960
+          ],
+          [
+            34364,
+            34306,
+            47000,
+            129024000
+          ],
+          [
+            34536,
+            34495,
+            47000,
+            129724416
+          ],
+          [
+            29504,
+            29446,
+            32000,
+            133701632
+          ],
+          [
+            25170,
+            25130,
+            0,
+            138510336
+          ],
+          [
+            36995,
+            36954,
+            31000,
+            140656640
+          ],
+          [
+            25969,
+            25915,
+            0,
+            140980224
+          ],
+          [
+            30644,
+            30596,
+            31000,
+            141373440
+          ],
+          [
+            36878,
+            36845,
+            31000,
+            141602816
+          ],
+          [
+            27286,
+            27256,
+            16000,
+            142598144
+          ],
+          [
+            27769,
+            27740,
+            15000,
+            142921728
+          ],
+          [
+            21377,
+            21348,
+            16000,
+            143192064
+          ],
+          [
+            19729,
+            19699,
+            31000,
+            143532032
+          ]
+        ],
+        "metrics": {
+          "firstTextSamples": 16,
+          "firstTextMicros": 150709,
+          "firstTextMaxMicros": 19850,
+          "attempts": 16,
+          "first": 8,
+          "credentialChanged": 0,
+          "toolsChanged": 0,
+          "systemChanged": 0,
+          "envelopeChanged": 0,
+          "historyChanged": 0,
+          "identical": 0,
+          "append": 8,
+          "unsupported": 0,
+          "receipts": 16,
+          "inputTokens": 128000,
+          "readReports": 16,
+          "readHits": 8,
+          "inputWithReadReport": 128000,
+          "readTokens": 40000,
+          "writeReports": 4,
+          "writeTokens": 0,
+          "stableReadReports": 8,
+          "stableReadHits": 8
+        },
+        "cost": {
+          "version": "probe",
+          "receipts": 16,
+          "inputTokens": 128000,
+          "outputTokens": 32,
+          "input": "0.088",
+          "cacheRead": "0.004",
+          "cacheWrite": "0",
+          "output": "0.000128",
+          "total": "0.092128"
+        }
+      }
+    },
+    {
+      "first": "on",
+      "on": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            179694,
+            179545,
+            250000,
+            118579200
+          ],
+          [
+            33473,
+            33356,
+            63000,
+            126574592
+          ],
+          [
+            37975,
+            37933,
+            46000,
+            123551744
+          ],
+          [
+            26527,
+            26485,
+            31000,
+            127856640
+          ],
+          [
+            36683,
+            36626,
+            16000,
+            129794048
+          ],
+          [
+            26206,
+            26165,
+            47000,
+            129765376
+          ],
+          [
+            28987,
+            28938,
+            47000,
+            134131712
+          ],
+          [
+            33838,
+            33800,
+            31000,
+            139280384
+          ],
+          [
+            29560,
+            29522,
+            31000,
+            141463552
+          ],
+          [
+            32721,
+            32679,
+            31000,
+            141729792
+          ],
+          [
+            37980,
+            37919,
+            0,
+            142098432
+          ],
+          [
+            30302,
+            30271,
+            16000,
+            142225408
+          ],
+          [
+            27936,
+            27905,
+            31000,
+            143216640
+          ],
+          [
+            26956,
+            26921,
+            48000,
+            143638528
+          ],
+          [
+            27873,
+            27844,
+            31000,
+            143949824
+          ],
+          [
+            18900,
+            18871,
+            31000,
+            144203776
+          ]
+        ],
+        "metrics": {
+          "firstTextSamples": 16,
+          "firstTextMicros": 153353,
+          "firstTextMaxMicros": 19727,
+          "attempts": 16,
+          "first": 8,
+          "credentialChanged": 0,
+          "toolsChanged": 0,
+          "systemChanged": 0,
+          "envelopeChanged": 0,
+          "historyChanged": 0,
+          "identical": 0,
+          "append": 8,
+          "unsupported": 0,
+          "receipts": 16,
+          "inputTokens": 128000,
+          "readReports": 16,
+          "readHits": 8,
+          "inputWithReadReport": 128000,
+          "readTokens": 40000,
+          "writeReports": 4,
+          "writeTokens": 0,
+          "stableReadReports": 8,
+          "stableReadHits": 8
+        },
+        "cost": {
+          "version": "probe",
+          "receipts": 16,
+          "inputTokens": 128000,
+          "outputTokens": 32,
+          "input": "0.088",
+          "cacheRead": "0.004",
+          "cacheWrite": "0",
+          "output": "0.000128",
+          "total": "0.092128"
+        }
+      },
+      "off": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            178529,
+            178395,
+            109000,
+            118222848
+          ],
+          [
+            32136,
+            32082,
+            46000,
+            126095360
+          ],
+          [
+            38057,
+            38014,
+            32000,
+            123211776
+          ],
+          [
+            27953,
+            27902,
+            15000,
+            126922752
+          ],
+          [
+            34838,
+            34769,
+            62000,
+            128897024
+          ],
+          [
+            28057,
+            28015,
+            16000,
+            130207744
+          ],
+          [
+            26483,
+            26441,
+            47000,
+            133087232
+          ],
+          [
+            29524,
+            29481,
+            62000,
+            137609216
+          ],
+          [
+            36720,
+            36674,
+            31000,
+            140029952
+          ],
+          [
+            24871,
+            24830,
+            32000,
+            140447744
+          ],
+          [
+            27156,
+            27115,
+            31000,
+            140840960
+          ],
+          [
+            28064,
+            28032,
+            0,
+            141074432
+          ],
+          [
+            25404,
+            25373,
+            16000,
+            141717504
+          ],
+          [
+            22220,
+            22190,
+            31000,
+            141983744
+          ],
+          [
+            26725,
+            26695,
+            0,
+            142340096
+          ],
+          [
+            20015,
+            19987,
+            32000,
+            142778368
+          ]
+        ]
+      }
+    },
+    {
+      "first": "off",
+      "off": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            178217,
+            178065,
+            220000,
+            118394880
+          ],
+          [
+            34724,
+            34667,
+            61000,
+            125181952
+          ],
+          [
+            38323,
+            38280,
+            63000,
+            123338752
+          ],
+          [
+            33018,
+            32976,
+            47000,
+            127750144
+          ],
+          [
+            33228,
+            33173,
+            47000,
+            129097728
+          ],
+          [
+            29905,
+            29862,
+            31000,
+            130404352
+          ],
+          [
+            34856,
+            34795,
+            32000,
+            133308416
+          ],
+          [
+            27489,
+            27451,
+            31000,
+            138301440
+          ],
+          [
+            29316,
+            29279,
+            47000,
+            141692928
+          ],
+          [
+            24365,
+            24324,
+            0,
+            142000128
+          ],
+          [
+            29273,
+            29231,
+            16000,
+            142413824
+          ],
+          [
+            20890,
+            20861,
+            31000,
+            142680064
+          ],
+          [
+            32069,
+            32040,
+            15000,
+            143196160
+          ],
+          [
+            29405,
+            29376,
+            0,
+            143626240
+          ],
+          [
+            34004,
+            33975,
+            31000,
+            144158720
+          ],
+          [
+            19653,
+            19625,
+            32000,
+            144498688
+          ]
+        ]
+      },
+      "on": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            176287,
+            176150,
+            235000,
+            118837248
+          ],
+          [
+            31833,
+            31779,
+            31000,
+            127029248
+          ],
+          [
+            39186,
+            39141,
+            47000,
+            124231680
+          ],
+          [
+            25754,
+            25711,
+            47000,
+            128958464
+          ],
+          [
+            38019,
+            37958,
+            47000,
+            129277952
+          ],
+          [
+            26869,
+            26828,
+            47000,
+            129687552
+          ],
+          [
+            31755,
+            31701,
+            15000,
+            133980160
+          ],
+          [
+            29884,
+            29844,
+            31000,
+            138113024
+          ],
+          [
+            32048,
+            31956,
+            31000,
+            141156352
+          ],
+          [
+            29747,
+            29705,
+            31000,
+            141496320
+          ],
+          [
+            28803,
+            28762,
+            32000,
+            141930496
+          ],
+          [
+            32903,
+            32872,
+            31000,
+            142270464
+          ],
+          [
+            26053,
+            26024,
+            16000,
+            143204352
+          ],
+          [
+            29463,
+            29430,
+            16000,
+            143364096
+          ],
+          [
+            25487,
+            25456,
+            15000,
+            143847424
+          ],
+          [
+            25157,
+            25124,
+            31000,
+            144310272
+          ]
+        ],
+        "metrics": {
+          "firstTextSamples": 16,
+          "firstTextMicros": 140480,
+          "firstTextMaxMicros": 20760,
+          "attempts": 16,
+          "first": 8,
+          "credentialChanged": 0,
+          "toolsChanged": 0,
+          "systemChanged": 0,
+          "envelopeChanged": 0,
+          "historyChanged": 0,
+          "identical": 0,
+          "append": 8,
+          "unsupported": 0,
+          "receipts": 16,
+          "inputTokens": 128000,
+          "readReports": 16,
+          "readHits": 8,
+          "inputWithReadReport": 128000,
+          "readTokens": 40000,
+          "writeReports": 4,
+          "writeTokens": 0,
+          "stableReadReports": 8,
+          "stableReadHits": 8
+        },
+        "cost": {
+          "version": "probe",
+          "receipts": 16,
+          "inputTokens": 128000,
+          "outputTokens": 32,
+          "input": "0.088",
+          "cacheRead": "0.004",
+          "cacheWrite": "0",
+          "output": "0.000128",
+          "total": "0.092128"
+        }
+      }
+    },
+    {
+      "first": "on",
+      "on": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            184499,
+            184369,
+            187000,
+            117932032
+          ],
+          [
+            38432,
+            38349,
+            63000,
+            125112320
+          ],
+          [
+            36586,
+            36543,
+            47000,
+            123281408
+          ],
+          [
+            26527,
+            26479,
+            15000,
+            126980096
+          ],
+          [
+            42151,
+            42091,
+            47000,
+            128397312
+          ],
+          [
+            28667,
+            28624,
+            47000,
+            129650688
+          ],
+          [
+            34594,
+            34545,
+            31000,
+            134049792
+          ],
+          [
+            33790,
+            33742,
+            31000,
+            138567680
+          ],
+          [
+            36685,
+            36647,
+            16000,
+            139968512
+          ],
+          [
+            25742,
+            25695,
+            31000,
+            140275712
+          ],
+          [
+            23593,
+            23544,
+            32000,
+            140701696
+          ],
+          [
+            23628,
+            23597,
+            0,
+            140963840
+          ],
+          [
+            23197,
+            23166,
+            30000,
+            141754368
+          ],
+          [
+            24066,
+            24035,
+            0,
+            142319616
+          ],
+          [
+            28353,
+            28323,
+            47000,
+            142442496
+          ],
+          [
+            27180,
+            27151,
+            32000,
+            142909440
+          ]
+        ],
+        "metrics": {
+          "firstTextSamples": 16,
+          "firstTextMicros": 150757,
+          "firstTextMaxMicros": 20817,
+          "attempts": 16,
+          "first": 8,
+          "credentialChanged": 0,
+          "toolsChanged": 0,
+          "systemChanged": 0,
+          "envelopeChanged": 0,
+          "historyChanged": 0,
+          "identical": 0,
+          "append": 8,
+          "unsupported": 0,
+          "receipts": 16,
+          "inputTokens": 128000,
+          "readReports": 16,
+          "readHits": 8,
+          "inputWithReadReport": 128000,
+          "readTokens": 40000,
+          "writeReports": 4,
+          "writeTokens": 0,
+          "stableReadReports": 8,
+          "stableReadHits": 8
+        },
+        "cost": {
+          "version": "probe",
+          "receipts": 16,
+          "inputTokens": 128000,
+          "outputTokens": 32,
+          "input": "0.088",
+          "cacheRead": "0.004",
+          "cacheWrite": "0",
+          "output": "0.000128",
+          "total": "0.092128"
+        }
+      },
+      "off": {
+        "sent": [
+          {
+            "lane": "proxy/openai",
+            "append": false,
+            "hash": "f2a1a6afa0c665c4d70227b799610657522726854aaf21b244f52c573e190ff3",
+            "bytes": 22426
+          },
+          {
+            "lane": "proxy/openai",
+            "append": true,
+            "hash": "858e4bcfaf18cf1eacccf83d8d7b3009a8e7944b3658019ae22508f4ef2541a3",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/responses",
+            "append": false,
+            "hash": "871c9ae22bf764d087757057aa10d166c4c44ff77d1c852b9e672e4b58fb5bba",
+            "bytes": 22356
+          },
+          {
+            "lane": "proxy/responses",
+            "append": true,
+            "hash": "8983ef37af2b947b4355407a096323a60b643106343e98e02da6dd6420393a4e",
+            "bytes": 22561
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": false,
+            "hash": "dc78a2a4bf01f08f2633b442e453e7fba22428a529bc1714d54a10644d76046a",
+            "bytes": 22339
+          },
+          {
+            "lane": "proxy/anthropic",
+            "append": true,
+            "hash": "f4e86c5777c98f7df77f23c036abf874aa393e0edda840d19c208150b89cdb24",
+            "bytes": 22597
+          },
+          {
+            "lane": "proxy/google",
+            "append": false,
+            "hash": "002be04b0b1db6314208f0585891f313ad49b596b21d9afcea2d2765a279ae1d",
+            "bytes": 22250
+          },
+          {
+            "lane": "proxy/google",
+            "append": true,
+            "hash": "9b4135b9bfc3d065a085a1bd63cb3736df5a2dd931ee6704b6c03f45bb317908",
+            "bytes": 22435
+          },
+          {
+            "lane": "plugin/openai",
+            "append": false,
+            "hash": "2adbf9e7691b50d45f2f7e802a4e5cf8d2158cfa7614c1ca99c924fdca2b1b51",
+            "bytes": 16982
+          },
+          {
+            "lane": "plugin/openai",
+            "append": true,
+            "hash": "1eaa1112b793ca3d0e82fc4a805ccf430d01f6ab8b73cbb315bdeee4d9d57905",
+            "bytes": 17153
+          },
+          {
+            "lane": "plugin/responses",
+            "append": false,
+            "hash": "1cf0447bb1187da37ee12e45e2b4cabb2afb131d9d8564b707bbaee771d70fa5",
+            "bytes": 16990
+          },
+          {
+            "lane": "plugin/responses",
+            "append": true,
+            "hash": "288f31ac9b199467184e06ea607291422f4a1501349990937cd57743ff6152e3",
+            "bytes": 17195
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": false,
+            "hash": "0f598269dcf54543f5758235f733715ef7ccda0e5514491e65e65dd8844ecebf",
+            "bytes": 17069
+          },
+          {
+            "lane": "plugin/anthropic",
+            "append": true,
+            "hash": "795582ba421b5c6825777b7b10df1589e7a39205a2874491d33398da37b81df1",
+            "bytes": 17327
+          },
+          {
+            "lane": "plugin/google",
+            "append": false,
+            "hash": "b5b10f08ecd2daaf469d7eea00c7661b0c44f0713bac3eed4775996995249242",
+            "bytes": 16965
+          },
+          {
+            "lane": "plugin/google",
+            "append": true,
+            "hash": "8c6d775a56e7b6a2a8efca71194174c05d66a293fefb9cf72abbe2691ce87b3d",
+            "bytes": 17150
+          }
+        ],
+        "times": [
+          [
+            170717,
+            170588,
+            157000,
+            118796288
+          ],
+          [
+            32174,
+            32116,
+            47000,
+            126476288
+          ],
+          [
+            32428,
+            32385,
+            46000,
+            123830272
+          ],
+          [
+            24321,
+            24279,
+            47000,
+            127475712
+          ],
+          [
+            30342,
+            30281,
+            31000,
+            129531904
+          ],
+          [
+            33680,
+            33640,
+            79000,
+            130756608
+          ],
+          [
+            35170,
+            35127,
+            63000,
+            133476352
+          ],
+          [
+            25965,
+            25925,
+            31000,
+            138067968
+          ],
+          [
+            30340,
+            30281,
+            31000,
+            141250560
+          ],
+          [
+            24153,
+            24110,
+            0,
+            141627392
+          ],
+          [
+            29253,
+            29211,
+            46000,
+            141983744
+          ],
+          [
+            26581,
+            26548,
+            32000,
+            142467072
+          ],
+          [
+            26221,
+            26192,
+            16000,
+            143048704
+          ],
+          [
+            27876,
+            27845,
+            15000,
+            143171584
+          ],
+          [
+            26922,
+            26891,
+            15000,
+            143548416
+          ],
+          [
+            21896,
+            21866,
+            16000,
+            144244736
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "generator": "9e398a0f429a0f82dc50bace73e2761b525ecc8634a835a1ee9f8878e5b38dee",
+  "nested": [
+    {
+      "file": "../../node_modules/@isaacs/fs-minipass/src/index.ts",
+      "pkg": "@isaacs/fs-minipass",
+      "source": "44b1a2c754419a5372fb8f93ebe09302fbe065bc002d5f1a24102e5dac8a5aee",
+      "installedMap": "44b1a2c754419a5372fb8f93ebe09302fbe065bc002d5f1a24102e5dac8a5aee"
+    },
+    {
+      "file": "../../node_modules/minipass/src/index.ts",
+      "pkg": "minipass",
+      "source": "8c2443b2908bfad02249eae1944349c3c73e9836a823f0fa59c37af3b2be0463",
+      "installedMap": "8c2443b2908bfad02249eae1944349c3c73e9836a823f0fa59c37af3b2be0463"
+    },
+    {
+      "file": "../../node_modules/minizlib/src/index.ts",
+      "pkg": "minizlib",
+      "source": "29778107f116264800e5fdde2bc2066df2b9f5ae1d085bcfe28be0f1d212cdaa",
+      "installedMap": "29778107f116264800e5fdde2bc2066df2b9f5ae1d085bcfe28be0f1d212cdaa"
+    },
+    {
+      "file": "../../node_modules/minizlib/src/constants.ts",
+      "pkg": "minizlib",
+      "source": "05ef288b3d1263070262dfe4b9fdcbbae37cd94bcccfc82aad1e7f15145ae9d4",
+      "installedMap": "05ef288b3d1263070262dfe4b9fdcbbae37cd94bcccfc82aad1e7f15145ae9d4"
+    },
+    {
+      "file": "../../node_modules/yallist/src/index.ts",
+      "pkg": "yallist",
+      "source": "cc494bbda516812d5ab314a5d6d041504eba85cd6b97f81122384c44e7fd9dd4",
+      "installedMap": "cc494bbda516812d5ab314a5d6d041504eba85cd6b97f81122384c44e7fd9dd4"
+    },
+    {
+      "file": "../../node_modules/chownr/src/index.ts",
+      "pkg": "chownr",
+      "source": "c22c046a9d211f05f0c2170a0737b78846d6ca38a72d30112cde18b6511b9a1c",
+      "installedMap": "c22c046a9d211f05f0c2170a0737b78846d6ca38a72d30112cde18b6511b9a1c"
+    }
+  ],
+  "notices": [
+    {
+      "path": "node_modules/@isaacs/fs-minipass",
+      "version": "4.0.1",
+      "license": "ISC",
+      "file": "LICENSE",
+      "raw": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "normalized": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "start": 6126,
+      "end": 6891
+    },
+    {
+      "path": "node_modules/chownr",
+      "version": "3.0.0",
+      "license": "BlueOak-1.0.0",
+      "file": "LICENSE.md",
+      "raw": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09",
+      "normalized": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09",
+      "start": 6929,
+      "end": 8693
+    },
+    {
+      "path": "node_modules/fzstd",
+      "version": "0.1.1",
+      "license": "MIT",
+      "file": "LICENSE",
+      "raw": "62249119bb7df6e54300f37a37145c26a6d4420410aac8881a119c5b427cf751",
+      "normalized": "09edb7d111972cbb9e4c633627d8f7ced76c5a0b88941238def940d930d2d336",
+      "start": 8727,
+      "end": 9797
+    },
+    {
+      "path": "node_modules/get-east-asian-width",
+      "version": "1.6.0",
+      "license": "MIT",
+      "file": "license",
+      "raw": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "normalized": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "start": 9846,
+      "end": 10963
+    },
+    {
+      "path": "node_modules/jsonc-parser",
+      "version": "3.3.1",
+      "license": "MIT",
+      "file": "LICENSE.md",
+      "raw": "c3a24c02d678e5f0711623dcf3ab3f243b273c2633f638a1fa8e35fb7c7f8e4d",
+      "normalized": "d0e26984080b12c7830983ef4de2ec522e1aa94047f2753347953b278e9c66e0",
+      "start": 11007,
+      "end": 12078
+    },
+    {
+      "path": "node_modules/marked",
+      "version": "18.0.5",
+      "license": "MIT",
+      "file": "LICENSE",
+      "raw": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c",
+      "normalized": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c",
+      "start": 12114,
+      "end": 15047
+    },
+    {
+      "path": "node_modules/minipass",
+      "version": "7.1.3",
+      "license": "BlueOak-1.0.0",
+      "file": "LICENSE.md",
+      "raw": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "normalized": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "start": 15087,
+      "end": 16639
+    },
+    {
+      "path": "node_modules/minizlib",
+      "version": "3.1.0",
+      "license": "MIT",
+      "file": "LICENSE",
+      "raw": "df05697a04b8997c79d423930534e59cc18828f6e22d0c8c2d62fcbea1c4f50b",
+      "normalized": "df05697a04b8997c79d423930534e59cc18828f6e22d0c8c2d62fcbea1c4f50b",
+      "start": 16676,
+      "end": 18015
+    },
+    {
+      "path": "node_modules/node-forge",
+      "version": "1.4.0",
+      "license": "(BSD-3-Clause OR GPL-2.0)",
+      "file": "LICENSE",
+      "raw": "f63ff0e4e239244aa79280da2dd4811a0469e5e201caf5cbc0d97c3a1dff8e82",
+      "normalized": "30f05ceb5424e91bc4014ec6323f482920356d97e49ada934765d10db282637e",
+      "start": 18054,
+      "end": 36025
+    },
+    {
+      "path": "node_modules/semver",
+      "version": "7.8.5",
+      "license": "ISC",
+      "file": "LICENSE",
+      "raw": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "normalized": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "start": 36060,
+      "end": 36825
+    },
+    {
+      "path": "node_modules/tar",
+      "version": "7.5.22",
+      "license": "BlueOak-1.0.0",
+      "file": "LICENSE.md",
+      "raw": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "normalized": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "start": 36861,
+      "end": 38413
+    },
+    {
+      "path": "node_modules/typebox",
+      "version": "1.3.35",
+      "license": "MIT",
+      "file": "license",
+      "raw": "e8a7cc256941a26ba8234f04390165243a4d42f74fd6491934140605bf7eae2d",
+      "normalized": "baaa39822b65a39af558eb67b93f45513263902d7dd8ca1f48742f16ac332c80",
+      "start": 38450,
+      "end": 39545
+    },
+    {
+      "path": "node_modules/undici",
+      "version": "7.29.0",
+      "license": "MIT",
+      "file": "LICENSE",
+      "raw": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+      "normalized": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+      "start": 39581,
+      "end": 40671
+    },
+    {
+      "path": "node_modules/ws",
+      "version": "8.22.0",
+      "license": "MIT",
+      "file": "LICENSE",
+      "raw": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef",
+      "normalized": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef",
+      "start": 40703,
+      "end": 41886
+    },
+    {
+      "path": "node_modules/yallist",
+      "version": "5.0.0",
+      "license": "BlueOak-1.0.0",
+      "file": "LICENSE.md",
+      "raw": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09",
+      "normalized": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09",
+      "start": 41925,
+      "end": 43689
+    }
+  ],
+  "missing": [
+    "node_modules/@earendil-works/pi-tui"
+  ],
+  "sha256": "7a16aef510fd3f5dbba3a1e2a52852f2dd8cf93f7e43a27c93eea47d31fb06fd"
+}

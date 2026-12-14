@@ -1,0 +1,1844 @@
+{
+  "node": "v26.13.1",
+  "cpu": "AMD Ryzen 7 PRO 4750G with Radeon Graphics",
+  "source": "75e44188da1a4cb5082965b5ebeccc0dfe2f779b0d18e2266a1d5ffa253a0798",
+  "serviceMs": 15,
+  "pairs": [
+    {
+      "first": "fifo",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 154342,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 1514,
+            "endUs": 31862,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 2228,
+            "endUs": 34967,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 32618,
+            "endUs": 63256,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 35628,
+            "endUs": 66265,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 64071,
+            "endUs": 96659,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 66961,
+            "endUs": 100112,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 96549,
+            "endUs": 127808,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 99991,
+            "endUs": 128983,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 128658,
+            "endUs": 153953,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 129600,
+            "endUs": 154329,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 159798,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 789,
+            "endUs": 31456,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1353,
+            "endUs": 32857,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 32458,
+            "endUs": 64267,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 33474,
+            "endUs": 64709,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 64165,
+            "endUs": 93284,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 65947,
+            "endUs": 98410,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 95028,
+            "endUs": 126543,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 99616,
+            "endUs": 130326,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 127391,
+            "endUs": 157482,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 131642,
+            "endUs": 159791,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "priority",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 145256,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 1408,
+            "endUs": 21408,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 2028,
+            "endUs": 24579,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 22063,
+            "endUs": 53268,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 25322,
+            "endUs": 57745,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 54558,
+            "endUs": 86176,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 58894,
+            "endUs": 90290,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 86061,
+            "endUs": 113959,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 90197,
+            "endUs": 115331,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 115052,
+            "endUs": 145037,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 116143,
+            "endUs": 145248,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 146585,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 759,
+            "endUs": 19196,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1363,
+            "endUs": 20628,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 20203,
+            "endUs": 51662,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 21410,
+            "endUs": 51978,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 51576,
+            "endUs": 79744,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 52968,
+            "endUs": 83698,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 81256,
+            "endUs": 113609,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 84706,
+            "endUs": 117919,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 114726,
+            "endUs": 143616,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 119089,
+            "endUs": 146578,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "fifo",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 148375,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 1094,
+            "endUs": 26169,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 1719,
+            "endUs": 29540,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 26819,
+            "endUs": 57531,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 30222,
+            "endUs": 61806,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 58928,
+            "endUs": 90687,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 63000,
+            "endUs": 94111,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 90600,
+            "endUs": 117858,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 94000,
+            "endUs": 119089,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 118877,
+            "endUs": 148216,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 119591,
+            "endUs": 148369,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 150773,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 924,
+            "endUs": 20802,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1390,
+            "endUs": 22313,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 22029,
+            "endUs": 53067,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 23074,
+            "endUs": 53393,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 52962,
+            "endUs": 82470,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 54838,
+            "endUs": 86347,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 83720,
+            "endUs": 115654,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 87216,
+            "endUs": 119787,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 116724,
+            "endUs": 147947,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 120597,
+            "endUs": 150766,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "priority",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 149492,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 1028,
+            "endUs": 27290,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 1581,
+            "endUs": 30063,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 28081,
+            "endUs": 59161,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 30657,
+            "endUs": 63319,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 60140,
+            "endUs": 90699,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 64361,
+            "endUs": 94195,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 90583,
+            "endUs": 117621,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 94108,
+            "endUs": 118915,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 118709,
+            "endUs": 149278,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 119453,
+            "endUs": 149482,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 150804,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 725,
+            "endUs": 22271,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1151,
+            "endUs": 23490,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 23188,
+            "endUs": 56429,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 24070,
+            "endUs": 56749,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 56288,
+            "endUs": 83642,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 57781,
+            "endUs": 87247,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 84568,
+            "endUs": 116418,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 88409,
+            "endUs": 119636,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 117093,
+            "endUs": 148099,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 120400,
+            "endUs": 150798,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "fifo",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 138637,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 1040,
+            "endUs": 31841,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 1586,
+            "endUs": 34623,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 32485,
+            "endUs": 62603,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 35329,
+            "endUs": 66284,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 63585,
+            "endUs": 94734,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 67323,
+            "endUs": 98149,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 94655,
+            "endUs": 122553,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 98062,
+            "endUs": 123447,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 123267,
+            "endUs": 138493,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 123966,
+            "endUs": 138627,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 147628,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 668,
+            "endUs": 19600,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1102,
+            "endUs": 21701,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 21378,
+            "endUs": 52615,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 22522,
+            "endUs": 52972,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 52533,
+            "endUs": 81881,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 54335,
+            "endUs": 85480,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 82824,
+            "endUs": 113670,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 86589,
+            "endUs": 117695,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 114734,
+            "endUs": 145473,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 118618,
+            "endUs": 147622,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "priority",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 146875,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 988,
+            "endUs": 26045,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 1592,
+            "endUs": 28873,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 26821,
+            "endUs": 55612,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 29481,
+            "endUs": 58161,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 56208,
+            "endUs": 86917,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 58871,
+            "endUs": 89840,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 86828,
+            "endUs": 115329,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 89745,
+            "endUs": 116302,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 116117,
+            "endUs": 146709,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 116761,
+            "endUs": 146866,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 145636,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 638,
+            "endUs": 17560,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1218,
+            "endUs": 19432,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 19144,
+            "endUs": 51171,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 20261,
+            "endUs": 51508,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 51071,
+            "endUs": 78613,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 52567,
+            "endUs": 81794,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 79555,
+            "endUs": 112833,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 82404,
+            "endUs": 116581,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 113931,
+            "endUs": 143054,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 117565,
+            "endUs": 145629,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "fifo",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 152639,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 996,
+            "endUs": 32698,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 1571,
+            "endUs": 35238,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 33360,
+            "endUs": 64542,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 35868,
+            "endUs": 67446,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 65252,
+            "endUs": 94749,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 68388,
+            "endUs": 98172,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 94664,
+            "endUs": 122082,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 98071,
+            "endUs": 123184,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 123009,
+            "endUs": 152479,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 123657,
+            "endUs": 152630,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 158375,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 622,
+            "endUs": 29079,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1034,
+            "endUs": 30573,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 30253,
+            "endUs": 62985,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 31196,
+            "endUs": 63297,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 62846,
+            "endUs": 90487,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 64741,
+            "endUs": 95037,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 91711,
+            "endUs": 123313,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 96182,
+            "endUs": 126579,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 123968,
+            "endUs": 155722,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 127613,
+            "endUs": 158369,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "priority",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 149716,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 1115,
+            "endUs": 26695,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 1713,
+            "endUs": 29788,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 27427,
+            "endUs": 58124,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 30499,
+            "endUs": 62186,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 59444,
+            "endUs": 90537,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 63303,
+            "endUs": 93534,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 90430,
+            "endUs": 117779,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 93455,
+            "endUs": 119236,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 118900,
+            "endUs": 149564,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 120006,
+            "endUs": 149711,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 153047,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 624,
+            "endUs": 22730,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1059,
+            "endUs": 24521,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 24211,
+            "endUs": 57229,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 25491,
+            "endUs": 57544,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 57144,
+            "endUs": 84683,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 58381,
+            "endUs": 88142,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 85920,
+            "endUs": 118117,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 88999,
+            "endUs": 121486,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 119121,
+            "endUs": 150564,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 122554,
+            "endUs": 153040,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "fifo",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 155446,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 946,
+            "endUs": 34152,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 1493,
+            "endUs": 37085,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 34785,
+            "endUs": 65077,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 37676,
+            "endUs": 68553,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 65713,
+            "endUs": 96828,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 69375,
+            "endUs": 100210,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 96688,
+            "endUs": 124134,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 100133,
+            "endUs": 125126,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 124983,
+            "endUs": 155257,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 125798,
+            "endUs": 155437,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 145376,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 1016,
+            "endUs": 16842,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1633,
+            "endUs": 18111,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 17814,
+            "endUs": 50550,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 18861,
+            "endUs": 50789,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 50479,
+            "endUs": 78924,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 51492,
+            "endUs": 83123,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 80767,
+            "endUs": 111823,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 83989,
+            "endUs": 115235,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 112777,
+            "endUs": 143065,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 115869,
+            "endUs": 145367,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "priority",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 153755,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 1195,
+            "endUs": 33579,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 2009,
+            "endUs": 36368,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 34193,
+            "endUs": 64154,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 36971,
+            "endUs": 67309,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 65058,
+            "endUs": 96722,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 68270,
+            "endUs": 99825,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 96639,
+            "endUs": 122952,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 99747,
+            "endUs": 124334,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 124070,
+            "endUs": 153616,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 124851,
+            "endUs": 153747,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 155082,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 700,
+            "endUs": 26259,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1178,
+            "endUs": 27635,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 27336,
+            "endUs": 59174,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 28325,
+            "endUs": 59407,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 59097,
+            "endUs": 87774,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 60476,
+            "endUs": 91780,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 88786,
+            "endUs": 122647,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 92594,
+            "endUs": 125787,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 123415,
+            "endUs": 152742,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 127172,
+            "endUs": 155075,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "fifo",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 151490,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 965,
+            "endUs": 30540,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 1622,
+            "endUs": 33335,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 31257,
+            "endUs": 60403,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 34007,
+            "endUs": 64391,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 61661,
+            "endUs": 92449,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 65650,
+            "endUs": 95443,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 92357,
+            "endUs": 120427,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 95363,
+            "endUs": 121414,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 121187,
+            "endUs": 151322,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 121906,
+            "endUs": 151481,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 156348,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 825,
+            "endUs": 27001,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1347,
+            "endUs": 28315,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 28027,
+            "endUs": 60831,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 28943,
+            "endUs": 61171,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 60737,
+            "endUs": 89717,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 62260,
+            "endUs": 93167,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 91127,
+            "endUs": 124439,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 94098,
+            "endUs": 127478,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 125226,
+            "endUs": 153970,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 128148,
+            "endUs": 156340,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    },
+    {
+      "first": "priority",
+      "fifo": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 153919,
+        "advanced": 0,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "b0",
+            "startUs": 915,
+            "endUs": 29029,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "b1",
+            "startUs": 1646,
+            "endUs": 32072,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 29841,
+            "endUs": 60671,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 32860,
+            "endUs": 63655,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 61439,
+            "endUs": 93147,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 64319,
+            "endUs": 96156,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          },
+          {
+            "id": "p0",
+            "startUs": 93063,
+            "endUs": 122322,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 96032,
+            "endUs": 123270,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "p2",
+            "startUs": 123081,
+            "endUs": 138230,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 123867,
+            "endUs": 153913,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          }
+        ]
+      },
+      "priority": {
+        "peak": 2,
+        "atBarrier": 12,
+        "verified": 12,
+        "totalUs": 156276,
+        "advanced": 4,
+        "residual": {
+          "jobs": 0,
+          "tokens": 0,
+          "bytes": 0,
+          "running": 0
+        },
+        "finished": [
+          {
+            "id": "p0",
+            "startUs": 768,
+            "endUs": 27579,
+            "digest": "4fffb67845706366c7044b409383e74c6c519a6b1315072f0ca64fb8eee060b5"
+          },
+          {
+            "id": "p1",
+            "startUs": 1382,
+            "endUs": 28741,
+            "digest": "45bcf4d33af8081beda2478d46919d3c6553157b1b82676b8cf66664e83cf48e"
+          },
+          {
+            "id": "b0",
+            "startUs": 28496,
+            "endUs": 61247,
+            "digest": "738e4f563a21bd40de9b4776e26c19eb9c8c80455cdd1f27ce9e3599b686d481"
+          },
+          {
+            "id": "p2",
+            "startUs": 29300,
+            "endUs": 61578,
+            "digest": "ee24d748428929564021b80790490143ef32ad63a05e410847d75de759b6aedd"
+          },
+          {
+            "id": "p3",
+            "startUs": 61144,
+            "endUs": 89659,
+            "digest": "af022b7b4f161922546e80bff66a121370121d56afd8d1be6896bb09adf59e19"
+          },
+          {
+            "id": "b1",
+            "startUs": 62397,
+            "endUs": 93124,
+            "digest": "0905225fa63a9322532959a1ed5b02596dbd63c542059d6869ca331bf7a35d47"
+          },
+          {
+            "id": "b2",
+            "startUs": 90628,
+            "endUs": 122777,
+            "digest": "8d5628dcc4cb5a63be121c2578d75a35f833a4826d918c5f687ecdc7c149f96e"
+          },
+          {
+            "id": "b3",
+            "startUs": 93920,
+            "endUs": 125797,
+            "digest": "c0d340905db0424ecdddb898e19c03c3237976ea8b0f1fb19fd2efaa07f5af46"
+          },
+          {
+            "id": "b4",
+            "startUs": 123560,
+            "endUs": 153970,
+            "digest": "74c53bd813d5b92a71bef6ad0ffc43ec6ca307893a29f4065f19703ad3476160"
+          },
+          {
+            "id": "b5",
+            "startUs": 126510,
+            "endUs": 156268,
+            "digest": "d09645dc0b17f056720202908bb3c9398cf459af16e48b4bbbf45038af7307d3"
+          }
+        ]
+      }
+    }
+  ]
+}

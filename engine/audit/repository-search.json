@@ -1,0 +1,2222 @@
+{
+  "pin": "550c407d8d1ecce9683c0e6421f59aa0282466f8",
+  "dimension": 512,
+  "source": "a696f43f3de6a2b5d8d6231979a976750eb054ab0a83afca5f212ce6d9dcd43d",
+  "profile": "c813043cdc3687ee068efb32fcd350417a958732534edad0877b132d8aa1c97b",
+  "cpu": "AMD Ryzen 7 PRO 4750G with Radeon Graphics",
+  "platform": "win32",
+  "node": "v26.13.1",
+  "gitUs": 169806,
+  "files": 387,
+  "excluded": 12,
+  "entries": 7499,
+  "corpus": "099fb26a68597360d5b48e8217c0047ba66ce59c09e6770a9019bf3dce4e976b",
+  "trials": [
+    {
+      "cold": {
+        "id": 0,
+        "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+        "rank": 2,
+        "digest": "cd6cee9c1e430d51dfcb94db4f5f7480ab13f9cd8420f2807514983759fe0613",
+        "us": 165033,
+        "cpuUs": 172000,
+        "lagUs": 166197,
+        "rss": 330584064,
+        "heap": 52768064,
+        "gcUs": 8987,
+        "embedUs": 13,
+        "readUs": 63,
+        "serializationUs": 30,
+        "reads": 20,
+        "embeds": 1,
+        "hits": 20
+      },
+      "warm": [
+        {
+          "id": 0,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": 2,
+          "digest": "cd6cee9c1e430d51dfcb94db4f5f7480ab13f9cd8420f2807514983759fe0613",
+          "us": 38856,
+          "cpuUs": 109000,
+          "lagUs": 38963,
+          "rss": 325980160,
+          "heap": 36988816,
+          "gcUs": 3303,
+          "embedUs": 13,
+          "readUs": 56,
+          "serializationUs": 13,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 1,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": 2,
+          "digest": "99f294ba6ef1f02bcb78e73e665646e16d8124a82e32ec7b937c6135a5db974b",
+          "us": 29308,
+          "cpuUs": 32000,
+          "lagUs": 29355,
+          "rss": 326000640,
+          "heap": 37883624,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 66,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 2,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": 2,
+          "digest": "6dab9a08bb81442fb3f1cb6e568130377054f0d7d0393c65f1a2c9cc53ecf12b",
+          "us": 37047,
+          "cpuUs": 31000,
+          "lagUs": 37102,
+          "rss": 326119424,
+          "heap": 38709576,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 47,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 3,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": 2,
+          "digest": "41855f225282e666e4d60c6223e362af1b49b715aa67a5113f716b3145f46242",
+          "us": 32120,
+          "cpuUs": 31000,
+          "lagUs": 32188,
+          "rss": 326131712,
+          "heap": 39511824,
+          "gcUs": 0,
+          "embedUs": 33,
+          "readUs": 57,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 4,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 4,
+          "digest": "c533aa05132caf71e6f2c2355897b6732860b9d7f8cddcd631d9726b3356791a",
+          "us": 34285,
+          "cpuUs": 31000,
+          "lagUs": 34343,
+          "rss": 326131712,
+          "heap": 40354592,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 63,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 5,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": 1,
+          "digest": "46232076c7c6ea2dddeed4e279ba0ae192b9497c89fb5ca31512b5a68e415659",
+          "us": 31039,
+          "cpuUs": 32000,
+          "lagUs": 31092,
+          "rss": 326135808,
+          "heap": 41206648,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 43,
+          "serializationUs": 14,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 6,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": null,
+          "digest": "9a457b491e3746e12447a23513428a25e21b55c77e4bec0b53d63ded5a04b8a3",
+          "us": 33439,
+          "cpuUs": 47000,
+          "lagUs": 33490,
+          "rss": 326144000,
+          "heap": 42021176,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 60,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 7,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": null,
+          "digest": "f4dd62751350b6df131a42a84e70a1d153e4508407a04fd7804dbb03af0a8ca2",
+          "us": 32716,
+          "cpuUs": 31000,
+          "lagUs": 32786,
+          "rss": 326148096,
+          "heap": 42797912,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 60,
+          "serializationUs": 18,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 8,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": null,
+          "digest": "6bdeec797edb00f21559ae2675e11dd60971705891e2a4d083fe9623607711a0",
+          "us": 31532,
+          "cpuUs": 31000,
+          "lagUs": 31583,
+          "rss": 326148096,
+          "heap": 43593816,
+          "gcUs": 0,
+          "embedUs": 50,
+          "readUs": 55,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 9,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": null,
+          "digest": "1831d2ae58f68ddce520fed6a63efc542756edf8d5c0b29411707241c0d166cd",
+          "us": 33391,
+          "cpuUs": 31000,
+          "lagUs": 33439,
+          "rss": 326164480,
+          "heap": 44413592,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 64,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 10,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 5,
+          "digest": "b7643769f92aaea1a6d7db3b3300c73f85c1238adf7e43fc577e9d22d0341640",
+          "us": 30658,
+          "cpuUs": 32000,
+          "lagUs": 30713,
+          "rss": 326164480,
+          "heap": 45215144,
+          "gcUs": 0,
+          "embedUs": 11,
+          "readUs": 109,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 11,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": null,
+          "digest": "a7dd64025691f8237013b08f9d2c72ba8f84c5e51547676c4c62b0768302da5b",
+          "us": 33379,
+          "cpuUs": 31000,
+          "lagUs": 33430,
+          "rss": 326164480,
+          "heap": 46037728,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 64,
+          "serializationUs": 13,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        }
+      ],
+      "setupUs": 7106895
+    },
+    {
+      "cold": {
+        "id": 1,
+        "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+        "rank": 2,
+        "digest": "99f294ba6ef1f02bcb78e73e665646e16d8124a82e32ec7b937c6135a5db974b",
+        "us": 143948,
+        "cpuUs": 125000,
+        "lagUs": 144372,
+        "rss": 355524608,
+        "heap": 80586136,
+        "gcUs": 7650,
+        "embedUs": 14,
+        "readUs": 49,
+        "serializationUs": 18,
+        "reads": 20,
+        "embeds": 1,
+        "hits": 20
+      },
+      "warm": [
+        {
+          "id": 0,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": 2,
+          "digest": "cd6cee9c1e430d51dfcb94db4f5f7480ab13f9cd8420f2807514983759fe0613",
+          "us": 30993,
+          "cpuUs": 31000,
+          "lagUs": 31039,
+          "rss": 336740352,
+          "heap": 41977184,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 60,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 1,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": 2,
+          "digest": "99f294ba6ef1f02bcb78e73e665646e16d8124a82e32ec7b937c6135a5db974b",
+          "us": 30280,
+          "cpuUs": 32000,
+          "lagUs": 30331,
+          "rss": 336740352,
+          "heap": 42800240,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 54,
+          "serializationUs": 15,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 2,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": 2,
+          "digest": "6dab9a08bb81442fb3f1cb6e568130377054f0d7d0393c65f1a2c9cc53ecf12b",
+          "us": 34159,
+          "cpuUs": 31000,
+          "lagUs": 34203,
+          "rss": 336740352,
+          "heap": 43571288,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 62,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 3,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": 2,
+          "digest": "41855f225282e666e4d60c6223e362af1b49b715aa67a5113f716b3145f46242",
+          "us": 28765,
+          "cpuUs": 31000,
+          "lagUs": 28816,
+          "rss": 336740352,
+          "heap": 44313080,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 58,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 4,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 4,
+          "digest": "c533aa05132caf71e6f2c2355897b6732860b9d7f8cddcd631d9726b3356791a",
+          "us": 32616,
+          "cpuUs": 31000,
+          "lagUs": 32676,
+          "rss": 336740352,
+          "heap": 45130992,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 74,
+          "serializationUs": 15,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 5,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": 1,
+          "digest": "46232076c7c6ea2dddeed4e279ba0ae192b9497c89fb5ca31512b5a68e415659",
+          "us": 36153,
+          "cpuUs": 125000,
+          "lagUs": 36232,
+          "rss": 336543744,
+          "heap": 36363592,
+          "gcUs": 4334,
+          "embedUs": 11,
+          "readUs": 55,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 6,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": null,
+          "digest": "9a457b491e3746e12447a23513428a25e21b55c77e4bec0b53d63ded5a04b8a3",
+          "us": 31865,
+          "cpuUs": 47000,
+          "lagUs": 31965,
+          "rss": 336719872,
+          "heap": 37178136,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 51,
+          "serializationUs": 19,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 7,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": null,
+          "digest": "f4dd62751350b6df131a42a84e70a1d153e4508407a04fd7804dbb03af0a8ca2",
+          "us": 34170,
+          "cpuUs": 32000,
+          "lagUs": 34222,
+          "rss": 336740352,
+          "heap": 37955104,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 67,
+          "serializationUs": 14,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 8,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": null,
+          "digest": "6bdeec797edb00f21559ae2675e11dd60971705891e2a4d083fe9623607711a0",
+          "us": 33082,
+          "cpuUs": 31000,
+          "lagUs": 33129,
+          "rss": 336740352,
+          "heap": 38740120,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 44,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 9,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": null,
+          "digest": "1831d2ae58f68ddce520fed6a63efc542756edf8d5c0b29411707241c0d166cd",
+          "us": 35380,
+          "cpuUs": 31000,
+          "lagUs": 35500,
+          "rss": 336740352,
+          "heap": 39549032,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 64,
+          "serializationUs": 17,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 10,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 5,
+          "digest": "b7643769f92aaea1a6d7db3b3300c73f85c1238adf7e43fc577e9d22d0341640",
+          "us": 30787,
+          "cpuUs": 31000,
+          "lagUs": 30871,
+          "rss": 336740352,
+          "heap": 40349152,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 60,
+          "serializationUs": 15,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 11,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": null,
+          "digest": "a7dd64025691f8237013b08f9d2c72ba8f84c5e51547676c4c62b0768302da5b",
+          "us": 36879,
+          "cpuUs": 47000,
+          "lagUs": 36923,
+          "rss": 336740352,
+          "heap": 41171768,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 68,
+          "serializationUs": 8,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        }
+      ],
+      "setupUs": 7017561
+    },
+    {
+      "cold": {
+        "id": 2,
+        "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+        "rank": 2,
+        "digest": "6dab9a08bb81442fb3f1cb6e568130377054f0d7d0393c65f1a2c9cc53ecf12b",
+        "us": 164410,
+        "cpuUs": 172000,
+        "lagUs": 165093,
+        "rss": 359075840,
+        "heap": 73918496,
+        "gcUs": 16456,
+        "embedUs": 71,
+        "readUs": 51,
+        "serializationUs": 33,
+        "reads": 20,
+        "embeds": 1,
+        "hits": 20
+      },
+      "warm": [
+        {
+          "id": 0,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": 2,
+          "digest": "cd6cee9c1e430d51dfcb94db4f5f7480ab13f9cd8420f2807514983759fe0613",
+          "us": 33566,
+          "cpuUs": 32000,
+          "lagUs": 33613,
+          "rss": 348168192,
+          "heap": 36944408,
+          "gcUs": 0,
+          "embedUs": 10,
+          "readUs": 60,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 1,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": 2,
+          "digest": "99f294ba6ef1f02bcb78e73e665646e16d8124a82e32ec7b937c6135a5db974b",
+          "us": 33040,
+          "cpuUs": 31000,
+          "lagUs": 33087,
+          "rss": 348172288,
+          "heap": 37709376,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 34,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 2,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": 2,
+          "digest": "6dab9a08bb81442fb3f1cb6e568130377054f0d7d0393c65f1a2c9cc53ecf12b",
+          "us": 36080,
+          "cpuUs": 31000,
+          "lagUs": 36135,
+          "rss": 348172288,
+          "heap": 38470992,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 53,
+          "serializationUs": 13,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 3,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": 2,
+          "digest": "41855f225282e666e4d60c6223e362af1b49b715aa67a5113f716b3145f46242",
+          "us": 29220,
+          "cpuUs": 31000,
+          "lagUs": 29266,
+          "rss": 348176384,
+          "heap": 39197520,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 58,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 4,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 4,
+          "digest": "c533aa05132caf71e6f2c2355897b6732860b9d7f8cddcd631d9726b3356791a",
+          "us": 34489,
+          "cpuUs": 32000,
+          "lagUs": 34534,
+          "rss": 348176384,
+          "heap": 40001016,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 52,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 5,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": 1,
+          "digest": "46232076c7c6ea2dddeed4e279ba0ae192b9497c89fb5ca31512b5a68e415659",
+          "us": 32880,
+          "cpuUs": 47000,
+          "lagUs": 32929,
+          "rss": 348176384,
+          "heap": 40808744,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 70,
+          "serializationUs": 17,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 6,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": null,
+          "digest": "9a457b491e3746e12447a23513428a25e21b55c77e4bec0b53d63ded5a04b8a3",
+          "us": 32583,
+          "cpuUs": 31000,
+          "lagUs": 32658,
+          "rss": 348176384,
+          "heap": 41574432,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 63,
+          "serializationUs": 17,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 7,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": null,
+          "digest": "f4dd62751350b6df131a42a84e70a1d153e4508407a04fd7804dbb03af0a8ca2",
+          "us": 33757,
+          "cpuUs": 31000,
+          "lagUs": 33809,
+          "rss": 348176384,
+          "heap": 42292536,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 58,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 8,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": null,
+          "digest": "6bdeec797edb00f21559ae2675e11dd60971705891e2a4d083fe9623607711a0",
+          "us": 31675,
+          "cpuUs": 31000,
+          "lagUs": 31720,
+          "rss": 348176384,
+          "heap": 43033480,
+          "gcUs": 0,
+          "embedUs": 6,
+          "readUs": 53,
+          "serializationUs": 18,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 9,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": null,
+          "digest": "1831d2ae58f68ddce520fed6a63efc542756edf8d5c0b29411707241c0d166cd",
+          "us": 33800,
+          "cpuUs": 32000,
+          "lagUs": 33845,
+          "rss": 348176384,
+          "heap": 43799568,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 60,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 10,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 5,
+          "digest": "b7643769f92aaea1a6d7db3b3300c73f85c1238adf7e43fc577e9d22d0341640",
+          "us": 39351,
+          "cpuUs": 32000,
+          "lagUs": 39480,
+          "rss": 348168192,
+          "heap": 34680760,
+          "gcUs": 6469,
+          "embedUs": 11,
+          "readUs": 77,
+          "serializationUs": 19,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 11,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": null,
+          "digest": "a7dd64025691f8237013b08f9d2c72ba8f84c5e51547676c4c62b0768302da5b",
+          "us": 36940,
+          "cpuUs": 46000,
+          "lagUs": 36999,
+          "rss": 348168192,
+          "heap": 36142888,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 73,
+          "serializationUs": 16,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        }
+      ],
+      "setupUs": 6992640
+    },
+    {
+      "cold": {
+        "id": 3,
+        "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+        "rank": 2,
+        "digest": "41855f225282e666e4d60c6223e362af1b49b715aa67a5113f716b3145f46242",
+        "us": 142515,
+        "cpuUs": 141000,
+        "lagUs": 142628,
+        "rss": 360136704,
+        "heap": 78478008,
+        "gcUs": 6458,
+        "embedUs": 12,
+        "readUs": 72,
+        "serializationUs": 15,
+        "reads": 20,
+        "embeds": 1,
+        "hits": 20
+      },
+      "warm": [
+        {
+          "id": 0,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": 2,
+          "digest": "cd6cee9c1e430d51dfcb94db4f5f7480ab13f9cd8420f2807514983759fe0613",
+          "us": 31642,
+          "cpuUs": 31000,
+          "lagUs": 31685,
+          "rss": 360026112,
+          "heap": 60086760,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 65,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 1,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": 2,
+          "digest": "99f294ba6ef1f02bcb78e73e665646e16d8124a82e32ec7b937c6135a5db974b",
+          "us": 29223,
+          "cpuUs": 31000,
+          "lagUs": 29316,
+          "rss": 360030208,
+          "heap": 60855328,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 59,
+          "serializationUs": 14,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 2,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": 2,
+          "digest": "6dab9a08bb81442fb3f1cb6e568130377054f0d7d0393c65f1a2c9cc53ecf12b",
+          "us": 33440,
+          "cpuUs": 31000,
+          "lagUs": 33484,
+          "rss": 360030208,
+          "heap": 61609352,
+          "gcUs": 0,
+          "embedUs": 10,
+          "readUs": 50,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 3,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": 2,
+          "digest": "41855f225282e666e4d60c6223e362af1b49b715aa67a5113f716b3145f46242",
+          "us": 29097,
+          "cpuUs": 31000,
+          "lagUs": 29147,
+          "rss": 360214528,
+          "heap": 79248800,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 32,
+          "serializationUs": 15,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 4,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 4,
+          "digest": "c533aa05132caf71e6f2c2355897b6732860b9d7f8cddcd631d9726b3356791a",
+          "us": 34265,
+          "cpuUs": 31000,
+          "lagUs": 34307,
+          "rss": 360214528,
+          "heap": 80048736,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 55,
+          "serializationUs": 15,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 5,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": 1,
+          "digest": "46232076c7c6ea2dddeed4e279ba0ae192b9497c89fb5ca31512b5a68e415659",
+          "us": 32614,
+          "cpuUs": 31000,
+          "lagUs": 32662,
+          "rss": 360214528,
+          "heap": 80852968,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 60,
+          "serializationUs": 15,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 6,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": null,
+          "digest": "9a457b491e3746e12447a23513428a25e21b55c77e4bec0b53d63ded5a04b8a3",
+          "us": 33551,
+          "cpuUs": 32000,
+          "lagUs": 33600,
+          "rss": 359301120,
+          "heap": 81616984,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 64,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 7,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": null,
+          "digest": "f4dd62751350b6df131a42a84e70a1d153e4508407a04fd7804dbb03af0a8ca2",
+          "us": 33396,
+          "cpuUs": 31000,
+          "lagUs": 33451,
+          "rss": 359301120,
+          "heap": 82333456,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 61,
+          "serializationUs": 13,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 8,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": null,
+          "digest": "6bdeec797edb00f21559ae2675e11dd60971705891e2a4d083fe9623607711a0",
+          "us": 32391,
+          "cpuUs": 31000,
+          "lagUs": 36266,
+          "rss": 359301120,
+          "heap": 83072608,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 58,
+          "serializationUs": 31,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 9,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": null,
+          "digest": "1831d2ae58f68ddce520fed6a63efc542756edf8d5c0b29411707241c0d166cd",
+          "us": 32694,
+          "cpuUs": 31000,
+          "lagUs": 32733,
+          "rss": 359948288,
+          "heap": 57789536,
+          "gcUs": 0,
+          "embedUs": 17,
+          "readUs": 60,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 10,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 5,
+          "digest": "b7643769f92aaea1a6d7db3b3300c73f85c1238adf7e43fc577e9d22d0341640",
+          "us": 32225,
+          "cpuUs": 31000,
+          "lagUs": 32279,
+          "rss": 359948288,
+          "heap": 58548392,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 64,
+          "serializationUs": 16,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 11,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": null,
+          "digest": "a7dd64025691f8237013b08f9d2c72ba8f84c5e51547676c4c62b0768302da5b",
+          "us": 35589,
+          "cpuUs": 32000,
+          "lagUs": 35632,
+          "rss": 360026112,
+          "heap": 59327024,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 58,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        }
+      ],
+      "setupUs": 7059563
+    },
+    {
+      "cold": {
+        "id": 4,
+        "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+        "rank": 4,
+        "digest": "c533aa05132caf71e6f2c2355897b6732860b9d7f8cddcd631d9726b3356791a",
+        "us": 149713,
+        "cpuUs": 157000,
+        "lagUs": 150189,
+        "rss": 398290944,
+        "heap": 108309688,
+        "gcUs": 7356,
+        "embedUs": 17,
+        "readUs": 42,
+        "serializationUs": 23,
+        "reads": 20,
+        "embeds": 1,
+        "hits": 20
+      },
+      "warm": [
+        {
+          "id": 0,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": 2,
+          "digest": "cd6cee9c1e430d51dfcb94db4f5f7480ab13f9cd8420f2807514983759fe0613",
+          "us": 35082,
+          "cpuUs": 32000,
+          "lagUs": 35127,
+          "rss": 368934912,
+          "heap": 39126856,
+          "gcUs": 0,
+          "embedUs": 10,
+          "readUs": 61,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 1,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": 2,
+          "digest": "99f294ba6ef1f02bcb78e73e665646e16d8124a82e32ec7b937c6135a5db974b",
+          "us": 27326,
+          "cpuUs": 31000,
+          "lagUs": 27370,
+          "rss": 368934912,
+          "heap": 39891008,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 54,
+          "serializationUs": 14,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 2,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": 2,
+          "digest": "6dab9a08bb81442fb3f1cb6e568130377054f0d7d0393c65f1a2c9cc53ecf12b",
+          "us": 33575,
+          "cpuUs": 31000,
+          "lagUs": 33617,
+          "rss": 368934912,
+          "heap": 40647824,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 55,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 3,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": 2,
+          "digest": "41855f225282e666e4d60c6223e362af1b49b715aa67a5113f716b3145f46242",
+          "us": 30840,
+          "cpuUs": 31000,
+          "lagUs": 30887,
+          "rss": 368934912,
+          "heap": 41374984,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 44,
+          "serializationUs": 14,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 4,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 4,
+          "digest": "c533aa05132caf71e6f2c2355897b6732860b9d7f8cddcd631d9726b3356791a",
+          "us": 33940,
+          "cpuUs": 32000,
+          "lagUs": 33987,
+          "rss": 368934912,
+          "heap": 42176680,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 67,
+          "serializationUs": 15,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 5,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": 1,
+          "digest": "46232076c7c6ea2dddeed4e279ba0ae192b9497c89fb5ca31512b5a68e415659",
+          "us": 31505,
+          "cpuUs": 31000,
+          "lagUs": 31549,
+          "rss": 368934912,
+          "heap": 42984648,
+          "gcUs": 0,
+          "embedUs": 10,
+          "readUs": 55,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 6,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": null,
+          "digest": "9a457b491e3746e12447a23513428a25e21b55c77e4bec0b53d63ded5a04b8a3",
+          "us": 32498,
+          "cpuUs": 47000,
+          "lagUs": 32558,
+          "rss": 368934912,
+          "heap": 43753824,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 61,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 7,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": null,
+          "digest": "f4dd62751350b6df131a42a84e70a1d153e4508407a04fd7804dbb03af0a8ca2",
+          "us": 34201,
+          "cpuUs": 31000,
+          "lagUs": 34245,
+          "rss": 368934912,
+          "heap": 44474088,
+          "gcUs": 0,
+          "embedUs": 6,
+          "readUs": 65,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 8,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": null,
+          "digest": "6bdeec797edb00f21559ae2675e11dd60971705891e2a4d083fe9623607711a0",
+          "us": 34296,
+          "cpuUs": 31000,
+          "lagUs": 39603,
+          "rss": 398303232,
+          "heap": 109077968,
+          "gcUs": 0,
+          "embedUs": 11,
+          "readUs": 73,
+          "serializationUs": 31,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 9,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": null,
+          "digest": "1831d2ae58f68ddce520fed6a63efc542756edf8d5c0b29411707241c0d166cd",
+          "us": 38528,
+          "cpuUs": 47000,
+          "lagUs": 38573,
+          "rss": 368934912,
+          "heap": 36773712,
+          "gcUs": 0,
+          "embedUs": 18,
+          "readUs": 63,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 10,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 5,
+          "digest": "b7643769f92aaea1a6d7db3b3300c73f85c1238adf7e43fc577e9d22d0341640",
+          "us": 31115,
+          "cpuUs": 31000,
+          "lagUs": 31163,
+          "rss": 368934912,
+          "heap": 37577192,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 69,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 11,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": null,
+          "digest": "a7dd64025691f8237013b08f9d2c72ba8f84c5e51547676c4c62b0768302da5b",
+          "us": 38225,
+          "cpuUs": 31000,
+          "lagUs": 38274,
+          "rss": 368934912,
+          "heap": 38356496,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 63,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        }
+      ],
+      "setupUs": 6812731
+    },
+    {
+      "cold": {
+        "id": 5,
+        "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+        "rank": 1,
+        "digest": "46232076c7c6ea2dddeed4e279ba0ae192b9497c89fb5ca31512b5a68e415659",
+        "us": 147700,
+        "cpuUs": 219000,
+        "lagUs": 148362,
+        "rss": 380522496,
+        "heap": 73965920,
+        "gcUs": 4968,
+        "embedUs": 49,
+        "readUs": 63,
+        "serializationUs": 31,
+        "reads": 20,
+        "embeds": 1,
+        "hits": 20
+      },
+      "warm": [
+        {
+          "id": 0,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": 2,
+          "digest": "cd6cee9c1e430d51dfcb94db4f5f7480ab13f9cd8420f2807514983759fe0613",
+          "us": 32537,
+          "cpuUs": 31000,
+          "lagUs": 32583,
+          "rss": 380641280,
+          "heap": 44340816,
+          "gcUs": 0,
+          "embedUs": 11,
+          "readUs": 62,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 1,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": 2,
+          "digest": "99f294ba6ef1f02bcb78e73e665646e16d8124a82e32ec7b937c6135a5db974b",
+          "us": 37441,
+          "cpuUs": 32000,
+          "lagUs": 37514,
+          "rss": 380612608,
+          "heap": 34755864,
+          "gcUs": 5741,
+          "embedUs": 13,
+          "readUs": 53,
+          "serializationUs": 13,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 2,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": 2,
+          "digest": "6dab9a08bb81442fb3f1cb6e568130377054f0d7d0393c65f1a2c9cc53ecf12b",
+          "us": 37162,
+          "cpuUs": 47000,
+          "lagUs": 37209,
+          "rss": 380633088,
+          "heap": 36652432,
+          "gcUs": 0,
+          "embedUs": 50,
+          "readUs": 52,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 3,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": 2,
+          "digest": "41855f225282e666e4d60c6223e362af1b49b715aa67a5113f716b3145f46242",
+          "us": 28874,
+          "cpuUs": 15000,
+          "lagUs": 28920,
+          "rss": 380633088,
+          "heap": 37422032,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 53,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 4,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 4,
+          "digest": "c533aa05132caf71e6f2c2355897b6732860b9d7f8cddcd631d9726b3356791a",
+          "us": 34935,
+          "cpuUs": 31000,
+          "lagUs": 34981,
+          "rss": 380633088,
+          "heap": 38226216,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 53,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 5,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": 1,
+          "digest": "46232076c7c6ea2dddeed4e279ba0ae192b9497c89fb5ca31512b5a68e415659",
+          "us": 34149,
+          "cpuUs": 31000,
+          "lagUs": 34204,
+          "rss": 380633088,
+          "heap": 39040256,
+          "gcUs": 0,
+          "embedUs": 8,
+          "readUs": 48,
+          "serializationUs": 17,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 6,
+          "target": "146ae6b007473ad668907a69c73d5bb44b1ec1f15da81ffd9dac328e326b1e8e",
+          "rank": null,
+          "digest": "9a457b491e3746e12447a23513428a25e21b55c77e4bec0b53d63ded5a04b8a3",
+          "us": 31887,
+          "cpuUs": 32000,
+          "lagUs": 31928,
+          "rss": 380633088,
+          "heap": 39807600,
+          "gcUs": 0,
+          "embedUs": 9,
+          "readUs": 61,
+          "serializationUs": 12,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 7,
+          "target": "6365f2561a9e386c958aaf6a601a230a04b332a111deaa91f140fa6a4a35e7f6",
+          "rank": null,
+          "digest": "f4dd62751350b6df131a42a84e70a1d153e4508407a04fd7804dbb03af0a8ca2",
+          "us": 32879,
+          "cpuUs": 31000,
+          "lagUs": 32921,
+          "rss": 380633088,
+          "heap": 40527624,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 51,
+          "serializationUs": 19,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 8,
+          "target": "396a24b6dd9822867ba16348fb94d91143c1ae65fd0cc2b27839e121780e16bb",
+          "rank": null,
+          "digest": "6bdeec797edb00f21559ae2675e11dd60971705891e2a4d083fe9623607711a0",
+          "us": 30424,
+          "cpuUs": 31000,
+          "lagUs": 30465,
+          "rss": 380641280,
+          "heap": 41269536,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 55,
+          "serializationUs": 11,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 9,
+          "target": "05790f1443aef135e319bce8795cce1177d5d696768120e2d6a2faff28905622",
+          "rank": null,
+          "digest": "1831d2ae58f68ddce520fed6a63efc542756edf8d5c0b29411707241c0d166cd",
+          "us": 33865,
+          "cpuUs": 31000,
+          "lagUs": 33908,
+          "rss": 380641280,
+          "heap": 42037472,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 60,
+          "serializationUs": 9,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 10,
+          "target": "80bd5ab67baebac330b3d573ca2d89cb4b464f125a621faa50886e5c60e739bb",
+          "rank": 5,
+          "digest": "b7643769f92aaea1a6d7db3b3300c73f85c1238adf7e43fc577e9d22d0341640",
+          "us": 29899,
+          "cpuUs": 32000,
+          "lagUs": 29943,
+          "rss": 380641280,
+          "heap": 42795480,
+          "gcUs": 0,
+          "embedUs": 6,
+          "readUs": 57,
+          "serializationUs": 10,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        },
+        {
+          "id": 11,
+          "target": "2d1eabb04588cfe7765b3ed149b095dfcf06a66af46e7eabbb23b565b4e50d1a",
+          "rank": null,
+          "digest": "a7dd64025691f8237013b08f9d2c72ba8f84c5e51547676c4c62b0768302da5b",
+          "us": 33608,
+          "cpuUs": 31000,
+          "lagUs": 33669,
+          "rss": 380641280,
+          "heap": 43575192,
+          "gcUs": 0,
+          "embedUs": 7,
+          "readUs": 63,
+          "serializationUs": 15,
+          "reads": 20,
+          "embeds": 1,
+          "hits": 20
+        }
+      ],
+      "setupUs": 6797355
+    }
+  ],
+  "cold": {
+    "durationMs": 913.319,
+    "samples": 901,
+    "idle": 0,
+    "busy": 901,
+    "envelope": [],
+    "hottest": [
+      {
+        "file": "src/storage/driver.ts",
+        "name": "(anonymous)",
+        "self": 310,
+        "stack": 837
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "norm",
+        "self": 151,
+        "stack": 151
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "decode",
+        "self": 81,
+        "stack": 454
+      },
+      {
+        "file": "node:internal/crypto/hash",
+        "name": "update",
+        "self": 61,
+        "stack": 61
+      },
+      {
+        "file": "(other)",
+        "name": "(garbage collector)",
+        "self": 55,
+        "stack": 55
+      },
+      {
+        "file": "node:internal/crypto/hash",
+        "name": "Hash",
+        "self": 51,
+        "stack": 51
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "matrixFor",
+        "self": 35,
+        "stack": 615
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "scan",
+        "self": 28,
+        "stack": 28
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "__name",
+        "self": 23,
+        "stack": 32
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "valid",
+        "self": 19,
+        "stack": 64
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "checksum",
+        "self": 18,
+        "stack": 108
+      },
+      {
+        "file": "(other)",
+        "name": "(anonymous)",
+        "self": 17,
+        "stack": 846
+      },
+      {
+        "file": "node:internal/crypto/hash",
+        "name": "digest",
+        "self": 15,
+        "stack": 15
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "generation",
+        "self": 7,
+        "stack": 50
+      },
+      {
+        "file": "node:crypto",
+        "name": "createHash",
+        "self": 6,
+        "stack": 57
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "vectorRanks",
+        "self": 5,
+        "stack": 648
+      },
+      {
+        "file": "src/bc2/security/scope-isolation.ts",
+        "name": "opaque",
+        "self": 5,
+        "stack": 45
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "sensitive",
+        "self": 4,
+        "stack": 6
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "guard",
+        "self": 3,
+        "stack": 3
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "(anonymous)",
+        "self": 2,
+        "stack": 844
+      },
+      {
+        "file": "node:internal/timers",
+        "name": "insert",
+        "self": 2,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "ranked",
+        "self": 1,
+        "stack": 840
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "verified",
+        "self": 1,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/retrieval/rank-fusion.ts",
+        "name": "(anonymous)",
+        "self": 1,
+        "stack": 1
+      },
+      {
+        "file": "(other)",
+        "name": "(root)",
+        "self": 0,
+        "stack": 901
+      },
+      {
+        "file": "node:internal/timers",
+        "name": "processImmediate",
+        "self": 0,
+        "stack": 846
+      },
+      {
+        "file": "node:internal/process/task_queues",
+        "name": "runNextTicks",
+        "self": 0,
+        "stack": 846
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "candidates",
+        "self": 0,
+        "stack": 156
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "literalCandidates",
+        "self": 0,
+        "stack": 145
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "safeForContext",
+        "self": 0,
+        "stack": 38
+      }
+    ],
+    "project": [
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "(anonymous)",
+        "self": 2,
+        "stack": 844
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "ranked",
+        "self": 1,
+        "stack": 840
+      },
+      {
+        "file": "src/storage/driver.ts",
+        "name": "(anonymous)",
+        "self": 310,
+        "stack": 837
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "vectorRanks",
+        "self": 5,
+        "stack": 648
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "matrixFor",
+        "self": 35,
+        "stack": 615
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "decode",
+        "self": 81,
+        "stack": 454
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "candidates",
+        "self": 0,
+        "stack": 156
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "norm",
+        "self": 151,
+        "stack": 151
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "literalCandidates",
+        "self": 0,
+        "stack": 145
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "checksum",
+        "self": 18,
+        "stack": 108
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "valid",
+        "self": 19,
+        "stack": 64
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "generation",
+        "self": 7,
+        "stack": 50
+      },
+      {
+        "file": "src/bc2/security/scope-isolation.ts",
+        "name": "opaque",
+        "self": 5,
+        "stack": 45
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "safeForContext",
+        "self": 0,
+        "stack": 38
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "__name",
+        "self": 23,
+        "stack": 32
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "scan",
+        "self": 28,
+        "stack": 28
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "run",
+        "self": 0,
+        "stack": 19
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "search",
+        "self": 0,
+        "stack": 19
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "vectorCoverage",
+        "self": 0,
+        "stack": 12
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "sensitive",
+        "self": 4,
+        "stack": 6
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "visit",
+        "self": 0,
+        "stack": 6
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "revision",
+        "self": 0,
+        "stack": 4
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "guard",
+        "self": 3,
+        "stack": 3
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "verified",
+        "self": 1,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "encode",
+        "self": 0,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/retrieval/inference-pool.ts",
+        "name": "invoke",
+        "self": 0,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "incomplete",
+        "self": 0,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/retrieval/rank-fusion.ts",
+        "name": "(anonymous)",
+        "self": 1,
+        "stack": 1
+      },
+      {
+        "file": "src/storage/driver.ts",
+        "name": "adaptNodeSqliteStatement",
+        "self": 0,
+        "stack": 1
+      },
+      {
+        "file": "src/storage/driver.ts",
+        "name": "__name",
+        "self": 0,
+        "stack": 1
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "__name",
+        "self": 0,
+        "stack": 1
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "(anonymous)",
+        "self": 0,
+        "stack": 1
+      },
+      {
+        "file": "src/bc2/retrieval/inference-pool.ts",
+        "name": "(anonymous)",
+        "self": 0,
+        "stack": 1
+      },
+      {
+        "file": "src/bc2/retrieval/rank-fusion.ts",
+        "name": "fuseRanks",
+        "self": 0,
+        "stack": 1
+      }
+    ]
+  },
+  "warm": {
+    "durationMs": 2389.198,
+    "samples": 2312,
+    "idle": 0,
+    "busy": 2312,
+    "envelope": [],
+    "hottest": [
+      {
+        "file": "src/storage/driver.ts",
+        "name": "(anonymous)",
+        "self": 1889,
+        "stack": 2240
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "scan",
+        "self": 320,
+        "stack": 323
+      },
+      {
+        "file": "(other)",
+        "name": "(anonymous)",
+        "self": 20,
+        "stack": 27
+      },
+      {
+        "file": "(other)",
+        "name": "(garbage collector)",
+        "self": 19,
+        "stack": 19
+      },
+      {
+        "file": "src/bc2/retrieval/rank-fusion.ts",
+        "name": "(anonymous)",
+        "self": 8,
+        "stack": 8
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "(anonymous)",
+        "self": 5,
+        "stack": 2269
+      },
+      {
+        "file": "node:internal/crypto/hash",
+        "name": "update",
+        "self": 5,
+        "stack": 5
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "verifyHit",
+        "self": 4,
+        "stack": 13
+      },
+      {
+        "file": "src/storage/driver.ts",
+        "name": "__name",
+        "self": 4,
+        "stack": 6
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "revision",
+        "self": 3,
+        "stack": 31
+      },
+      {
+        "file": "src/bc2/retrieval/rank-fusion.ts",
+        "name": "fuseRanks",
+        "self": 3,
+        "stack": 11
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "fields",
+        "self": 3,
+        "stack": 3
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "ranked",
+        "self": 2,
+        "stack": 2254
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "candidates",
+        "self": 2,
+        "stack": 1868
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "vectorRanks",
+        "self": 2,
+        "stack": 325
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "verifyChunk",
+        "self": 2,
+        "stack": 9
+      },
+      {
+        "file": "node:internal/crypto/hash",
+        "name": "Hash",
+        "self": 2,
+        "stack": 3
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "guard",
+        "self": 2,
+        "stack": 3
+      },
+      {
+        "file": "(other)",
+        "name": "(program)",
+        "self": 2,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "literalCandidates",
+        "self": 1,
+        "stack": 1577
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "sensitive",
+        "self": 1,
+        "stack": 13
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "chunks",
+        "self": 1,
+        "stack": 7
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "search",
+        "self": 1,
+        "stack": 5
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "__name",
+        "self": 1,
+        "stack": 3
+      },
+      {
+        "file": "node:buffer",
+        "name": "fromString",
+        "self": 1,
+        "stack": 2
+      },
+      {
+        "file": "node:buffer",
+        "name": "toString",
+        "self": 1,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/retrieval/rank-fusion.ts",
+        "name": "queryIntent",
+        "self": 1,
+        "stack": 2
+      },
+      {
+        "file": "node:internal/buffer",
+        "name": "createUnsafeAlignedBuffer",
+        "self": 1,
+        "stack": 1
+      },
+      {
+        "file": "node:internal/crypto/hash",
+        "name": "digest",
+        "self": 1,
+        "stack": 1
+      },
+      {
+        "file": "node:internal/bootstrap/node",
+        "name": "get",
+        "self": 1,
+        "stack": 1
+      }
+    ],
+    "project": [
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "(anonymous)",
+        "self": 5,
+        "stack": 2269
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "ranked",
+        "self": 2,
+        "stack": 2254
+      },
+      {
+        "file": "src/storage/driver.ts",
+        "name": "(anonymous)",
+        "self": 1889,
+        "stack": 2240
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "candidates",
+        "self": 2,
+        "stack": 1868
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "literalCandidates",
+        "self": 1,
+        "stack": 1577
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "vectorRanks",
+        "self": 2,
+        "stack": 325
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "scan",
+        "self": 320,
+        "stack": 323
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "revision",
+        "self": 3,
+        "stack": 31
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "verified",
+        "self": 0,
+        "stack": 21
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "safeForContext",
+        "self": 0,
+        "stack": 16
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "verifyHit",
+        "self": 4,
+        "stack": 13
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "sensitive",
+        "self": 1,
+        "stack": 13
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "visit",
+        "self": 0,
+        "stack": 13
+      },
+      {
+        "file": "src/bc2/retrieval/rank-fusion.ts",
+        "name": "fuseRanks",
+        "self": 3,
+        "stack": 11
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "verifyChunk",
+        "self": 2,
+        "stack": 9
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "digest",
+        "self": 0,
+        "stack": 9
+      },
+      {
+        "file": "src/bc2/retrieval/rank-fusion.ts",
+        "name": "(anonymous)",
+        "self": 8,
+        "stack": 8
+      },
+      {
+        "file": "src/bc2/memory/episodic.ts",
+        "name": "chunks",
+        "self": 1,
+        "stack": 7
+      },
+      {
+        "file": "src/storage/driver.ts",
+        "name": "__name",
+        "self": 4,
+        "stack": 6
+      },
+      {
+        "file": "src/storage/driver.ts",
+        "name": "adaptNodeSqliteStatement",
+        "self": 0,
+        "stack": 6
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "search",
+        "self": 1,
+        "stack": 5
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "run",
+        "self": 0,
+        "stack": 4
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "fields",
+        "self": 3,
+        "stack": 3
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "guard",
+        "self": 2,
+        "stack": 3
+      },
+      {
+        "file": "src/bc2/security/memory-policy.ts",
+        "name": "__name",
+        "self": 1,
+        "stack": 3
+      },
+      {
+        "file": "src/bc2/retrieval/rank-fusion.ts",
+        "name": "queryIntent",
+        "self": 1,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/security/scope-isolation.ts",
+        "name": "opaque",
+        "self": 0,
+        "stack": 2
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "unit",
+        "self": 1,
+        "stack": 1
+      },
+      {
+        "file": "src/bc2/retrieval/hybrid-search.ts",
+        "name": "__name",
+        "self": 0,
+        "stack": 1
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "(anonymous)",
+        "self": 0,
+        "stack": 1
+      },
+      {
+        "file": "src/bc2/retrieval/vector-index.ts",
+        "name": "encode",
+        "self": 0,
+        "stack": 1
+      }
+    ]
+  }
+}

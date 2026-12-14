@@ -1,0 +1,38 @@
+{
+  "sources": {
+    "audit/consumer-types.mjs": "03a7d843656b83064f9b73cf239e28ebe802a5324d1a49db241e71124d45f28c",
+    "audit/consumer-types.mts": "23acfd3631067a96c5f2cd5bf6bc31aff17c070e82cd3b5282f924d3072620e5",
+    "tsup.config.ts": "2cadce1785a5633b5ec93f97f3dfc0c29902ad154ad5c6087b0a1ed35e680131",
+    "package.json": "cec0174be6bf3b4e052058bbc8025dd279679c6fb2f37630101e886915dd1bb0"
+  },
+  "node": "v26.13.1",
+  "ts": "5.9.3",
+  "entry": "dist/index.d.ts",
+  "imports": [
+    "http",
+    "stream",
+    "typescript"
+  ],
+  "sha256": "c35ced1d1211bf00a7262eeeefd5dc2d483d410022e55b1ad0ade2cd4a1d8061",
+  "javascriptMatches": 51,
+  "files": 82,
+  "missing": [
+    7016,
+    7006,
+    7006,
+    7006,
+    2578,
+    2578,
+    2578,
+    2578,
+    2578
+  ],
+  "valid": [],
+  "rejections": [
+    2339,
+    2339,
+    2353,
+    2322,
+    2339
+  ]
+}

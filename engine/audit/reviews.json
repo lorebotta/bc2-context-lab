@@ -1,0 +1,3308 @@
+[
+  {
+    "path": "kernel/src/tokenize.ts",
+    "oid": "5ced7d278df534f043730226e2588ca6ae51c151",
+    "intervals": [
+      [
+        1,
+        65
+      ]
+    ],
+    "responsibility": "Count CJK and estimate remaining text, optionally invoke BPE",
+    "invariant": "Thinking contributions must be finite and positive",
+    "risk": "BPE falls back to chars above 100000 characters. No certified deployment upper bound.",
+    "test": "tests/bc2-deployment.test.ts"
+  },
+  {
+    "path": "src/agent/envelope-client.ts",
+    "oid": "a6221e7d19c7df77c916acd155de635d4ada16f3",
+    "intervals": [
+      [
+        22,
+        119
+      ]
+    ],
+    "responsibility": "Choose create or append using the last acknowledged id",
+    "invariant": "Only promote the last sent anchor after a valid acknowledgement",
+    "risk": "Reusing a surviving anchor after a host-side fold can omit a changed prefix. The benchmark re-anchors.",
+    "test": "tests/envelope-client.test.ts"
+  },
+  {
+    "path": "src/server/protocol-guard.ts",
+    "oid": "51caa4d4e13b4596afdb3354e370a0754492b535",
+    "intervals": [
+      [
+        1,
+        94
+      ]
+    ],
+    "responsibility": "Inspect plugin lane request headers",
+    "invariant": "Reject the names absent from the protocol allowlist",
+    "risk": "Node fetch adds sec-fetch-mode and legacy watermark headers are rejected",
+    "test": "tests/protocol-guard.test.ts"
+  },
+  {
+    "path": "src/server/egress-lane-io.ts",
+    "oid": "3397f5f69e0c5f615c6f6d36834c483128dfd169",
+    "intervals": [
+      [
+        53,
+        53
+      ],
+      [
+        60,
+        61
+      ],
+      [
+        133,
+        232
+      ],
+      [
+        619,
+        674
+      ],
+      [
+        678,
+        787
+      ]
+    ],
+    "responsibility": "Prospectively allocate citation numbers from the storage diff",
+    "invariant": "Live stamps must match recorded row numbers. Capture the cursor before reading the view used to append a server-issued reply. Late responses must never overtake a concurrent append.",
+    "risk": "An insertion without a stamped rid leaves the kernel counter in charge",
+    "test": "tests/egress-rid-restart-e2e.test.ts, tests/server-issued-identity.test.ts"
+  },
+  {
+    "path": "src/storage/egress-block.ts",
+    "oid": "01313a57a61785b7fb4b1c44523d93ff1395a6a5",
+    "intervals": [
+      [
+        66,
+        67
+      ],
+      [
+        120,
+        127
+      ],
+      [
+        270,
+        402
+      ],
+      [
+        680,
+        681
+      ],
+      [
+        685,
+        685
+      ],
+      [
+        688,
+        688
+      ],
+      [
+        690,
+        690
+      ],
+      [
+        696,
+        696
+      ],
+      [
+        699,
+        699
+      ]
+    ],
+    "responsibility": "Rebuild raw to ref and ref to raw indexes from live rows",
+    "invariant": "The system row is outside the citation space. Head part wins. Keep the first successful BC2 cold-load acknowledgement local to the resident session, outside stored block data.",
+    "risk": "An idless row depends on a valid core id in its persisted JSON",
+    "test": "tests/bc2-proxy.test.ts, tests/egress-fold-atomic.test.ts"
+  },
+  {
+    "path": "src/storage/egress-state.ts",
+    "oid": "b41921e74bad35d5afbb871f9bb8f491e9572936",
+    "intervals": [
+      [
+        112,
+        113
+      ],
+      [
+        199,
+        241
+      ],
+      [
+        282,
+        282
+      ],
+      [
+        288,
+        288
+      ],
+      [
+        381,
+        382
+      ],
+      [
+        390,
+        685
+      ],
+      [
+        734,
+        936
+      ],
+      [
+        946,
+        980
+      ],
+      [
+        987,
+        988
+      ],
+      [
+        1006,
+        1006
+      ],
+      [
+        1044,
+        1044
+      ],
+      [
+        1046,
+        1046
+      ],
+      [
+        1105,
+        1105
+      ],
+      [
+        1107,
+        1107
+      ],
+      [
+        1128,
+        1129
+      ],
+      [
+        1168,
+        1294
+      ]
+    ],
+    "responsibility": "Construct structural keys and calculate row deltas. Read ordered live rows, check producing ops and shift insertion suffixes",
+    "invariant": "Replaying the delta must reproduce the proposed order with one-shot numbers. Only insertions stamp part_num. The rid addresses subsequent updates.",
+    "risk": "Positional fallback could cross anchors and assign retired ids after truncation. Unindexed correlated MAX may scan the flow per row, tail updates may scan an empty suffix Repeated linear searches during cold replay make a tail-only history quadratic.",
+    "test": "tests/bc2-egress.test.ts, tests/bc2-egress-index.test.ts, tests/egress-web-content-hydration.test.ts"
+  },
+  {
+    "path": "src/external-summary-http.ts",
+    "oid": "a6d8885625a511befb8ff2a78f85acee5fb9c766",
+    "intervals": [
+      [
+        1,
+        1
+      ],
+      [
+        206,
+        316
+      ]
+    ],
+    "responsibility": "Serialize external summary attempts and parse bounded responses",
+    "invariant": "Do not mix main and summary credentials. Propagate caller cancellation.",
+    "risk": "Concurrency across batches must include time reading the response",
+    "test": "tests/bc2-queue.test.ts"
+  },
+  {
+    "path": "src/fetch-util.ts",
+    "oid": "33b4791debfb47ced205ff555e0b4d192c080040",
+    "intervals": [
+      [
+        2,
+        3
+      ],
+      [
+        251,
+        399
+      ],
+      [
+        539,
+        548
+      ],
+      [
+        594,
+        635
+      ],
+      [
+        652,
+        670
+      ]
+    ],
+    "responsibility": "Select and retry transient transport failures. Share final fetch options across transports and rearm stream idle timers.",
+    "invariant": "An abort must not start another send Stopping the idle timer must leave client cancellation connected. A timeout in BC2 reports phase and budget without the private endpoint path.",
+    "risk": "The configured retry limit can exceed the BC2 maximum A late response may settle outside the caller's current request binding.",
+    "test": "tests/bc2-wire-budget.test.ts, tests/bc2-orchestrator.test.ts, tests/fix-15-abort-lifetime.test.ts, tests/external-summary-http.test.ts"
+  },
+  {
+    "path": "src/preflight.ts",
+    "oid": "c5642fe6e6e47544676daf022291c3bff25105dd",
+    "intervals": [
+      [
+        1,
+        253
+      ],
+      [
+        283,
+        284
+      ],
+      [
+        334,
+        335
+      ],
+      [
+        347,
+        347
+      ],
+      [
+        352,
+        352
+      ],
+      [
+        716,
+        717
+      ],
+      [
+        830,
+        855
+      ],
+      [
+        1565,
+        1639
+      ],
+      [
+        1667,
+        1667
+      ],
+      [
+        1683,
+        1683
+      ],
+      [
+        1687,
+        1687
+      ],
+      [
+        1695,
+        1695
+      ],
+      [
+        1858,
+        1859
+      ],
+      [
+        1958,
+        1958
+      ],
+      [
+        1979,
+        1979
+      ],
+      [
+        2000,
+        2000
+      ],
+      [
+        2077,
+        2100
+      ],
+      [
+        2150,
+        2150
+      ],
+      [
+        2152,
+        2153
+      ],
+      [
+        2168,
+        2168
+      ],
+      [
+        2176,
+        2177
+      ],
+      [
+        2183,
+        2184
+      ],
+      [
+        2214,
+        2214
+      ],
+      [
+        2224,
+        2224
+      ],
+      [
+        2227,
+        2227
+      ],
+      [
+        2233,
+        2233
+      ],
+      [
+        2301,
+        2303
+      ],
+      [
+        2306,
+        2307
+      ],
+      [
+        2317,
+        2317
+      ],
+      [
+        2330,
+        2330
+      ],
+      [
+        2334,
+        2335
+      ],
+      [
+        2337,
+        2341
+      ],
+      [
+        2372,
+        2373
+      ],
+      [
+        2380,
+        2380
+      ],
+      [
+        2382,
+        2542
+      ],
+      [
+        2586,
+        2586
+      ],
+      [
+        2692,
+        2693
+      ],
+      [
+        2705,
+        2705
+      ],
+      [
+        2715,
+        2716
+      ],
+      [
+        2736,
+        2741
+      ],
+      [
+        2779,
+        2779
+      ],
+      [
+        2930,
+        2931
+      ],
+      [
+        3077,
+        3077
+      ],
+      [
+        3164,
+        3165
+      ],
+      [
+        3176,
+        3179
+      ],
+      [
+        3202,
+        3202
+      ],
+      [
+        3272,
+        3273
+      ],
+      [
+        3313,
+        3326
+      ],
+      [
+        3445,
+        3445
+      ],
+      [
+        3452,
+        3452
+      ],
+      [
+        3472,
+        3472
+      ],
+      [
+        3538,
+        3555
+      ],
+      [
+        3573,
+        3574
+      ],
+      [
+        3586,
+        3589
+      ],
+      [
+        3635,
+        3636
+      ],
+      [
+        3642,
+        3642
+      ],
+      [
+        3719,
+        3719
+      ],
+      [
+        3777,
+        3777
+      ],
+      [
+        3811,
+        3812
+      ]
+    ],
+    "responsibility": "Pack ranges, manage retry accounting and compare the payload to its target",
+    "invariant": "An authoritative overflow arm outranks a stale model usage sample",
+    "risk": "The soft zone can lose an entire range to a small deficit. The coverage ratio alone does not detect queue starvation, and the CPU path has no per-round fold ceiling",
+    "test": "tests/preflight-compress.test.ts, tests/bc2-proxy.test.ts, tests/preflight-round-budget.test.ts, tests/issue4528-event-loop-yield.test.ts"
+  },
+  {
+    "path": "src/storage/driver.ts",
+    "oid": "bb6c2aa908835c814308ddf8258b0c5d68146095",
+    "intervals": [
+      [
+        1,
+        241
+      ]
+    ],
+    "responsibility": "Adapt node:sqlite statement and transaction semantics",
+    "invariant": "Preserve outer transactions and original errors on rollback",
+    "risk": "Shared statements must restore named columns even when a binding fails",
+    "test": "tests/bc2-egress-index.test.ts"
+  },
+  {
+    "path": "src/storage/schema.ts",
+    "oid": "cb119414bcb61ae92e7029da199eddd99abd3119",
+    "intervals": [
+      [
+        507,
+        548
+      ],
+      [
+        766,
+        813
+      ]
+    ],
+    "responsibility": "Detect retired egress schemas and recreate the development table pair",
+    "invariant": "Keep current shape intact and perform any replacement atomically. Look up current rows by session and rid with the corresponding flow producer.",
+    "risk": "Indexes created before the replacement can be discarded. Legacy dev shapes are destructive on the pin",
+    "test": "tests/bc2-egress-index.test.ts, tests/egress-web-content-hydration.test.ts"
+  },
+  {
+    "path": "src/storage/egress-record.ts",
+    "oid": "aa76c20296b3935757344d02ca8c58991fb79f05",
+    "intervals": [
+      [
+        45,
+        45
+      ],
+      [
+        72,
+        83
+      ],
+      [
+        747,
+        858
+      ],
+      [
+        860,
+        918
+      ],
+      [
+        979,
+        1049
+      ],
+      [
+        1215,
+        1346
+      ]
+    ],
+    "responsibility": "Persist canonical row content with element identity and part ordinal",
+    "invariant": "Allocations and orphan flags do not rewrite stored bytes. Commit both planes together. A measured fold cannot use the legacy message-only recovery. Keep the invariant error distinct from authority loss and client identity failures. Legacy adapters may omit the block ledger. Only persistent evidence for the same session can establish a stale fold. Pair the loaded cursor and view before diffing. An unverified cold replay must fail before send. Read the sequence before a generation orphan. A failed block read cannot justify a partial cold write. La lettura preventiva dei cursori non sostituisce il confronto nella transazione.",
+    "risk": "Recorded text can include a wire ACP tag. An embedded core ID already includes its part suffix and must not be encoded again.",
+    "test": "tests/bc2-proxy.test.ts, tests/bc2-egress-index.test.ts, tests/egress-fold-atomic.test.ts, tests/egress-assertions-8098.test.ts, tests/cache-fold-registration.test.ts, tests/server-issued-identity.test.ts, tests/egress-orphan-reconcile.test.ts"
+  },
+  {
+    "path": "src/server/handle.ts",
+    "oid": "7f55ac88eaff4ef19419cac7d6ac8930695536f8",
+    "intervals": [
+      [
+        2,
+        4
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        81,
+        81
+      ],
+      [
+        105,
+        105
+      ],
+      [
+        355,
+        369
+      ],
+      [
+        459,
+        460
+      ],
+      [
+        808,
+        808
+      ],
+      [
+        832,
+        833
+      ],
+      [
+        1335,
+        1361
+      ],
+      [
+        1656,
+        1704
+      ],
+      [
+        1995,
+        2155
+      ],
+      [
+        2310,
+        2333
+      ],
+      [
+        2973,
+        2974
+      ],
+      [
+        3122,
+        3123
+      ],
+      [
+        3409,
+        3410
+      ],
+      [
+        3447,
+        3470
+      ],
+      [
+        3568,
+        3569
+      ],
+      [
+        3605,
+        3606
+      ],
+      [
+        3781,
+        3871
+      ],
+      [
+        3954,
+        3955
+      ],
+      [
+        3970,
+        4031
+      ],
+      [
+        4046,
+        4046
+      ],
+      [
+        4052,
+        4052
+      ]
+    ],
+    "responsibility": "Bind request context to the conversation and repeat prepare and preflight under the session lock after upstream overflow",
+    "invariant": "After a confirmed upstream overflow an unchanged body must never become the retry candidate. A connected client requires a terminal response, including after the hold sends headers. Check the original decoded request, effective message ids and destination before consuming a pending fold. Recheck under the session lock. Il controllo consultivo del prefisso pubblico precede i metadati di costo e di riepilogo. In BC2 la richiesta già in coda deve superare il confronto della ricevuta prima di entrambe le operazioni, senza riacquisire la stessa coda. Sotto il lock verificare anche la revisione durevole prima di mutare la vista residente.",
+    "risk": "A byte change alone does not imply a token reduction, and the one-shot check still applies to managed sessions",
+    "test": "tests/bc2-wire-budget.test.ts, tests/bc2-orchestrator.test.ts, tests/bc2-proxy.test.ts, tests/bc2-proxy.test.ts (queued), tests/fork-side-request-lane.test.ts"
+  },
+  {
+    "path": "kernel/src/refs.ts",
+    "oid": "9cc915c5fa9199b4760c6f6d5b5fcf847f0527b5",
+    "intervals": [
+      [
+        1,
+        178
+      ]
+    ],
+    "responsibility": "Map raw ids to stable citations, protect siblings and allocate free numbers",
+    "invariant": "A new unprotected message takes an available valid ledger stamp before the counter. Existing numeric refs survive reassignment.",
+    "risk": "Conflicting or missing stamps allocate a different ref and an incorrect prior binding persists.",
+    "test": "tests/egress-rid-restart-e2e.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "kernel/src/prune.ts",
+    "oid": "2ddf786a5d7a6dca8f56ef7050a3c312020bc921",
+    "intervals": [
+      [
+        1,
+        247
+      ]
+    ],
+    "responsibility": "Apply active coverage by base id and exact sequence interval and plan summary anchors",
+    "invariant": "Summary ids are transient. Negative intervals never suppress raw messages. A visible originating compression call already carries its own summary.",
+    "risk": "Reservation against the raw view overallocates positions for hidden ids and fails to account for summary carriers.",
+    "test": "tests/bc2-egress-projection.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "kernel/src/truncate-tools.ts",
+    "oid": "8da1cf7c6a4c07b2dcf2deb431a733baed988d49",
+    "intervals": [
+      [
+        1,
+        149
+      ]
+    ],
+    "responsibility": "Produce bounded head and tail views for large eligible outputs and optionally text",
+    "invariant": "Replacement is strictly shorter, with a marker between retained windows. Retrieval and summary carriers are excluded from text candidates.",
+    "risk": "Id-keyed replacement affects duplicate ids. Caller must check identity, source availability, recent protection and the actual final budget.",
+    "test": "tests/bc2-managed-view.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "src/cache-ledger.ts",
+    "oid": "e11415b365b017871a75ede4e1d4bdbf587be27d",
+    "intervals": [
+      [
+        1,
+        1
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        552,
+        587
+      ],
+      [
+        897,
+        898
+      ],
+      [
+        905,
+        917
+      ],
+      [
+        1364,
+        1383
+      ],
+      [
+        1472,
+        1514
+      ],
+      [
+        1915,
+        2082
+      ],
+      [
+        2221,
+        2221
+      ]
+    ],
+    "responsibility": "Per-request captures and bounded calibration for reported context and provider rejection measurements",
+    "invariant": "Consume each final-wire pair once. Image-bearing samples cannot train a text multiplier. Publication requires consistent recent evidence. Keep the ordered measured fold group on its own resident session until matching SQLite acknowledgement. Le diagnosi del registro di utilizzo non devono riportare l'ID della sessione o il testo dell'eccezione.",
+    "risk": "The legacy slot has no per-request body identity. Origin and model alone cannot identify a deployment revision.",
+    "test": "tests/issue5952-image-calibration-contamination.test.ts, tests/bc2-usage.test.ts, tests/cache-fold-registration.test.ts, tests/egress-usage.test.ts"
+  },
+  {
+    "path": "src/util.ts",
+    "oid": "7ae12bfda0fb0c3de5e7cc75b32c65c085a56ebf",
+    "intervals": [
+      [
+        105,
+        255
+      ],
+      [
+        346,
+        574
+      ]
+    ],
+    "responsibility": "Apply text calibration provenance and normalize protocol-specific input and cache accounting. Recognize upstream context markers and parse request counts separately from the reported window.",
+    "invariant": "Treat inclusive prompts and split cache segments according to wire semantics and keep iteration context separate from aggregate billing. A generic HTTP 400 alone establishes no size verdict.",
+    "risk": "An undifferentiated cached prefix addition double-counts inclusive inputs. Unknown model stamps are tolerated by legacy readers. Error text can quote a marker out of context.",
+    "test": "tests/bc2-proxy.test.ts, tests/host-usage-postfold.test.ts, tests/cjk-context-overflow.test.ts, tests/context-overflow.test.ts, tests/issue4452-markerless-reject.test.ts"
+  },
+  {
+    "path": "src/server.ts",
+    "oid": "801d3fa2edd92f8455d2bb1aaa1bf5bfbb6dd22c",
+    "intervals": [
+      [
+        1,
+        1
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        80,
+        80
+      ],
+      [
+        91,
+        91
+      ],
+      [
+        158,
+        159
+      ],
+      [
+        697,
+        697
+      ],
+      [
+        813,
+        813
+      ],
+      [
+        863,
+        888
+      ],
+      [
+        934,
+        934
+      ],
+      [
+        3530,
+        3531
+      ],
+      [
+        4050,
+        4051
+      ],
+      [
+        4089,
+        4090
+      ],
+      [
+        4267,
+        4267
+      ],
+      [
+        4285,
+        4285
+      ],
+      [
+        4642,
+        4644
+      ],
+      [
+        4672,
+        4673
+      ],
+      [
+        4678,
+        4679
+      ],
+      [
+        4682,
+        4682
+      ],
+      [
+        4706,
+        4710
+      ],
+      [
+        4712,
+        4712
+      ],
+      [
+        4714,
+        4714
+      ],
+      [
+        4731,
+        4732
+      ],
+      [
+        4796,
+        4853
+      ]
+    ],
+    "responsibility": "Recalculate post-fold context and handle aborted preflight",
+    "invariant": "A disconnected abort spends one attempt and forbids forwarding. A storage fault terminates the HTTP request before upstream dispatch and retains the invariant marker.",
+    "risk": "The pin assumes aborted always means the client is gone. An internal deadline needs a distinct terminal response.",
+    "test": "tests/preflight-one-shot-gate.test.ts, tests/bc2-proxy.test.ts, tests/egress-assertions-8098.test.ts"
+  },
+  {
+    "path": "src/launcher.ts",
+    "oid": "ee4bf8171284a29b89fe007c0d0c99e453fc62ed",
+    "intervals": [
+      [
+        40,
+        61
+      ],
+      [
+        216,
+        261
+      ],
+      [
+        715,
+        722
+      ],
+      [
+        2847,
+        2868
+      ],
+      [
+        3809,
+        3976
+      ],
+      [
+        4180,
+        4285
+      ],
+      [
+        4589,
+        4643
+      ],
+      [
+        6050,
+        6086
+      ],
+      [
+        6500,
+        6612
+      ],
+      [
+        7016,
+        7037
+      ],
+      [
+        7225,
+        7250
+      ],
+      [
+        7952,
+        7970
+      ]
+    ],
+    "responsibility": "Compute requested model window maps and initialize detached proxy environment",
+    "invariant": "Compare the same model map on both sides of attachment without leaking ambient launcher channels",
+    "risk": "An empty passed map may fall back to the ambient one even when the child strips that variable.",
+    "test": "tests/issue3436-native-proxy-reuse.test.ts, tests/launcher.test.ts, tests/e2e/e2e-codex-fake.test.ts"
+  },
+  {
+    "path": "src/client-config.ts",
+    "oid": "c935275445e247926319fb851abfc086726cdfd3",
+    "intervals": [
+      [
+        8,
+        8
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        33,
+        60
+      ],
+      [
+        388,
+        417
+      ],
+      [
+        1127,
+        1129
+      ],
+      [
+        1695,
+        1909
+      ],
+      [
+        2143,
+        2213
+      ]
+    ],
+    "responsibility": "Collect per-client model windows and output limits from local configuration",
+    "invariant": "A scoped launch only reads its client map",
+    "risk": "Unscoped maxima may exceed a deployment limit. Inherited keys can interfere with model and provider lookup.",
+    "test": "tests/e2e/e2e-codex-fake.test.ts, tests/launcher-max-outputs.test.ts"
+  },
+  {
+    "path": "src/server/prepare-openai.ts",
+    "oid": "e0a58a82582b73bc330c6ae2ea70663f6fe342ea",
+    "intervals": [
+      [
+        320,
+        320
+      ],
+      [
+        347,
+        348
+      ],
+      [
+        410,
+        410
+      ],
+      [
+        415,
+        415
+      ],
+      [
+        557,
+        557
+      ],
+      [
+        916,
+        957
+      ]
+    ],
+    "responsibility": "Record the outgoing view and rebuild the OpenAI Chat message list from the ledger",
+    "invariant": "Identity and invariant faults propagate. The alternate reconstruction changes role only for summary carriers.",
+    "risk": "An independent trial must avoid the recording side effect and retain assistant hardening.",
+    "test": "tests/bc2-proxy.test.ts, tests/wire-contract.test.ts"
+  },
+  {
+    "path": "src/server/prepare-anthropic.ts",
+    "oid": "b056193fd01ce2f57c392ca1bbe8eacc5f2acd52",
+    "intervals": [
+      [
+        59,
+        59
+      ],
+      [
+        259,
+        356
+      ],
+      [
+        415,
+        415
+      ],
+      [
+        668,
+        708
+      ],
+      [
+        861,
+        861
+      ]
+    ],
+    "responsibility": "Carry client or cumulative cache breakpoints into the Anthropic rendering",
+    "invariant": "Cache marks stay within the shared budget and avoid transient tails. Plugin mode retains client ownership. Carry the recorded prefix into append even when assistant messages merge on the wire.",
+    "risk": "Reconstructing without the marks breaks equality. Rescaled media need a separate comparison.",
+    "test": "tests/bc2-proxy.test.ts, tests/wire-contract.test.ts, tests/envelope-e2e.test.ts"
+  },
+  {
+    "path": "src/server/prepare-google.ts",
+    "oid": "d7a9694a3d04429a995c039a4925df8ab6aec154",
+    "intervals": [
+      [
+        50,
+        50
+      ],
+      [
+        168,
+        265
+      ],
+      [
+        319,
+        319
+      ],
+      [
+        499,
+        525
+      ],
+      [
+        642,
+        642
+      ]
+    ],
+    "responsibility": "Capture Google egress messages before system injection and render model-specific contents",
+    "invariant": "Image rescaling applies to outbound copies. Keep standing system instructions stable across folds. Only fresh tail content needs Google conversion for the append record.",
+    "risk": "Replacing a whole input array can drop a trailing nudge or change the system anchor.",
+    "test": "tests/bc2-proxy.test.ts, tests/wire-contract.test.ts, tests/envelope-e2e.test.ts"
+  },
+  {
+    "path": "src/server/prepare-responses.ts",
+    "oid": "77bfced60b82416803cf2e72dfad49f2e11ce433",
+    "intervals": [
+      [
+        60,
+        60
+      ],
+      [
+        286,
+        378
+      ],
+      [
+        498,
+        498
+      ],
+      [
+        725,
+        753
+      ],
+      [
+        913,
+        913
+      ]
+    ],
+    "responsibility": "Record Responses conversation rows with projection system parts and optional previous response anchor",
+    "invariant": "A declared previous response cannot silently replace or retire ledger rows. Preserve client IDs across item projection and check replay before forwarding.",
+    "risk": "Injecting the developer prompt occurs separately. The initial operation sequence cannot be inferred by adding one to message count.",
+    "test": "tests/bc2-proxy.test.ts, tests/wire-contract.test.ts, tests/envelope-e2e.test.ts"
+  },
+  {
+    "path": "src/encrypt.ts",
+    "oid": "9a517841352d46d4266519891db790c87632d55c",
+    "intervals": [
+      [
+        1,
+        189
+      ]
+    ],
+    "responsibility": "Encode and decode AES-GCM and zstd session envelopes, parse the environment key and read legacy plaintext.",
+    "invariant": "Fresh nonce per encrypted save. Decrypt and verify before inflation. Encode zstd only for smaller bodies.",
+    "risk": "No explicit inflated size bound here. The v1 mode does not enter GCM AAD. Unknown modes fall through to raw bytes. The compression option comment disagrees with the false default.",
+    "test": "tests/persist-encryption.test.ts, tests/persist-zstd.test.ts"
+  },
+  {
+    "path": "tests/persist-encryption.test.ts",
+    "oid": "7e491e8667966ed3c5df0acc3a0ac407e0c0eb2c",
+    "intervals": [
+      [
+        1,
+        243
+      ]
+    ],
+    "responsibility": "Exercise key rejection, integrity, mixed formats, orphan cleanup and downgrade behavior.",
+    "invariant": "Boot must leave existing files intact until an explicit save.",
+    "risk": "Default SQLite writes no plaintext fixture file and cancelAll can leave a handle open on Windows. The authentication test changes a tag byte only.",
+    "test": "tests/persist-encryption.test.ts"
+  },
+  {
+    "path": "scripts/update-storage-corpus.ts",
+    "oid": "5545a8e34528d7efa298b7a5afc2fd1fa2fb7c14",
+    "intervals": [
+      [
+        441,
+        462
+      ]
+    ],
+    "responsibility": "Specify the framed twin of the folded session.",
+    "invariant": "The loaded digest must match the folded manifest entry.",
+    "risk": "Executing this generator rewrites fixtures and depends on runtime storage defaults. Only the pinned source excerpt was inspected.",
+    "test": "tests/storage-corpus.test.ts"
+  },
+  {
+    "path": "tests/fix-401-storage.test.ts",
+    "oid": "88202fcae61006741856b48edb95bd26d7d4aa0f",
+    "intervals": [
+      [
+        1,
+        153
+      ]
+    ],
+    "responsibility": "Check deduplication of equivalent leaf copies, a single startup walk and one-time session relabeling.",
+    "invariant": "302 records remain on disk with one read each. The completion marker prevents a repeated migration.",
+    "risk": "Raw file assertions need the legacy writer. The read counter patches the shared fs object.",
+    "test": "tests/fix-401-storage.test.ts"
+  },
+  {
+    "path": "tests/session-gc.test.ts",
+    "oid": "0e937a2ec88c14dac8a4739f15b460b57b8d9d17",
+    "intervals": [
+      [
+        1,
+        58
+      ],
+      [
+        91,
+        142
+      ],
+      [
+        365,
+        397
+      ],
+      [
+        558,
+        714
+      ]
+    ],
+    "responsibility": "Check preservation during pending saves, companion errors and measurement of raw inputs across an image turn.",
+    "invariant": "Fresh in-memory data survives GC. An unreadable or unusual companion keeps both files. Image bytes contribute to cost.",
+    "risk": "Index-only writes can settle before the GC stat. Windows cleanup fails with an open database.",
+    "test": "tests/session-gc.test.ts"
+  },
+  {
+    "path": "src/persist.ts",
+    "oid": "5075945575c9eaac1f330a16362a55888949d34a",
+    "intervals": [
+      [
+        7,
+        7
+      ],
+      [
+        37,
+        37
+      ],
+      [
+        44,
+        44
+      ],
+      [
+        503,
+        504
+      ],
+      [
+        1086,
+        1132
+      ],
+      [
+        1814,
+        2031
+      ],
+      [
+        2032,
+        2070
+      ],
+      [
+        2170,
+        2178
+      ],
+      [
+        2212,
+        2227
+      ],
+      [
+        2652,
+        2660
+      ],
+      [
+        3167,
+        3195
+      ],
+      [
+        3615,
+        3672
+      ],
+      [
+        3793,
+        3813
+      ],
+      [
+        3924,
+        4030
+      ],
+      [
+        4248,
+        4260
+      ],
+      [
+        4416,
+        4419
+      ],
+      [
+        4432,
+        4462
+      ],
+      [
+        4496,
+        4538
+      ]
+    ],
+    "responsibility": "Schedule legacy or index-only saves, count pending work and select records during bounded startup.",
+    "invariant": "A coalesced build reads its session when executed. Count actual decoded bytes for the warm set. Cold aliases remain discoverable. The synchronous egress lookup is unavailable when the replica is not ready. Only transfer the read snapshot when building the resident session from the chosen unified view. A newer legacy envelope may win the selection. Nel recupero esplicito controllare le scritture attive oltre al timer. Usare la lettura unificata senza import né salvataggi e invalidare le prove di durata precedenti al cambio. Le diagnosi del registro di utilizzo non devono riportare l'ID della sessione o il testo dell'eccezione.",
+    "risk": "A private candidate passed to scheduleSave can become durable. The warm-set check follows full inflation and cannot serve as its allocation limit.",
+    "test": "tests/preflight-transport-recovery.test.ts, tests/session-gc.test.ts, tests/storage-corpus.test.ts, tests/issue3573-cold-load-diagnostics.test.ts, tests/issue5408-frozen-recovery.test.ts, tests/egress-web-content-hydration.test.ts, tests/server-issued-identity.test.ts, tests/bc2-proxy.test.ts, tests/egress-usage.test.ts"
+  },
+  {
+    "path": "src/dead-ranges.ts",
+    "oid": "78325e5390d208c2e69634363f5db0509562fb0c",
+    "intervals": [
+      [
+        1,
+        107
+      ]
+    ],
+    "responsibility": "Keep a bounded list of structurally empty compressible ranges.",
+    "invariant": "Wake an entry if any covering block disappears. Exact range keys do not suppress a wider interval.",
+    "risk": "Both insertion and pruning call markDirty, which queues a save and advances the revision. Use the live session only.",
+    "test": "tests/dead-ranges.test.ts, tests/preflight-dead-ranges.test.ts, tests/preflight-transport-recovery.test.ts"
+  },
+  {
+    "path": "kernel/src/types.ts",
+    "oid": "8d0a0542c75126ea8e3c1f29c56e2fb6b2c67718",
+    "intervals": [
+      [
+        1,
+        174
+      ]
+    ],
+    "responsibility": "Describe projected messages, immutable host timestamps, ledger sequences, checkpoint carriers, coverage and nudge accounting.",
+    "invariant": "Message roles, tool-call identities and summary carriers retain their meaning. Sequence intervals require exact contiguous coverage. Tier growth baselines are independent.",
+    "risk": "Text and ownership can change while raw ids are unchanged. Display spans alone do not prove exact coverage.",
+    "test": "tests/preflight-transport-recovery.test.ts, tests/issue2952-preflight-tier-recovery.test.ts"
+  },
+  {
+    "path": "kernel/src/state.ts",
+    "oid": "f745c7266583943bb0ffa061cb8699ae881c6bea",
+    "intervals": [
+      [
+        1,
+        100
+      ]
+    ],
+    "responsibility": "Initialize kernel state, allocate monotonically advancing ids and compute active coverage, carriers, tier and generation.",
+    "invariant": "Only active blocks contribute effective message ids, promote on survival and keep live checkpoint carriers protected.",
+    "risk": "Id allocation assumes a valid initial counter. A speculative survival update on shared blocks would alter later selection.",
+    "test": "tests/issue2952-preflight-tier-recovery.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "tests/egress-bench.test.ts",
+    "oid": "701757f87c63411ee9f3ef3585cc35d392b457c9",
+    "intervals": [
+      [
+        1,
+        284
+      ]
+    ],
+    "responsibility": "Replay 300 growing plugin turns against a synthetic loopback model on each of three fresh stores.",
+    "invariant": "Compare the median steady p50 and the median steady maximum over all three runs against the committed baseline, with the original 20 percent slack.",
+    "risk": "The retired watermark headers do not exercise the current envelope protocol. An absent baseline only calibrates. Timing starts at client serialization and stops on headers.",
+    "test": "tests/egress-bench.test.ts, audit/egress-performance.test.ts"
+  },
+  {
+    "path": "tests/e2e/bench/egress-bench.baseline.json",
+    "oid": "f69efbf1faa35f3015425776fba785f42710fae8",
+    "intervals": [
+      [
+        1,
+        8
+      ]
+    ],
+    "responsibility": "Record historical plugin timings and workload dimensions.",
+    "invariant": "The reference p50 of 201 ms and maximum of 300 ms stay fixed for the three 300-turn runs.",
+    "risk": "The file contains no machine description or protocol revision and cannot establish cross-machine speedup.",
+    "test": "audit/egress-performance.test.ts"
+  },
+  {
+    "path": "kernel/src/media-refs.ts",
+    "oid": "44411611dec24c203b78ae894480717bb72d583a",
+    "intervals": [
+      [
+        1,
+        247
+      ]
+    ],
+    "responsibility": "Collect durable media handles across wire sidecars, filter short-lived URLs and preserve an ordered deduplicated section on folds and distillations.",
+    "invariant": "The marker and list use exact line-based parsing. Direct messages precede inherited handles. Expiring URLs are filtered on carry-forward too.",
+    "risk": "Classification is heuristic. Encoded key names and raw line breaks in handles deserve further review. When there are no handles, model-written sections would be retained by appendMediaRefsSection.",
+    "test": "tests/preflight-transport-recovery.test.ts, tests/fold-image-note-lookup.test.ts, tests/wire-contract.test.ts"
+  },
+  {
+    "path": "src/stream.ts",
+    "oid": "034d36274f9764639f640da772ac7e7c65f717f1",
+    "intervals": [
+      [
+        5,
+        5
+      ],
+      [
+        198,
+        198
+      ],
+      [
+        207,
+        207
+      ],
+      [
+        262,
+        262
+      ],
+      [
+        1099,
+        1155
+      ],
+      [
+        1319,
+        1320
+      ],
+      [
+        1559,
+        1687
+      ],
+      [
+        1924,
+        1924
+      ],
+      [
+        1983,
+        1983
+      ]
+    ],
+    "responsibility": "Collect currently rendered summary fragments and reject exact copies. Apply upstream checks for coverage, wrapped image notes and net saved tokens before state assignment.",
+    "invariant": "Earlier blocks must not lose active coverage. A fragment copied verbatim cannot become a replacement summary. Notes count toward net cost.",
+    "risk": "The display detector returns no hits on rewrite errors. These checks cover individual applications. A rejected second step can leave an earlier one applied.",
+    "test": "tests/stub-resubmission-guard.test.ts, tests/issue2952-preflight-tier-recovery.test.ts"
+  },
+  {
+    "path": "kernel/src/hide-consumed.ts",
+    "oid": "856d86a01beda59d2274191b78c5536a1b97ba54",
+    "intervals": [
+      [
+        186,
+        230
+      ],
+      [
+        337,
+        482
+      ],
+      [
+        710,
+        751
+      ]
+    ],
+    "responsibility": "Compact compress tool arguments, classify carriers by call id or quoted ranges and track consumption and orphan sweeps.",
+    "invariant": "Keep carriers of recoverable inactive blocks visible and preserve the original argument container shape. Stub text uses a bounded prefix.",
+    "risk": "A stub can be mistaken for the full summary. Visibility depends on prior steps and on the identity of the tool call.",
+    "test": "tests/stub-resubmission-guard.test.ts, tests/issue2952-preflight-tier-recovery.test.ts"
+  },
+  {
+    "path": "src/server/envelope.ts",
+    "oid": "3bb70e71dab9fa261fb54e3214e3496d08ff9b0f",
+    "intervals": [
+      [
+        1,
+        532
+      ]
+    ],
+    "responsibility": "Validate four wire envelope lanes, resolve live and retired anchors, reject replay, reconstruct the prefix and assign element ids for stage zero.",
+    "invariant": "An append must extend a known anchor. Include every sibling row of a split element. Replay compares all live rows. Metadata may not escape to providers.",
+    "risk": "The same serving view is loaded three times for a minimal append. Reuse across preparation boundaries could miss changes. Anthropic content shape accepts null and arbitrary objects before conversion.",
+    "test": "tests/envelope-e2e.test.ts, tests/envelope-unit.test.ts, tests/envelope-wire-roundtrip.test.ts"
+  },
+  {
+    "path": "kernel/src/wire/anthropic.ts",
+    "oid": "d02de3ff5683b5402977ee298b88e7e932bfdc6a",
+    "intervals": [
+      [
+        1,
+        160
+      ]
+    ],
+    "responsibility": "Declare content blocks, harvest system cache controls, convert text and tool uses into canonical messages.",
+    "invariant": "The converter iterates non-string content and reads each block type. Argument text retains insertion order independently of canonical identity.",
+    "risk": "Null and non-iterable content break conversion if the envelope admits them.",
+    "test": "tests/envelope-unit.test.ts, tests/envelope-e2e.test.ts, tests/wire-contract.test.ts"
+  },
+  {
+    "path": "kernel/src/wire/google.ts",
+    "oid": "c7976c64bb3ffe0dccd9321314743d302e8d200c",
+    "intervals": [
+      [
+        72,
+        137
+      ]
+    ],
+    "responsibility": "Extract system text and map function results before their user message with deterministic pairing.",
+    "invariant": "Each part must be a readable object. The wire id takes precedence over pairing by name.",
+    "risk": "Null parts break conversion. Envelope validation does not cover unrelated body fields such as systemInstruction.",
+    "test": "tests/envelope-unit.test.ts, tests/envelope-e2e.test.ts"
+  },
+  {
+    "path": "kernel/src/wire/openai.ts",
+    "oid": "a398bbf74f05ab519db30fdf119f28b3340e444f",
+    "intervals": [
+      [
+        105,
+        182
+      ]
+    ],
+    "responsibility": "Map Chat user parts including individual strings, text objects, images and opaque sidecars.",
+    "invariant": "Separate text parts produce individual cores. Preserve string array support independently of stricter block protocols.",
+    "risk": "One common strict block validator across all four protocols would reject legitimate Chat input.",
+    "test": "tests/envelope-unit.test.ts, tests/envelope-wire-roundtrip.test.ts"
+  },
+  {
+    "path": "src/error-dump.ts",
+    "oid": "e9d32e16e34663097d004d989a62bb4c20cd6bf1",
+    "intervals": [
+      [
+        1,
+        149
+      ]
+    ],
+    "responsibility": "Write optional diagnostic files for rejected requests and preflight summary exchanges.",
+    "invariant": "Cap text by encoded length, reserve the plaintext banner, avoid partial surrogate pairs and create files exclusively even on timestamp collisions.",
+    "risk": "The summary incident includes both request and provider response in plaintext. BC2 suppresses this call. Main relay diagnostics still need a separate policy.",
+    "test": "tests/error-dump.test.ts, tests/error-dump-collision.test.ts, tests/preflight-transport-recovery.test.ts"
+  },
+  {
+    "path": "src/server/fastpath-scan.ts",
+    "oid": "c911cc0fc0530f64a0688c120e58f0802d72c85a",
+    "intervals": [
+      [
+        1,
+        48
+      ]
+    ],
+    "responsibility": "Synthesize a top-level Chat request from spans while deferring the messages array.",
+    "invariant": "A null messages marker is only a placeholder. The full body is needed for ingress screening.",
+    "risk": "Scanning only the synthesized view misses sensitive messages on large resends.",
+    "test": "tests/bc2-proxy.test.ts, tests/fastpath-json-grammar.test.ts"
+  },
+  {
+    "path": "src/decompress-shared.ts",
+    "oid": "0b3602ae135249ac292c52ce0c1a6a2233c01f48",
+    "intervals": [
+      [
+        1,
+        1
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        175,
+        176
+      ],
+      [
+        324,
+        373
+      ],
+      [
+        377,
+        480
+      ],
+      [
+        486,
+        602
+      ],
+      [
+        833,
+        1017
+      ]
+    ],
+    "responsibility": "Render covered spans, restore ranges, follow derived sessions, rank lexical hits and add original-text hits.",
+    "invariant": "Keep literal no-match, local plan-aware ranking, no duplicate original when the summary was selected, and match stored raw ids before restoring.",
+    "risk": "The parent chain and explicit target lookups are not permission checks. Retired raw ids lose display spans after egress hydration.",
+    "test": "tests/search-context-cross-session.test.ts, tests/issue1333-derived-inheritance.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "src/state-hydration.ts",
+    "oid": "8bd9b10b4d5048559292e54e06110eebdead1c70",
+    "intervals": [
+      [
+        1,
+        111
+      ]
+    ],
+    "responsibility": "Hydrate kernel fields and derive the persisted field list from the same merge.",
+    "invariant": "Probe optional timestamp high-water marks explicitly. Preserve empty legacy keys and scrub outbound-only turn separators.",
+    "risk": "New conditionally present fields need an explicit probe or they disappear from unified rebuilds.",
+    "test": "tests/search-context-cross-session.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "scripts/check-test-import-graph.mjs",
+    "oid": "43486a39fb06a9df81e4c83fab905ff125a303ff",
+    "intervals": [
+      [
+        1,
+        153
+      ]
+    ],
+    "responsibility": "Map imports from tsup entries and reject unlabelled tests of retired modules.",
+    "invariant": "Both production traversal and test imports must resolve to Git paths.",
+    "risk": "Windows path separators silently dropped all edges. Textual import matching also counts type edges.",
+    "test": "audit/import-gate.test.ts"
+  },
+  {
+    "path": "LICENSE",
+    "oid": "eba0939b44fcea224b18b508937a133c51a47d21",
+    "intervals": [
+      [
+        1,
+        57
+      ]
+    ],
+    "responsibility": "Root permission text and additional attribution term in English and Chinese.",
+    "invariant": "Preserve the complete license and identify both linked projects in user documentation.",
+    "risk": "The npm license field alone does not mention the additional term.",
+    "test": "audit/package-notices.test.ts"
+  },
+  {
+    "path": "kernel/LICENSE",
+    "oid": "7f029272dee51ea6aba2c6559e7778e2a4877b5c",
+    "intervals": [
+      [
+        1,
+        57
+      ]
+    ],
+    "responsibility": "Permission text and additional acp-kernel attribution term.",
+    "invariant": "Preserve the original text alongside the bundled kernel.",
+    "risk": "A package that only carries the root LICENSE omits this specific text.",
+    "test": "audit/package-notices.test.ts"
+  },
+  {
+    "path": "pi-subagents/LICENSE",
+    "oid": "895900fcd25c1bfdb6da191fc5940eb8478262cd",
+    "intervals": [
+      [
+        1,
+        21
+      ]
+    ],
+    "responsibility": "MIT permission text for the inlined Pi component.",
+    "invariant": "Carry the original copyright and permission text with the distribution.",
+    "risk": "A file dependency may be bundled without its license file.",
+    "test": "audit/package-notices.test.ts"
+  },
+  {
+    "path": "package.json",
+    "oid": "339c3e29219726aa8932dbad8839c382b97ca88f",
+    "intervals": [
+      [
+        1,
+        131
+      ]
+    ],
+    "responsibility": "Top-level npm files, exports, CLI, scripts, host registrations and dependencies.",
+    "invariant": "Retain all existing package paths and include fork notices without packaging source-only files.",
+    "risk": "Nested paths in files also admit README documents. The root package export selects the dsh adapter.",
+    "test": "audit/package-notices.test.ts"
+  },
+  {
+    "path": "tsup.config.ts",
+    "oid": "d32dd4f364d7c048b958e39cbe74cd4e6692aed6",
+    "intervals": [
+      [
+        1,
+        119
+      ]
+    ],
+    "responsibility": "Node shared chunks and browser client with separate loader wrapper.",
+    "invariant": "Ship sibling chunks, retain explicit external boundaries and the Pi alias.",
+    "risk": "Transitive dependencies included at build time are not described by runtime dependencies alone.",
+    "test": "audit/package-notices.test.ts"
+  },
+  {
+    "path": "kernel/tsup.config.ts",
+    "oid": "a4eceea152b93529ea2e3dce454029706a357b21",
+    "intervals": [
+      [
+        1,
+        15
+      ]
+    ],
+    "responsibility": "Four ESM kernel entries with source maps.",
+    "invariant": "Keep source maps of intermediate builds outside the final npm package.",
+    "risk": "The root bundler takes built files as inputs. The kernel is not an external package at runtime.",
+    "test": "audit/package-notices.test.ts"
+  },
+  {
+    "path": "pi-subagents/tsup.config.ts",
+    "oid": "ef506c57091d64f24bae131dac05572ce65ba87e",
+    "intervals": [
+      [
+        1,
+        24
+      ]
+    ],
+    "responsibility": "ESM subagent build with external host imports, inlined typebox and a version define.",
+    "invariant": "Distinguish bundled typebox from external host peers when gathering notices.",
+    "risk": "Intermediate bundling can mask third-party code from a final dependency scan.",
+    "test": "audit/package-notices.test.ts"
+  },
+  {
+    "path": "scripts/write-build-info.mjs",
+    "oid": "b0599d5ba3402b09c0650f3e8228d176e30d03e8",
+    "intervals": [
+      [
+        1,
+        97
+      ]
+    ],
+    "responsibility": "Stamp the build via Git and environment, emit the Pi re-export and copy registry data.",
+    "invariant": "Keep the stable Pi path and byte-identical snapshot when present. Local builds default to dev.",
+    "risk": "A missing snapshot only warns. Git failures can hide dirty state. The channel warning echoes invalid input.",
+    "test": "audit/current-package.test.ts"
+  },
+  {
+    "path": "src/version.ts",
+    "oid": "c90707487c82316251c7ca7ee258d31d468e9765",
+    "intervals": [
+      [
+        1,
+        185
+      ]
+    ],
+    "responsibility": "Locate package metadata from ESM paths and describe a stamp, checkout or matching install pin.",
+    "invariant": "Bound the root walk and Git probes. Only the matching version's pin wins. Old stamps may lack a date.",
+    "risk": "A cached nonempty stamp commit need not match the checkout. Ref syntax accepted by Git can exceed the parser's subset.",
+    "test": "tests/build-info.test.ts"
+  },
+  {
+    "path": "tests/build-info.test.ts",
+    "oid": "04e5943e1884ce19d1a52748412f78ab7d880a21",
+    "intervals": [
+      [
+        1,
+        191
+      ]
+    ],
+    "responsibility": "Test fallback Git subprocess options, source parsing, display precedence, CLI and loopback endpoints.",
+    "invariant": "Failed Git probes stay silent. A built CLI reports a version, build time and channel.",
+    "risk": "Built cases skip without dist. A closed probe does not reserve the port. Endpoint matches alone do not prove equal commits.",
+    "test": "tests/build-info.test.ts"
+  },
+  {
+    "path": "src/agent/pi-host-stub.ts",
+    "oid": "ec1cc9c91220d0f423d2b55a47e537a6f114d01a",
+    "intervals": [
+      [
+        1,
+        8
+      ]
+    ],
+    "responsibility": "Export the canonical config directory for the bundled Pi agent alias.",
+    "invariant": "Keep CONFIG_DIR_NAME equal to .pi without a runtime host dependency.",
+    "risk": "A new runtime host import would require separate review of this alias.",
+    "test": "tests/pi-host-stub.test.ts"
+  },
+  {
+    "path": "tests/pi-host-stub.test.ts",
+    "oid": "6ec8e25d8b2e1604a504f452e11703d2ced41a3d",
+    "intervals": [
+      [
+        1,
+        17
+      ]
+    ],
+    "responsibility": "Read the TypeScript alias as a namespace and assert the config directory.",
+    "invariant": "Pin the exact exported constant even if a missing export only warns during bundling.",
+    "risk": "This test alone cannot prove that the configured alias is present in the bundle.",
+    "test": "tests/pi-host-stub.test.ts"
+  },
+  {
+    "path": "pi-subagents/src/config-dir.ts",
+    "oid": "cd775e56d6ea8b14c1d5fb20d50a065084bcf279",
+    "intervals": [
+      [
+        1,
+        20
+      ]
+    ],
+    "responsibility": "Read CONFIG_DIR_NAME from the host namespace with a literal fallback.",
+    "invariant": "Use .pi for an absent, empty or non-string export.",
+    "risk": "The host package must still resolve. A nonempty string is accepted without validating the directory path.",
+    "test": "tests/pi-host-stub.test.ts"
+  },
+  {
+    "path": "scripts/check-dist-ready.mjs",
+    "oid": "46ad622139f0a462ef08a0752ce17b0c60471325",
+    "intervals": [
+      [
+        1,
+        74
+      ]
+    ],
+    "responsibility": "Distinguish a local checkout from a consumer source install in prepare via Git marker and npm prefix.",
+    "invariant": "Pack and publish require an existing dist entry even in a checkout.",
+    "risk": "An empty index.js passes. No validation of the declared subpaths, chunks or postbuild data.",
+    "test": "tests/dist-ready.test.ts"
+  },
+  {
+    "path": "tests/dist-ready.test.ts",
+    "oid": "6e74dc6be4f7a2df0db2659552f7b62c3c3efcb4",
+    "intervals": [
+      [
+        1,
+        77
+      ]
+    ],
+    "responsibility": "Exercise the install decision matrix and filesystem markers in temporary directories.",
+    "invariant": "A consuming prefix can override the presence of a Git marker. Pack requires dist.",
+    "risk": "The filesystem fixture accepts an empty entry and never resolves package exports.",
+    "test": "tests/dist-ready.test.ts"
+  },
+  {
+    "path": "scripts/check-dist-thin-install.mjs",
+    "oid": "c3b6452905970e1949ebb279c357045114a8d781",
+    "intervals": [
+      [
+        1,
+        103
+      ]
+    ],
+    "responsibility": "Pack and install a tarball, run the CLI, import Node agents, parse the browser client and resolve the lazy engine.",
+    "invariant": "Test outside the checkout with declared dependencies. Require the registry file and getInlineEngine.",
+    "risk": "Requires registry access. Snapshot existence does not establish equality. Imports have no per-child timeout.",
+    "test": "audit/current-package.test.ts"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "oid": "c856fb71c892a2c20ed3f0eca877fa13266be76e",
+    "intervals": [
+      [
+        1,
+        298
+      ],
+      [
+        541,
+        574
+      ]
+    ],
+    "responsibility": "Select scope, static and test matrices from event data. Run static checks, the subproject suites, build and thin install.",
+    "invariant": "Keep skip and failure propagation, Node and OS coverage and the existing post-build install smoke.",
+    "risk": "The 72h rule can skip a PR. Checkout depth cannot support arbitrary historical receipts. Installing the packed tarball needs registry access.",
+    "test": "tests/ci-stale-pr-gate.test.ts"
+  },
+  {
+    "path": "tests/ci-stale-pr-gate.test.ts",
+    "oid": "1c0f9131d27ff1641e04a6e744dd4ab7384e9f48",
+    "intervals": [
+      [
+        1,
+        136
+      ]
+    ],
+    "responsibility": "Scan workflow roots and run the extracted plan script against event fixtures on Linux.",
+    "invariant": "Keep the 72h check, label overrides and release branch scope. No unsupported top-level if.",
+    "risk": "Windows only runs two static assertions. The plan fixtures do not exercise scheduled API calls or run the generated matrix.",
+    "test": "tests/ci-stale-pr-gate.test.ts"
+  },
+  {
+    "path": "scripts/check-dist-external.mjs",
+    "oid": "fd71a561273ae1000cd614946c4cabbeb1336c5d",
+    "intervals": [
+      [
+        1,
+        169
+      ]
+    ],
+    "responsibility": "Scan dist recursively for bare module references and classify by file, specifier and loading mode.",
+    "invariant": "jimp and mysql2/promise stay lazy. Static React only in the browser client. No literal zod.",
+    "risk": "Regex does not see opaque specifiers and excludes relative imports. Static checks do not prove package closure.",
+    "test": "tests/check-dist-external.test.ts"
+  },
+  {
+    "path": "scripts/check-dist-external-zod.mjs",
+    "oid": "58c766309de3dbcfe674493386f7d2dd2faaafce",
+    "intervals": [
+      [
+        1,
+        86
+      ]
+    ],
+    "responsibility": "Legacy literal zod scan in JavaScript files, including require and dynamic import.",
+    "invariant": "Keep literal zod out of static and dynamic import forms while the host-selected variable remains opaque.",
+    "risk": "This older script does not check other packages or all import forms. The build uses the general external checker.",
+    "test": "tests/check-dist-external-zod.test.ts"
+  },
+  {
+    "path": "scripts/check-dist-import-annotations.mjs",
+    "oid": "fa9ae3ec66f3b05b863d2b57ca77ee655c977345",
+    "intervals": [
+      [
+        1,
+        73
+      ]
+    ],
+    "responsibility": "Scan relative import and require calls, including documentation annotations resolved by some hosts.",
+    "invariant": "A literal relative call should have a target on disk, including real split chunks.",
+    "risk": "Filesystem presence does not imply npm inclusion. Static imports and re-exports are outside this scan.",
+    "test": "tests/dist-import-annotations.test.ts"
+  },
+  {
+    "path": "scripts/check-dist-import-annotations.d.mts",
+    "oid": "849d82922bd2fc6a9c1a8a11be3fd145d2d2bb9a",
+    "intervals": [
+      [
+        1,
+        3
+      ]
+    ],
+    "responsibility": "Type declarations for relative call scanning and file reports.",
+    "invariant": "Expose matches and per-file violations with the actual runtime structure.",
+    "risk": "Declares string arrays but the implementation returns objects with call and spec. The tests use a dynamic import with an explicit type.",
+    "test": "tests/dist-import-annotations.test.ts"
+  },
+  {
+    "path": "tests/check-dist-external.test.ts",
+    "oid": "60a06a6285427c85b753a7991659825fee11209b",
+    "intervals": [
+      [
+        1,
+        135
+      ]
+    ],
+    "responsibility": "Exercise the general external allowlist on snippets and temporary dist trees.",
+    "invariant": "Distinguish static from lazy references and confine React to its browser bundle.",
+    "risk": "Synthetic examples do not test execution or resolution of computed names.",
+    "test": "tests/check-dist-external.test.ts"
+  },
+  {
+    "path": "tests/check-dist-external-zod.test.ts",
+    "oid": "c3dbabc839593541cb303d29b3c5899411b1810e",
+    "intervals": [
+      [
+        1,
+        47
+      ]
+    ],
+    "responsibility": "Check minified zod forms, opaque variables, vendor strings and file filtering.",
+    "invariant": "Literal zod references fail. Ordinary string values and non-JavaScript files are ignored.",
+    "risk": "Does not cover side-effect-only imports or comments between tokens.",
+    "test": "tests/check-dist-external-zod.test.ts"
+  },
+  {
+    "path": "tests/dist-import-annotations.test.ts",
+    "oid": "7df1c0a6601f57a973fb82123b4fc38268b7a4d7",
+    "intervals": [
+      [
+        1,
+        70
+      ]
+    ],
+    "responsibility": "Check documentation references, recursive scanning, missing files and a present split chunk.",
+    "invariant": "Return structured references and ignore source maps, bare names and static re-exports.",
+    "risk": "A build directory is the only fixture. Missing npm paths need separate testing.",
+    "test": "tests/dist-import-annotations.test.ts"
+  },
+  {
+    "path": "scripts/update-registry-snapshot.mjs",
+    "oid": "1226cf180760ba4d4570ec78f218f7ff3013d2ec",
+    "intervals": [
+      [
+        1,
+        98
+      ]
+    ],
+    "responsibility": "Fetch models.dev catalog data, retain models and flatten provider costs by model for the offline file.",
+    "invariant": "Prefer configured proxy, then direct. Require a model map and finite positive input costs for cost rows.",
+    "risk": "The pin logs raw proxy URLs and exception messages. Empty model maps pass. No bound on response bytes or atomic rename.",
+    "test": "audit/snapshot-refresh.test.ts"
+  },
+  {
+    "path": "scripts/update-codex-models-snapshot.mjs",
+    "oid": "32e6ef91cb3fa53bd9bc6d925d750c1f8bdd22db",
+    "intervals": [
+      [
+        1,
+        88
+      ]
+    ],
+    "responsibility": "Read model metadata from the Codex main branch and project four window fields plus slug.",
+    "invariant": "Reject an absent or empty array and omit null limits. Do not copy upstream prompts.",
+    "risk": "The pin prints the proxy URL and error messages. No slug or numeric validation. The moving branch does not pin the original response.",
+    "test": "audit/snapshot-refresh.test.ts"
+  },
+  {
+    "path": "src/codex-models-snapshot.json",
+    "oid": "1b07d59d2717001044d21f1ecd786b73356bc51b",
+    "intervals": [
+      [
+        1,
+        57
+      ]
+    ],
+    "responsibility": "Historical slim table declaring Codex revision 868c9ed and ten model rows.",
+    "invariant": "Distinguish ordinary and maximum context, including six rows with a higher maximum.",
+    "risk": "The declared revision is abbreviated and the generator now writes a different source label. This table is not a certified deployment budget.",
+    "test": "audit/snapshot-provenance.test.ts"
+  },
+  {
+    "path": "tests/registry-output-limit.test.ts",
+    "oid": "def226661266464042f872e21cb120ed69d8a904",
+    "intervals": [
+      [
+        1,
+        37
+      ]
+    ],
+    "responsibility": "Exercise output ceilings with an injected registry and the offline floor.",
+    "invariant": "Keep exact, relay, namespace and maximum precedence, returning undefined for unknown names.",
+    "risk": "Two examples from bundled data cannot certify a configured provider or a deployment-specific window.",
+    "test": "tests/registry-output-limit.test.ts"
+  },
+  {
+    "path": "src/registry.ts",
+    "oid": "985e48c7604c9eedf425b013be9d9b54fa151e84",
+    "intervals": [
+      [
+        1,
+        750
+      ]
+    ],
+    "responsibility": "Load bundled and disk data with a shared live refresh. Resolve provider and variant keys via cached case and suffix indexes, and derive prices.",
+    "invariant": "Provider-specific lookup does not scan other providers. Unknown relays use the maximum positive limit but the first usable price row. Keep the two cost indexes independent.",
+    "risk": "Registry maxima are not deployment guarantees. Positive fractional and infinite values can pass the numeric lookup. A disk fallback can remain resident after the TTL. The 3 s race does not cancel the underlying request.",
+    "test": "tests/configured-window-outranks-registry.test.ts"
+  },
+  {
+    "path": "tests/configured-window-outranks-registry.test.ts",
+    "oid": "6efbce28ad08001ebd581a8fe7b2345570c80c0b",
+    "intervals": [
+      [
+        1,
+        137
+      ]
+    ],
+    "responsibility": "Run two plugin requests against a loopback Messages server, using a warm synthetic registry and an optional route limit.",
+    "invariant": "The declared 272000 wins. Absent a declaration, the registry value 1050000 outranks the built-in table.",
+    "risk": "At the pin fetch can add sec-fetch-mode and trigger HTTP 400 before the assertion. This tests session metadata rather than a certified BC2 budget.",
+    "test": "tests/configured-window-outranks-registry.test.ts"
+  },
+  {
+    "path": "tests/registry.test.ts",
+    "oid": "cdcb58603c07d2a163e7db17c9a080976378db16",
+    "intervals": [
+      [
+        1,
+        264
+      ]
+    ],
+    "responsibility": "Cover provider boundaries, warm and bundled lookups, timestamp fallbacks and variant precedence.",
+    "invariant": "Retain exact IDs, host-aware namespaces, case folding and maximum valid relay limits.",
+    "risk": "At the pin, tests cover absent and zero ceilings but not nonintegral or nonfinite values, or null rows.",
+    "test": "tests/registry.test.ts"
+  },
+  {
+    "path": "tests/issue-393-registry-window.test.ts",
+    "oid": "85bbf6dd6cea1699dd7eacf66e86bf39cc43112c",
+    "intervals": [
+      [
+        1,
+        245
+      ]
+    ],
+    "responsibility": "Exercise proxy and plugin session metadata, inferred model variants, tier evidence and model discovery via loopback.",
+    "invariant": "Registry wins for an unconfigured model. Tier-gated families remain capped without explicit evidence. Unknown paths still warn.",
+    "risk": "The plugin fixture uses fetch at the pin, potentially triggering a sec-fetch-mode rejection before window selection.",
+    "test": "tests/issue-393-registry-window.test.ts"
+  },
+  {
+    "path": "tests/issue1321-tier-window-cap.test.ts",
+    "oid": "48b39949a14c02049d525501331c52bf526f3e42",
+    "intervals": [
+      [
+        1,
+        271
+      ]
+    ],
+    "responsibility": "Check the tier suffix and beta controls through loopback Messages, including a simulated 261206-token receipt.",
+    "invariant": "Cap only listed families without tier evidence and keep the emergency nudge reachable.",
+    "risk": "The test detects a substring in the last forward and uses synthetic usage. It does not certify the actual subscription ceiling.",
+    "test": "tests/issue1321-tier-window-cap.test.ts"
+  },
+  {
+    "path": "src/server/context-window.ts",
+    "oid": "1ae45861968ea0bbe012fbd963bca7a070a288e1",
+    "intervals": [
+      [
+        1,
+        192
+      ]
+    ],
+    "responsibility": "Read launcher limits and interpret beta and model markers, cap registry windows and record recurrent unresolved models.",
+    "invariant": "Keep negotiated tiers bounded to ten million and preserve explicit configuration precedence.",
+    "risk": "Launcher maps can return inherited properties and round sub-unit values to zero. Unresolved-session and cap-warning maps have no explicit size bound.",
+    "test": "tests/issue1321-tier-window-cap.test.ts"
+  },
+  {
+    "path": "tests/model-windows.test.ts",
+    "oid": "2923ff9c2189abcecc94b8d595823c4174b41518",
+    "intervals": [
+      [
+        1,
+        272
+      ]
+    ],
+    "responsibility": "Test launcher window sources, scope, fallback and Anthropic beta hints",
+    "invariant": "Per-client selection and the cap on context hints must survive parsing",
+    "risk": "Sub-token fractions can truncate to zero and inherited names can look configured.",
+    "test": "tests/model-windows.test.ts"
+  },
+  {
+    "path": "tests/launcher-max-outputs.test.ts",
+    "oid": "e404e670132a530ba6ad1067a30568e0c2a0d03c",
+    "intervals": [
+      [
+        1,
+        130
+      ]
+    ],
+    "responsibility": "Exercise configured output limits from native clients through launch",
+    "invariant": "An optional output limit must not create a window or change its size",
+    "risk": "Malformed values or model ids shared with the object prototype can distort output headroom.",
+    "test": "tests/launcher-max-outputs.test.ts"
+  },
+  {
+    "path": "tests/issue3436-native-proxy-reuse.test.ts",
+    "oid": "f6f2ec0c2479a72b13f6e17b4600e7315e2fafa9",
+    "intervals": [
+      [
+        1,
+        231
+      ]
+    ],
+    "responsibility": "Test native-lane reuse against the model and domain maps of a simulated peer",
+    "invariant": "A matching peer is reused while real drift requires a new child",
+    "risk": "Injecting a live object directly skips both JSON decoders and the child environment.",
+    "test": "tests/issue3436-native-proxy-reuse.test.ts"
+  },
+  {
+    "path": "src/instance.ts",
+    "oid": "f9c51a861016a5cc8eeac0d51d51e62dbe23cee2",
+    "intervals": [
+      [
+        1,
+        864
+      ]
+    ],
+    "responsibility": "Manage instance identity, zone ports, startup claims, durable JSON, twin discovery, peer warnings and liveness",
+    "invariant": "Preserve recorded shape and process ownership, distinct sessions and the distinction between unresponsive, inactive and identified peers",
+    "risk": "Lost keys or malformed marker coercion can affect all discovery. Check-then-unlink and port read-modify-write are not atomic across writers.",
+    "test": "tests/instance-governance.test.ts, tests/issue3436-native-proxy-reuse.test.ts, tests/issue3801-model-drift-twin.test.ts, tests/issue4341-early-twin-adoption.test.ts, tests/issue4977-present-twin-persist-gate.test.ts"
+  },
+  {
+    "path": "tests/launcher.test.ts",
+    "oid": "daf59b1398d1019ab16452c4f1f8b3836d8177f2",
+    "intervals": [
+      [
+        1209,
+        1224
+      ],
+      [
+        1265,
+        1308
+      ],
+      [
+        2494,
+        2608
+      ],
+      [
+        2793,
+        2822
+      ],
+      [
+        2884,
+        2914
+      ],
+      [
+        3675,
+        3782
+      ],
+      [
+        3908,
+        4243
+      ],
+      [
+        7927,
+        8030
+      ],
+      [
+        8627,
+        8647
+      ]
+    ],
+    "responsibility": "Simulate spawn, attach, channel cleanup and startup timeouts",
+    "invariant": "Only the current launch sets child model limits. Simulations must never signal OS processes.",
+    "risk": "A positive fake pid reaches OS cleanup on timeout. An explicit empty model map can be mistaken for an omitted one.",
+    "test": "tests/launcher.test.ts, tests/issue3436-native-proxy-reuse.test.ts"
+  },
+  {
+    "path": "tests/instance-governance.test.ts",
+    "oid": "f2662706df1023657a9ccb905d39d818c20d961f",
+    "intervals": [
+      [
+        1,
+        566
+      ]
+    ],
+    "responsibility": "Exercise instance and startup files, origin resolution, warning scope, legacy markers, plugin state, URL repair and overlay isolation",
+    "invariant": "A live record prevents destructive URL repair. Corrupt state is preserved and same-store peers remain distinguishable.",
+    "risk": "A malformed map may hide valid peers or look like an empty map. Ignoring a live origin can cause unintended URL edits.",
+    "test": "tests/instance-governance.test.ts"
+  },
+  {
+    "path": "src/thirdparty-scan.ts",
+    "oid": "ceb00f13a0b4e54235bb581f1a35a78bc78d0d61",
+    "intervals": [
+      [
+        1,
+        558
+      ]
+    ],
+    "responsibility": "Scan seven client registries, cache diagnostics and distinguish known, suspected and display-only plugins",
+    "invariant": "Read only trusted configuration locations and report findings without interrupting launch or modifying files",
+    "risk": "OpenCode tuple and package forms are missed. Raw specs reach logs, and a cache keyed solely by client and cwd can cross profiles.",
+    "test": "tests/issue1206-thirdparty-scan.test.ts"
+  },
+  {
+    "path": "tests/issue1206-thirdparty-scan.test.ts",
+    "oid": "ad62a4ff387e9bd39e676fc84b4f537438868b02",
+    "intervals": [
+      [
+        1,
+        848
+      ]
+    ],
+    "responsibility": "Exercise plugin discovery, per-client exemptions, cached findings, storage and conflict presentation",
+    "invariant": "Only confirmed active foreign events can justify removal advice. Profiles and test fixture roots must stay isolated.",
+    "risk": "Fixtures cover single-list declarations and cache timing, but omit shared-cwd profile changes and credentials embedded in specs.",
+    "test": "tests/issue1206-thirdparty-scan.test.ts, tests/verif-conflict-watch.test.ts"
+  },
+  {
+    "path": "src/announcements.ts",
+    "oid": "3b77c1f61d1aaf2eaf1b22d9d3d1e15b444801a2",
+    "intervals": [
+      [
+        285,
+        308
+      ]
+    ],
+    "responsibility": "Gate local and external notices by version, rollout, detected plugins, dates and dismissal state",
+    "invariant": "A plugin-specific notice must only be visible to a matching profile",
+    "risk": "A cached finding for another home can expose an irrelevant notice across profiles.",
+    "test": "tests/remote-announcements.test.ts"
+  },
+  {
+    "path": "tests/remote-announcements.test.ts",
+    "oid": "6dacaee9456e0aed89e51a817d41c89c1cda5232",
+    "intervals": [
+      [
+        1,
+        342
+      ]
+    ],
+    "responsibility": "Exercise bounded loopback fetch, snapshot fallback, notice merging and profile-dependent plugin alerts",
+    "invariant": "A malformed, delayed or oversized feed cannot replace the last valid snapshot",
+    "risk": "The simulated slow response keeps a referenced timer after the request aborts. Cache resets can hide profile mixing.",
+    "test": "tests/remote-announcements.test.ts"
+  },
+  {
+    "path": "tests/preflight-round-budget.test.ts",
+    "oid": "c01e77789e4908f7c84ff46245dbdfb04a92e9d5",
+    "intervals": [
+      [
+        1,
+        197
+      ]
+    ],
+    "responsibility": "Exercise deep summary folding and exhaustion with a local upstream",
+    "invariant": "A fitting payload forwards once folded. An exhausted walk reports its remaining size and never forwards the oversized stream",
+    "risk": "The legacy doubled cap of 32 calls is deliberately higher than the BC2 emergency allowance",
+    "test": "tests/preflight-round-budget.test.ts"
+  },
+  {
+    "path": "src/yield-loop.ts",
+    "oid": "758efd50dfdd358975c3bf8e5ec80408b7790a2d",
+    "intervals": [
+      [
+        1,
+        11
+      ]
+    ],
+    "responsibility": "Yield long synchronous turns with setImmediate",
+    "invariant": "Queued I/O gets a chance to run between successive passes",
+    "risk": "A single long synchronous pass still delays timers and cancellation",
+    "test": "tests/issue4528-event-loop-yield.test.ts"
+  },
+  {
+    "path": "src/server/request-cost.ts",
+    "oid": "2a50e6987d191d3e105428131549dfb02489cb8f",
+    "intervals": [
+      [
+        1,
+        60
+      ]
+    ],
+    "responsibility": "Report local wall time and outbound byte count and record attach activity",
+    "invariant": "Slow session warnings are based on elapsed time and bounded to 512 session keys",
+    "risk": "The estimated token count is not a provider limit and the cleanup hint interpolates the session identifier",
+    "test": "tests/issue4528-event-loop-yield.test.ts"
+  },
+  {
+    "path": "tests/issue4528-event-loop-yield.test.ts",
+    "oid": "2d158c66d6eba5df9c7f4c77204ea8fccf6d43ec",
+    "intervals": [
+      [
+        1,
+        126
+      ]
+    ],
+    "responsibility": "Check yield ordering and slow-session diagnostics",
+    "invariant": "A queued immediate runs before continuation and repeated slow turns of the same session do not flood the log",
+    "risk": "Synthetic chunks do not bound time spent in a real kernel pass",
+    "test": "tests/issue4528-event-loop-yield.test.ts"
+  },
+  {
+    "path": "src/session-id.ts",
+    "oid": "5df292826706881eac31fa66d6ddd2c7688945de",
+    "intervals": [
+      [
+        1,
+        134
+      ]
+    ],
+    "responsibility": "Select the highest-priority conversation header and isolate ZCode memory workers",
+    "invariant": "Keep client identity stable across route and model changes",
+    "risk": "An opaque client ID is not a validated command argument or diagnostic label",
+    "test": "tests/issue903-request-cost-log.test.ts, tests/attach-invalid-timestamps.test.ts"
+  },
+  {
+    "path": "src/attach-heartbeat.ts",
+    "oid": "25a44fe3401214331765e6689de2595da3ecf692",
+    "intervals": [
+      [
+        1,
+        89
+      ]
+    ],
+    "responsibility": "Arm a silence alarm on recent cold loads and cancel it on the next request",
+    "invariant": "Invalid dates and repeated requests cannot leave an obsolete alarm armed",
+    "risk": "The alarm prints the original session identifier even if it contains line separators",
+    "test": "tests/attach-invalid-timestamps.test.ts, tests/issue5408-frozen-recovery.test.ts"
+  },
+  {
+    "path": "src/storage/shadow.ts",
+    "oid": "c7c7ed89ec4657cfdda729c60d74e05c9ba5d982",
+    "intervals": [
+      [
+        37,
+        37
+      ],
+      [
+        449,
+        468
+      ],
+      [
+        953,
+        1053
+      ]
+    ],
+    "responsibility": "Choose the database layout and reconstruct a unified view with egress overlays",
+    "invariant": "Restore blocks and references from their authoritative ledger when present",
+    "risk": "Legacy payload rows do not exist on a new egress database. A core session row alone cannot establish their recovery",
+    "test": "tests/issue7857-egress7table-nonpinned-persist.test.ts, tests/issue3573-cold-load-diagnostics.test.ts"
+  },
+  {
+    "path": "src/storage/store.ts",
+    "oid": "5967a38a5db42dff3f3d89ea0c43977fc80e077d",
+    "intervals": [
+      [
+        27,
+        27
+      ],
+      [
+        30,
+        31
+      ],
+      [
+        38,
+        39
+      ],
+      [
+        45,
+        45
+      ],
+      [
+        523,
+        549
+      ],
+      [
+        645,
+        745
+      ],
+      [
+        936,
+        969
+      ],
+      [
+        1039,
+        1042
+      ],
+      [
+        2007,
+        2045
+      ],
+      [
+        2081,
+        2098
+      ],
+      [
+        2190,
+        2205
+      ],
+      [
+        2875,
+        2891
+      ],
+      [
+        2994,
+        3010
+      ],
+      [
+        3075,
+        3088
+      ],
+      [
+        3149,
+        3156
+      ],
+      [
+        3292,
+        3318
+      ],
+      [
+        3330,
+        3345
+      ],
+      [
+        3737,
+        3853
+      ]
+    ],
+    "responsibility": "Detect the legacy schema, configure migrations, bind imported block coverage and read pin IDs from core JSON with fallback to row names",
+    "invariant": "A partial envelope must preserve an existing block lineage. Unknown coverage must never claim sequence zero. A part update must stay attached to its original insertion on web lookup. Read both independent operation cursors within the same deferred SQLite snapshot. A block-only write need not change the message frontier. La vista storica per op_seq richiede una riproduzione del log. Limitare il volume prima della doppia lettura nel recupero a caldo.",
+    "risk": "The schema group check assumes atomic creation and path equality distinguishes shared from private WAL handles",
+    "test": "tests/issue3573-cold-load-diagnostics.test.ts, tests/bc2-fold-wal.test.ts, tests/envelope-e2e.test.ts, tests/egress-web-content-hydration.test.ts, tests/server-issued-identity.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "src/storage/ingest.ts",
+    "oid": "7b0e98bed477d24ac51ba5ff5830df792024e552",
+    "intervals": [
+      [
+        34,
+        34
+      ],
+      [
+        509,
+        568
+      ],
+      [
+        686,
+        944
+      ]
+    ],
+    "responsibility": "Build block rows, coverage and sparse views and reconstruct message keys and orphan contents",
+    "invariant": "The persisted representation and the comparison side must synthesize the same missing block views",
+    "risk": "Missing coverage must not be interpreted as a known message interval",
+    "test": "tests/issue3573-cold-load-diagnostics.test.ts"
+  },
+  {
+    "path": "tests/attach-invalid-timestamps.test.ts",
+    "oid": "bb6dd967023380f963e6c6d5303bc26d35faf52f",
+    "intervals": [
+      [
+        1,
+        46
+      ]
+    ],
+    "responsibility": "Exercise attach expiry and disarming with fake timers",
+    "invariant": "A replacement with an unusable timestamp cancels an outstanding alarm",
+    "risk": "Does not exercise date formatting inside the persistence callback",
+    "test": "tests/issue5408-frozen-recovery.test.ts"
+  },
+  {
+    "path": "tests/issue5408-frozen-recovery.test.ts",
+    "oid": "f9616a941cdfa84b704f939161bcd3a8ab451bab",
+    "intervals": [
+      [
+        1,
+        78
+      ],
+      [
+        318,
+        488
+      ]
+    ],
+    "responsibility": "Observe frozen writes, drift alarms, stale views and post-attach silence",
+    "invariant": "Only a stale session with prior compression should emit the specific recovery warning",
+    "risk": "Synthetic store state and short timeouts do not establish host reconnection",
+    "test": "tests/issue5408-frozen-recovery.test.ts"
+  },
+  {
+    "path": "tests/issue3573-cold-load-diagnostics.test.ts",
+    "oid": "53387164cfbd4dc5358b562dd6a3409db1ef5916",
+    "intervals": [
+      [
+        1,
+        156
+      ]
+    ],
+    "responsibility": "Exercise cold loads with references, blocks and empty sessions",
+    "invariant": "Warn on mapped references without blocks but preserve healthy and empty loads",
+    "risk": "Legacy tables are assumed and synchronous teardown runs with open database handles",
+    "test": "tests/issue3573-cold-load-diagnostics.test.ts"
+  },
+  {
+    "path": "tests/issue903-request-cost-log.test.ts",
+    "oid": "fb63129da976164b99b3d6c65a2b455e9f4af755",
+    "intervals": [
+      [
+        1,
+        156
+      ]
+    ],
+    "responsibility": "Check inbound and forwarded wire byte counts in a local proxy",
+    "invariant": "A rejected request has no outbound byte count",
+    "risk": "Only plain session names are covered",
+    "test": "tests/attach-invalid-timestamps.test.ts"
+  },
+  {
+    "path": "tests/issue7857-egress7table-nonpinned-persist.test.ts",
+    "oid": "6c79e045eafe8d3429420f5f9e28ac27fe7da6d4",
+    "intervals": [
+      [
+        1,
+        163
+      ]
+    ],
+    "responsibility": "Verify repeated metadata persistence on a fresh egress database",
+    "invariant": "Core session stats survive without creating the legacy tables",
+    "risk": "This test does not check recovery of originals or legacy blocks",
+    "test": "tests/issue7857-egress7table-nonpinned-persist.test.ts"
+  },
+  {
+    "path": "tests/tmp-rm.ts",
+    "oid": "019dbcbb827fc8aa12f445509aae6b6ba3001d96",
+    "intervals": [
+      [
+        1,
+        56
+      ]
+    ],
+    "responsibility": "Retry temporary tree removal on a bounded list of transient filesystem errors",
+    "invariant": "Unexpected failures must surface and retries must terminate",
+    "risk": "Backoff cannot resolve locks held open by the test itself",
+    "test": "tests/tmp-rm.test.ts, tests/issue3573-cold-load-diagnostics.test.ts"
+  },
+  {
+    "path": "src/storage/identity.ts",
+    "oid": "51b99d3b4f838efeb6deca863c9874bf89feec48",
+    "intervals": [
+      [
+        1,
+        108
+      ]
+    ],
+    "responsibility": "Separate byte-level content digests from message identity and media payloads",
+    "invariant": "Position stamps cannot change logical identity and media content must round trip",
+    "risk": "Parsing and rewriting a noncanonical message can change its byte-level representation",
+    "test": "tests/media-cas.test.ts, tests/bc2-egress-index.test.ts"
+  },
+  {
+    "path": "src/storage/canonical.ts",
+    "oid": "f8da114fc167eb8139616bee7dac83c062094ec8",
+    "intervals": [
+      [
+        1,
+        182
+      ]
+    ],
+    "responsibility": "Canonicalize and stream storage digests with sorted object keys",
+    "invariant": "Object membership uses own properties and the streaming form must preserve UTF-8 boundaries",
+    "risk": "The digest intentionally masks wall times, UUIDs and build stamps and cannot prove exact content equality",
+    "test": "tests/storage-canonical-proto-key.test.ts, tests/storage-canonical-digest.test.ts"
+  },
+  {
+    "path": "tests/storage-canonical-proto-key.test.ts",
+    "oid": "f05d3610d4aa7496f8a2e437161f3d666b693995",
+    "intervals": [
+      [
+        1,
+        37
+      ]
+    ],
+    "responsibility": "Check digest and JSON handling of inherited names used as data",
+    "invariant": "A literal own key survives without changing the prototype",
+    "risk": "This test alone does not cover rebuilding message or timestamp maps",
+    "test": "tests/bc2-egress-index.test.ts"
+  },
+  {
+    "path": "tests/egress-load-refs-overlay.test.ts",
+    "oid": "eeb812696c43594a4f548c027ac3916c3c17d01e",
+    "intervals": [
+      [
+        1,
+        128
+      ]
+    ],
+    "responsibility": "Compare the legacy reference ledger with the egress view across a restart",
+    "invariant": "The system row takes no message number and the first reference is m00001",
+    "risk": "A five-message case with plain identifiers does not cover split, escaped or server-generated keys",
+    "test": "tests/bc2-egress-index.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "src/msgid-pin.ts",
+    "oid": "4cdfe5ab139d941fc8448751d8f697f17f24fa0e",
+    "intervals": [
+      [
+        1,
+        287
+      ]
+    ],
+    "responsibility": "Validate and pin host IDs to messages, wire groups and stamped sequence numbers",
+    "invariant": "Escaped host elements remain distinct from derived multipart core IDs",
+    "risk": "A consumer passing raw element names to the core decoder can drop a literal suffix or count the wrong number of elements",
+    "test": "tests/msgid-pin.test.ts, tests/msgid-pin-wire-form.test.ts, tests/wire-id-injective-encoding.test.ts"
+  },
+  {
+    "path": "tests/msgid-pin.test.ts",
+    "oid": "254fee9242f97877915126bddd7584b348efb0cc",
+    "intervals": [
+      [
+        1,
+        75
+      ]
+    ],
+    "responsibility": "Exercise strict validation and copying at core granularity",
+    "invariant": "Accepted IDs are ordered and invalid lists never pin partially",
+    "risk": "Does not exercise storage reload or wire parts",
+    "test": "tests/wire-id-injective-encoding.test.ts"
+  },
+  {
+    "path": "tests/msgid-pin-wire-form.test.ts",
+    "oid": "1518842c76c01f37c6eb985dabf99d863aa41800",
+    "intervals": [
+      [
+        1,
+        93
+      ]
+    ],
+    "responsibility": "Check wire grouping with a leading system run and tool parts",
+    "invariant": "Every split group has one host identity and distinct core numbers",
+    "risk": "Ordinary test identifiers do not cover a literal part suffix",
+    "test": "tests/wire-id-injective-encoding.test.ts"
+  },
+  {
+    "path": "tests/wire-id-injective-encoding.test.ts",
+    "oid": "9d0830bbf0aabcc342d7e8362b60c8301c94a7c5",
+    "intervals": [
+      [
+        1,
+        141
+      ]
+    ],
+    "responsibility": "Check wire ID reversibility, reserved prefix and part collisions",
+    "invariant": "An element named X#p1 differs from the first sibling of X and ordinary IDs retain their bytes",
+    "risk": "The inverse expects rendered keys. Raw keys already decoded in the database have a different contract.",
+    "test": "tests/bc2-egress-index.test.ts"
+  },
+  {
+    "path": "src/snapshot/stage0.ts",
+    "oid": "fa5854682bdc7035c47456c87c7fcdc74d101381",
+    "intervals": [
+      [
+        253,
+        310
+      ],
+      [
+        333,
+        355
+      ],
+      [
+        414,
+        454
+      ],
+      [
+        615,
+        822
+      ]
+    ],
+    "responsibility": "Align incoming element names with live core IDs across partial requests",
+    "invariant": "Decode only the stored core layer and preserve fresh element names literally",
+    "risk": "A literal suffix can collide with its parent and trigger an identity fault",
+    "test": "tests/envelope-e2e.test.ts, tests/issue8402-egress-pin-stale-anchor.test.ts"
+  },
+  {
+    "path": "tests/envelope-unit.test.ts",
+    "oid": "9dc8aa3d3f22a79a61cce197aea640ec2de51899",
+    "intervals": [
+      [
+        1,
+        231
+      ]
+    ],
+    "responsibility": "Exercise envelope validation, anchor and replay checks and acknowledgement generation",
+    "invariant": "Reject malformed input and complete replays, count elements independently of part rows",
+    "risk": "Synthetic ledgers with simple names miss double decoding",
+    "test": "tests/envelope-unit.test.ts"
+  },
+  {
+    "path": "tests/envelope-e2e.test.ts",
+    "oid": "546a1d628a6ff740c21391901ca559b96020bec7",
+    "intervals": [
+      [
+        1,
+        401
+      ]
+    ],
+    "responsibility": "Exercise plugin create, append, reanchor and multi-part recovery through local HTTP and SQLite",
+    "invariant": "Every success preserves the ordered branch and counts each element once",
+    "risk": "Plain names hide collisions and uncleared test timeouts extend process lifetime",
+    "test": "tests/envelope-e2e.test.ts"
+  },
+  {
+    "path": "tests/envelope-wire-roundtrip.test.ts",
+    "oid": "61db793424a3cc5929eeb9283c2b1a79a07b32dc",
+    "intervals": [
+      [
+        1,
+        146
+      ]
+    ],
+    "responsibility": "Check the wire codec on mixed conversations, media, reasoning, calls and results",
+    "invariant": "A second round trip must be stable and retain the expected element count on the count fixture",
+    "risk": "Idempotence can mask first-pass loss and does not check transitions across wire formats",
+    "test": "tests/envelope-wire-roundtrip.test.ts, tests/envelope-e2e.test.ts"
+  },
+  {
+    "path": "src/web/sessions-data.ts",
+    "oid": "1d031c0efd55f69aeae1b87043e0db4e78cdac15",
+    "intervals": [
+      [
+        1471,
+        1565
+      ],
+      [
+        1859,
+        1920
+      ],
+      [
+        1955,
+        2051
+      ]
+    ],
+    "responsibility": "Hydrate session leaves from the resident window, storage and marker-validated snapshots",
+    "invariant": "Use stable message identity for content, report misses when no authorized source resolves the ref. A cached ref map alone cannot prove that a server-issued row is still active.",
+    "risk": "An incorrect part in the storage result can populate both detail preview and single-message view",
+    "test": "tests/web-sessions.test.ts, tests/egress-web-content-hydration.test.ts, tests/web-storage-fallback.test.ts"
+  },
+  {
+    "path": "tests/egress-web-content-hydration.test.ts",
+    "oid": "ee985b366443ee81ddd665b2da77aa1958cca88f",
+    "intervals": [
+      [
+        1,
+        203
+      ]
+    ],
+    "responsibility": "Check content lookup with only the egress tables after restart",
+    "invariant": "Folds preserve content while real deletions exclude it and named part rows resolve independently",
+    "risk": "A fixture with only a part insert cannot detect an update overwriting the head",
+    "test": "tests/egress-web-content-hydration.test.ts"
+  },
+  {
+    "path": "tests/web-storage-fallback.test.ts",
+    "oid": "1cd79ac1ab46ce354c6789819762f5a1a1a4808a",
+    "intervals": [
+      [
+        1,
+        175
+      ]
+    ],
+    "responsibility": "Verify resident, pruned, restamped and missing message leaves on legacy storage",
+    "invariant": "Look up legacy content by stable raw id after live reference numbers change",
+    "risk": "A server-issued rid lookup must never displace this older content path",
+    "test": "tests/web-storage-fallback.test.ts"
+  },
+  {
+    "path": "src/external-summary.ts",
+    "oid": "a394071093083b4adb2d2b0db2cae74c3fad4828",
+    "intervals": [
+      [
+        102,
+        132
+      ],
+      [
+        316,
+        368
+      ]
+    ],
+    "responsibility": "Turn summary failures into attempt results and diagnostic messages",
+    "invariant": "Include only complete known failure strings and a validated HTTP status",
+    "risk": "A prefix match allows arbitrary provider text into both the warning and the returned detail",
+    "test": "tests/external-summary.test.ts"
+  },
+  {
+    "path": "tests/external-summary.test.ts",
+    "oid": "7c36ab5091c4b59c11ab096009668dd03ede6899",
+    "intervals": [
+      [
+        245,
+        265
+      ]
+    ],
+    "responsibility": "Check failure attribution in summary execution",
+    "invariant": "Recognized errors have one safe cause and unknown errors stay opaque",
+    "risk": "A known beginning with appended content was not covered",
+    "test": "tests/external-summary.test.ts"
+  },
+  {
+    "path": "tests/external-summary-http.test.ts",
+    "oid": "4ea79949d863796cc2e0753a419c606739156b4d",
+    "intervals": [
+      [
+        154,
+        180
+      ]
+    ],
+    "responsibility": "Check legacy fallback, transient classifications and log output",
+    "invariant": "Preserve the exact retry count and the legacy response snippet contract outside BC2",
+    "risk": "The upstream log contract must be isolated from the BC2 privacy policy",
+    "test": "tests/external-summary-http.test.ts"
+  },
+  {
+    "path": "src/config.ts",
+    "oid": "9266cab3dab402423c8cc5ca2ccc6ef21d8dc24d",
+    "intervals": [
+      [
+        1,
+        39
+      ],
+      [
+        1285,
+        1317
+      ],
+      [
+        1482,
+        1579
+      ],
+      [
+        2746,
+        2827
+      ],
+      [
+        3457,
+        3471
+      ]
+    ],
+    "responsibility": "Legge JSON e JSONC, raccoglie ricette per nome, risolve la precedenza del file esterno e passa le catene a external-summary-settings.",
+    "invariant": "Conservare le chiavi letterali dei modelli, distinguere proprietà proprie e prototipo, scartare ricette e blocchi invalidi in modo visibile.",
+    "risk": "Il pin perde chiavi durante il caricamento e include input, percorsi e nomi negli errori. Deduplicazione senza limite per i provider. Restano da qualificare gli altri avvisi.",
+    "test": "tests/external-summary-settings.test.ts, tests/issue3572-jsonc-config.test.ts, tests/named-provider-bind.test.ts"
+  },
+  {
+    "path": "src/external-summary-settings.ts",
+    "oid": "4e0278882c839c159a5e7ffaeeae2c9bc68b7591",
+    "intervals": [
+      [
+        1,
+        324
+      ]
+    ],
+    "responsibility": "Valida opzioni, riferimenti, budget, concorrenza ed endpoint dei riassunti a partire da ricette di config e vincoli di private-host.",
+    "invariant": "Una catena disattivata è inerte. Per una attiva servono modelli dichiarati. Un riferimento invalido genera errore al salvataggio e disattiva la catena nella risoluzione tollerante.",
+    "risk": "Il pin risolve proprietà ereditate come modelli e conserva eccezioni testuali senza limite, con nomi e URL potenzialmente riservati.",
+    "test": "tests/external-summary-settings.test.ts"
+  },
+  {
+    "path": "src/external-summary-runtime.ts",
+    "oid": "10b4c667fd66641b6f9cea0044d7cd9775a5c99c",
+    "intervals": [
+      [
+        1,
+        97
+      ]
+    ],
+    "responsibility": "ConfiguredSummaryPlan risolve credenziali, calcola l'impronta, costruisce candidati HTTP e li passa all'esecutore condiviso con scadenza per batch.",
+    "invariant": "Un candidato privo di credenziale fallisce senza chiamate proprie né uso della chiave principale. Distinguere le chiamate dagli effettivi tentativi.",
+    "risk": "Il pin converte e registra il contenuto libero di eccezioni e riferimenti e conserva tutte le firme per processo. Evitare che la conversione interrompa la costruzione del piano.",
+    "test": "tests/issue2484-overflow-and-summary.test.ts, tests/external-summary-runtime.test.ts, tests/external-summary-settings.test.ts"
+  },
+  {
+    "path": "tests/external-summary-settings.test.ts",
+    "oid": "88184d706d6185f3f04cdbcd08fd94830cc32be1",
+    "intervals": [
+      [
+        1,
+        187
+      ]
+    ],
+    "responsibility": "Prove di parsing delle catene, ricette di config ed espansione con mergeCompress e applyCompressSettings. Isolamento dei file temporanei.",
+    "invariant": "Respingere riferimenti non definiti e credenziali in chiaro nella configurazione, distinguere errori di validazione da catene disattivate.",
+    "risk": "Nel pin mancano collisioni con il prototipo e prove dei log in BC2. Gli endpoint sintetici da soli non verificano il trasporto.",
+    "test": "tests/external-summary-settings.test.ts, tests/external-summary-http.test.ts"
+  },
+  {
+    "path": "tests/egress-fold-atomic.test.ts",
+    "oid": "f712967ac6549ed41b7dd99191e5fd9a8500467f",
+    "intervals": [
+      [
+        1,
+        174
+      ],
+      [
+        320,
+        344
+      ]
+    ],
+    "responsibility": "Prepara SQLite locale e un adattatore EgressOpLogStore per recordEgressTurn, con percorso facoltativo di scrittura congiunta e verifica del riassunto aggiornato.",
+    "invariant": "Una nuova versione del solo riassunto del blocco attivo avanza il registro blocchi con U. I due cursori possono divergere. Il watermark del blocco deve includere le operazioni del turno.",
+    "risk": "Il pin non copre il terzo registro degli eventi di utilizzo né il recupero a freddo del proxy. Non assumere che basti il cursore dei messaggi.",
+    "test": "tests/egress-fold-atomic.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "reference/architecture.md",
+    "oid": "d2751973f0996221ea8e34fd04037336856f52b6",
+    "intervals": [
+      [
+        47,
+        56
+      ],
+      [
+        167,
+        173
+      ]
+    ],
+    "responsibility": "Mappa dei componenti del server, di config e del registro egress nel pin.",
+    "invariant": "I file sorgente tracciati devono essere mappati. Conservare il confine tra flusso dei messaggi, blocchi, eventi di utilizzo e scrittura congiunta.",
+    "risk": "Il controllo automatico considera solo i file noti a Git. Verificare anche la semantica dei percorsi con conferma degli eventi in BC2.",
+    "test": "tools/check-architecture-docs.mjs, tests/egress-fold-atomic.test.ts"
+  },
+  {
+    "path": "src/storage/egress-fold.ts",
+    "oid": "3a4374386802cc2f644e2c958af76a11d0682b0a",
+    "intervals": [
+      [
+        1,
+        63
+      ]
+    ],
+    "responsibility": "Riunisce egressAppendTurnBody ed egressBlockAppendBody in una transazione del driver SQLite.",
+    "invariant": "Una scrittura senza delta dei messaggi deve ancora controllare la revisione. Nel ripristino BC2 anche il cursore dei blocchi deve restare valido.",
+    "risk": "Il pin controlla la sequenza dei messaggi. Se avanzano solo i blocchi fra proiezione e commit, una vista vecchia può rimuovere un blocco appena scritto.",
+    "test": "tests/egress-fold-atomic.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "tests/server-issued-identity.test.ts",
+    "oid": "a74c60a565c26d24d5bad5769ee8826d1c33f3f2",
+    "intervals": [
+      [
+        1,
+        80
+      ],
+      [
+        200,
+        331
+      ]
+    ],
+    "responsibility": "Apre SessionStore SQLite e verifica la persistenza delle risposte senza ID, la deduplicazione della coda e l'esclusione dei registri con identità host.",
+    "invariant": "L'aggiunta non altera le righe precedenti e sopravvive alla riapertura. Una risposta composta uguale alla coda non aggiunge righe.",
+    "risk": "Il pin non simula un secondo commit dopo la lettura della vista né il primo reinvio obsoleto del client dopo la riapertura.",
+    "test": "tests/server-issued-identity.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "src/session.ts",
+    "oid": "eca362263efb5cc07ce4d27e1b7c3e89ad2d31a6",
+    "intervals": [
+      [
+        1,
+        16
+      ],
+      [
+        1307,
+        1381
+      ],
+      [
+        1443,
+        1638
+      ],
+      [
+        1641,
+        1698
+      ],
+      [
+        1773,
+        1782
+      ],
+      [
+        1796,
+        1796
+      ],
+      [
+        1836,
+        1845
+      ],
+      [
+        2241,
+        2281
+      ],
+      [
+        2284,
+        2303
+      ]
+    ],
+    "responsibility": "Resident session admission, weight estimation, reload and eviction through the persistence facade",
+    "invariant": "Keep active and uncommitted state on its live instance. Enforce count admission and shed eligible idle sessions under byte pressure. An ordinary flush does not confirm a fold transaction. Il contatore totale somma le richieste residenti. Il rilascio del turno annullato deve liberare il contatore senza spezzare la dipendenza dal predecessore. L'invio di rete è esterno alla sezione critica. Una sessione separata dopo il recupero non deve più acquisire il lock o programmare salvataggi.",
+    "risk": "A delayed reload or a forced eviction can replace the only pending batch. Stale batches may retain capacity until explicit recovery.",
+    "test": "tests/cache-fold-registration.test.ts, tests/issue5782-cold-load-grace.test.ts, tests/bc2-proxy.test.ts, tests/session-lock-concurrency.test.ts, tests/bc2-proxy.test.ts (queue)"
+  },
+  {
+    "path": "src/session-gc.ts",
+    "oid": "1848a4776ff46b4d3ee17e8a7c3a5d21135c7baf",
+    "intervals": [
+      [
+        1,
+        11
+      ],
+      [
+        219,
+        322
+      ],
+      [
+        432,
+        453
+      ]
+    ],
+    "responsibility": "Age and size based file collection with resident checks, companion detection and independent image cache expiry",
+    "invariant": "Skip live or uncommitted residents and require successful resident removal before deleting the corresponding session file.",
+    "risk": "An ignored refusal can orphan the session. File removal is asynchronous and the image cache has its own age rule.",
+    "test": "tests/session-gc.test.ts, tests/session-gc-image-twins.test.ts"
+  },
+  {
+    "path": "tests/cache-fold-registration.test.ts",
+    "oid": "efc5d36056ce817976b0ae9791bb50e01385fd3c",
+    "intervals": [
+      [
+        1,
+        17
+      ]
+    ],
+    "responsibility": "Synthetic kernel blocks and cache accounting fixtures",
+    "invariant": "Use distinct monotonic block ids and deterministic creation times to track publication and release.",
+    "risk": "A mock flush can prove admission behavior but cannot attest an actual SQLite commit.",
+    "test": "tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "tests/fix-config-session.test.ts",
+    "oid": "08e7a5f2b4a2d7e13b87a905439dcca3d36070e4",
+    "intervals": [
+      [
+        1,
+        16
+      ],
+      [
+        117,
+        171
+      ]
+    ],
+    "responsibility": "Pool cap tests with active sessions, idle eviction and reloading via a temporary store",
+    "invariant": "A revisit must prove a cold load with the hard cap intact. Close the store before removing its directory.",
+    "risk": "A newly created session can look like a reload. Open SQLite handles prevent Windows cleanup.",
+    "test": "tests/fix-config-session.test.ts"
+  },
+  {
+    "path": "src/legacy-fork-adopt.ts",
+    "oid": "843b40883c63f03be25fe3b7797e1208d264a2ef",
+    "intervals": [
+      [
+        41,
+        43
+      ],
+      [
+        307,
+        337
+      ]
+    ],
+    "responsibility": "Verifica una tantum del ramo storico tramite getStore e sessione residente al primo turno.",
+    "invariant": "Escludere chiavi derivate, ricontrollare il flag sotto lock prima dell'adozione. Il gestore BC2 presta il turno acquisito alla funzione.",
+    "risk": "Attesa ricorsiva, doppia adozione o consumo della verifica da parte di un client già disconnesso.",
+    "test": "tests/issue8206-legacy-fork-adopt.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "tests/fork-side-request-lane.test.ts",
+    "oid": "2afb2ffc6771657d3e9bdc6d58f1e0c9de3bdeaa",
+    "intervals": [
+      [
+        1,
+        81
+      ]
+    ],
+    "responsibility": "Preparazione locale di una conversazione padre e richieste dsh per i test di fork pubblico.",
+    "invariant": "Preservare intestazioni e messaggi del plugin. Chiudere i server anche se il primo invio fallisce prima di restituire la fixture.",
+    "risk": "Un header implicito di fetch causa un 400 a monte del test e lascia socket aperti.",
+    "test": "tests/fork-side-request-lane.test.ts"
+  },
+  {
+    "path": "tests/side-lane-invariants.test.ts",
+    "oid": "56614fd4d300978f4b399996dcb7045c9e838eff",
+    "intervals": [
+      [
+        69,
+        93
+      ],
+      [
+        693,
+        712
+      ],
+      [
+        730,
+        781
+      ]
+    ],
+    "responsibility": "Fixture HTTP dsh per Messages e Responses e controlli locali su contenuti troppo grandi e campi interni.",
+    "invariant": "Inviare intestazioni esplicite tramite postPluginFixture. Il limite locale deve dare 413 senza invio. La rimozione della busta non deve ripristinare ID o sequenze.",
+    "risk": "Una risposta 400 di protocollo maschera il comportamento del canale laterale.",
+    "test": "tests/side-lane-invariants.test.ts"
+  },
+  {
+    "path": "src/degenerate-retry.ts",
+    "oid": "197da8185ade2fdaa7c5937fb70850832f583037",
+    "intervals": [
+      [
+        63,
+        81
+      ],
+      [
+        174,
+        204
+      ]
+    ],
+    "responsibility": "Opzioni di continuazione, controllo della limitazione e nuovo invio tramite fetchWithTimeout.",
+    "invariant": "Conservare modello della richiesta, annullamento e destinazione. Una risposta locale di attesa libera la prenotazione.",
+    "risk": "Un reinvio laterale può uscire dal budget o dalla contabilità del tentativo principale.",
+    "test": "tests/issue4743-degenerate-refetch-429.test.ts, tests/issue7666-degenerate-retry-multi-attempts.test.ts"
+  },
+  {
+    "path": "src/index.ts",
+    "oid": "fee16fe67b2ae00723ed2cb986bc942c13223102",
+    "intervals": [
+      [
+        1,
+        43
+      ]
+    ],
+    "responsibility": "Avvio CLI da percorso reale e import del pacchetto da un host.",
+    "invariant": "L'import deve rimanere privo di avvio della CLI. Gestire i symlink e il confronto senza distinzione di maiuscole in Windows.",
+    "risk": "L'avvio durante l'import può terminare il processo host o occupare la porta.",
+    "test": "audit/current-package.test.ts"
+  },
+  {
+    "path": "src/loop/core.ts",
+    "oid": "b44147e6d75c1373cef9004ac296b05d28f48f90",
+    "intervals": [
+      [
+        1,
+        1
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        622,
+        634
+      ],
+      [
+        666,
+        667
+      ],
+      [
+        900,
+        928
+      ],
+      [
+        946,
+        947
+      ],
+      [
+        1380,
+        1380
+      ]
+    ],
+    "responsibility": "Invio del corpo generato e contabilizzazione delle ripetizioni nello stesso turno.",
+    "invariant": "Associare i dati al corpo spedito e liquidare una volta i consumi prima del reset delle variabili del tentativo.",
+    "risk": "Costi persi al reset o attribuiti due volte se il secondo invio fallisce.",
+    "test": "tests/anthropic-continuation-block-deltas.test.ts, tests/bc2-proxy.test.ts"
+  },
+  {
+    "path": "src/plugin.ts",
+    "oid": "9c08fa800ccd0d5830567c6baaedee9c3d7ca61c",
+    "intervals": [
+      [
+        76,
+        76
+      ],
+      [
+        2768,
+        2769
+      ],
+      [
+        3016,
+        3017
+      ],
+      [
+        3354,
+        3355
+      ],
+      [
+        3399,
+        3400
+      ],
+      [
+        3458,
+        3459
+      ],
+      [
+        3569,
+        3594
+      ],
+      [
+        3733,
+        3734
+      ],
+      [
+        3919,
+        3920
+      ],
+      [
+        4032,
+        4033
+      ],
+      [
+        4257,
+        4257
+      ],
+      [
+        4663,
+        4664
+      ],
+      [
+        4821,
+        4822
+      ],
+      [
+        4832,
+        4851
+      ],
+      [
+        5096,
+        5097
+      ],
+      [
+        5186,
+        5186
+      ],
+      [
+        5333,
+        5334
+      ]
+    ],
+    "responsibility": "Lettura di chunk, testo e thinking e consolidamento delle misure nelle corsie plugin.",
+    "invariant": "Conservare i consumi già osservati su interruzione, distinguendo il completamento senza campione dal taglio dello stream.",
+    "risk": "Un cambio di reader senza separare i tentativi può unire dati di costo diversi. Non trattare firme come prosa.",
+    "test": "tests/issue793-zero-usage-abort.test.ts, tests/advisor-iterations-usage.test.ts"
+  },
+  {
+    "path": "src/remote-notices.ts",
+    "oid": "6c3e0ba4456268a5d7a8013b513e51ed9ad7b994",
+    "intervals": [
+      [
+        248,
+        269
+      ]
+    ],
+    "responsibility": "Filtro delle notifiche visibili, costruzione del payload e scelta del tipo di rimozione.",
+    "invariant": "Applicare i filtri alla lista visibile. La rimozione usa anche le voci scadute del documento originario.",
+    "risk": "Un filtro uniforme tra lettura e rimozione altera il trattamento delle voci scadute.",
+    "test": "tests/remote-announcements.test.ts, tests/issue5548-notice-dismiss-endpoint.test.ts"
+  },
+  {
+    "path": "src/server/relay.ts",
+    "oid": "b02fe83adf78f72d85fbaab5fbb007a2163156fe",
+    "intervals": [
+      [
+        56,
+        57
+      ],
+      [
+        1220,
+        1244
+      ],
+      [
+        1356,
+        1371
+      ],
+      [
+        2345,
+        2346
+      ],
+      [
+        2377,
+        2378
+      ]
+    ],
+    "responsibility": "Calibrazione, associazione del corpo inoltrato e classificazione di errori di rete e WebSocket.",
+    "invariant": "Tenere distinti testo e riserva immagini dello stesso invio. Una risposta dal catalogo locale non dimostra raggiungibilità.",
+    "risk": "Una richiesta sovrapposta può cambiare la base della misura. Un errore di trasporto non prova un overflow.",
+    "test": "tests/image-request-budget.test.ts, tests/preflight-client-abort.test.ts"
+  },
+  {
+    "path": "src/storage/egress-usage.ts",
+    "oid": "1569511bd1183a6f48d9f4ab84e34f0a695132b3",
+    "intervals": [
+      [
+        1,
+        186
+      ]
+    ],
+    "responsibility": "Registro delle misure M, S, F, copia per fork, cancellazione e statistiche derivate.",
+    "invariant": "Sequenze ordinate per sessione e F prima di S nello stesso regolamento. La vista statistica JSON è limitata a 1024 caratteri.",
+    "risk": "Il pin incrementa il conteggio anche in caso di INSERT ignorato. L'avviso best effort include identificativo e messaggio interno.",
+    "test": "tests/egress-usage.test.ts, tests/egress-fold-atomic.test.ts"
+  },
+  {
+    "path": "tests/egress-usage.test.ts",
+    "oid": "8b71aed70a8e55948e5221f1881b4cbd2ab83163",
+    "intervals": [
+      [
+        1,
+        500
+      ]
+    ],
+    "responsibility": "Fixture SQLite e test di inserimento, copia per fork, lettura, statistiche, emissione e ricostruzione delle misure di consumo.",
+    "invariant": "Ordine degli eventi F e S e sentinella M coerenti tra memoria e riapertura. La corruzione di una misura non deve impedire il caricamento della sessione.",
+    "risk": "Le prove del pin richiedono un avviso ma non escludono identificatori o dati di errore. Il caso D3 salta un payload malformato senza generare un errore del driver.",
+    "test": "tests/egress-usage.test.ts, tests/egress-fold-atomic.test.ts"
+  }
+]

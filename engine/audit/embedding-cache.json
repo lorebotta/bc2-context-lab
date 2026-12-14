@@ -1,0 +1,607 @@
+{
+  "source": "69e231bc7087d3e4a07b8495d9788dbf037792b0b2d79b65c0a7977f9f36d663",
+  "node": "v26.13.1",
+  "platform": "win32",
+  "trials": [
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 16.197699999999998,
+      "searchMs": 83.1345,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 15.101300000000037,
+      "searchMs": 70.00900000000001,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 12.6284,
+      "searchMs": 59.52820000000003,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 9.104900000000043,
+      "searchMs": 55.9239,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 10.514299999999935,
+      "searchMs": 55.95820000000003,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 11.114599999999996,
+      "searchMs": 50.77499999999998,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 11.554099999999949,
+      "searchMs": 53.79200000000003,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 12.8827,
+      "searchMs": 50.76060000000007,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 9.86379999999997,
+      "searchMs": 56.932699999999954,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 0,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 8.893199999999979,
+      "searchMs": 56.70850000000007,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.148599999999988,
+      "searchMs": 49.52359999999999,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.540499999999838,
+      "searchMs": 49.691499999999905,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.445400000000063,
+      "searchMs": 48.75850000000014,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.039700000000039,
+      "searchMs": 48.809299999999894,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.035499999999956,
+      "searchMs": 46.89740000000006,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.473399999999856,
+      "searchMs": 47.09050000000002,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.348900000000185,
+      "searchMs": 47.50120000000015,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.014000000000124,
+      "searchMs": 47.192400000000134,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.063400000000001,
+      "searchMs": 46.29189999999994,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 0,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 8.194799999999987,
+      "searchMs": 48.23530000000005,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 248.68000000000006,
+      "searchMs": 466.9942000000001,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 72.67399999999998,
+      "searchMs": 90.57269999999971,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 58.728599999999915,
+      "searchMs": 111.35120000000006,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 227.16750000000002,
+      "searchMs": 453.0574999999999,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 241.57170000000042,
+      "searchMs": 480.04940000000033,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 60.266200000000026,
+      "searchMs": 107.5011000000004,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 65.26249999999982,
+      "searchMs": 117.89019999999982,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 293.0757000000003,
+      "searchMs": 522.4435000000003,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 226.03139999999985,
+      "searchMs": 465.40890000000036,
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": true,
+      "unique": false,
+      "lag": 2,
+      "documentCalls": 8,
+      "queryCalls": 8,
+      "reads": 352,
+      "ingestMs": 60.113900000000285,
+      "searchMs": 99.73230000000058,
+      "stats": {
+        "entries": 16,
+        "bytes": 5120,
+        "hits": 80,
+        "misses": 16,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "a3dbcf013d327961d790af93d0bd029beb3da3232912b28e7231695ec7b65296"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 233.4922999999999,
+      "searchMs": 501.28849999999966,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 233.59960000000046,
+      "searchMs": 495.3040000000001,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 252.9395999999997,
+      "searchMs": 507.4876000000004,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 249.95190000000002,
+      "searchMs": 444.7361000000001,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 220.67879999999968,
+      "searchMs": 479.83779999999933,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 247.94460000000072,
+      "searchMs": 501.91209999999955,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 212.74980000000141,
+      "searchMs": 529.4431999999997,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 232.9333999999999,
+      "searchMs": 472.89580000000024,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": false,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 221.15480000000025,
+      "searchMs": 458.96670000000086,
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    },
+    {
+      "enabled": true,
+      "unique": true,
+      "lag": 2,
+      "documentCalls": 32,
+      "queryCalls": 64,
+      "reads": 352,
+      "ingestMs": 298.58179999999993,
+      "searchMs": 505.58590000000004,
+      "stats": {
+        "entries": 96,
+        "bytes": 30720,
+        "hits": 0,
+        "misses": 96,
+        "evictions": 0,
+        "expired": 0
+      },
+      "hash": "6d0c5e6b9bc98cd916888134fbe2b843303606664825f14290842a1e39df5f5d"
+    }
+  ]
+}

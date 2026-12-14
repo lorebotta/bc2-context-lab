@@ -1,0 +1,1468 @@
+{
+  "node": "v26.13.1",
+  "platform": "win32",
+  "arch": "x64",
+  "checks": {
+    "preflight": {
+      "counts": {
+        "tests": 613,
+        "suites": 0,
+        "pass": 611,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 180941.2796
+      },
+      "skips": [
+        "live external summary preserves critical facts and restores exact synthetic source (0.6382ms) # SKIP",
+        "world-readable private store is refused (0.0875ms) # SKIP"
+      ]
+    },
+    "egress": {
+      "counts": {
+        "tests": 285,
+        "suites": 0,
+        "pass": 283,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 67318.7557
+      },
+      "skips": [
+        "egress plane bench: growing pinned session stays within 20% of baseline (#7474) (0.8902ms) # gated off (ACP_TEST_EG_BENCH=1)",
+        "egress restart-survival e2e (real model): fold lands after window-shrink, survives kill/restart (37.1518ms) # model http://127.0.0.1:8499 unreachable — e2e needs a live model"
+      ]
+    },
+    "plugins": {
+      "counts": {
+        "tests": 198,
+        "suites": 0,
+        "pass": 198,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 27934.3144
+      },
+      "skips": []
+    },
+    "envelope": {
+      "counts": {
+        "tests": 17,
+        "suites": 0,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 12513.6168
+      },
+      "skips": []
+    },
+    "summaryPool": {
+      "counts": {
+        "tests": 33,
+        "suites": 0,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 3532.592
+      },
+      "skips": []
+    },
+    "proxy": {
+      "counts": {
+        "tests": 65,
+        "suites": 0,
+        "pass": 65,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 3691.1789
+      },
+      "skips": []
+    },
+    "retries": {
+      "counts": {
+        "tests": 33,
+        "suites": 0,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1569.7044
+      },
+      "skips": []
+    },
+    "transportAndStorage": {
+      "counts": {
+        "tests": 426,
+        "suites": 0,
+        "pass": 421,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 5,
+        "todo": 0,
+        "duration_ms": 105423.6545
+      },
+      "skips": [
+        "egress plane bench: growing pinned session stays within 20% of baseline (#7474) (0.6801ms) # gated off (ACP_TEST_EG_BENCH=1)",
+        "egress restart-survival e2e (real model): fold lands after window-shrink, survives kill/restart (23.5127ms) # model http://127.0.0.1:8499 unreachable — e2e needs a live model",
+        "real bun:sqlite round-trips the store's SQL shapes (0.0862ms) # bun:sqlite exists only under bun",
+        "real bun:sqlite: BEGIN really opens, rollback reverts nested writes, lock releases (0.0699ms) # bun:sqlite exists only under bun",
+        "the real UnifiedStore round-trips a session on bun:sqlite (0.1036ms) # bun:sqlite exists only under bun"
+      ],
+      "preload": "audit/preload-local.mjs"
+    },
+    "preflightWithSaturation": {
+      "counts": {
+        "tests": 623,
+        "suites": 0,
+        "pass": 621,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 184303.8525
+      },
+      "skips": [
+        "live external summary preserves critical facts and restores exact synthetic source (0.7316ms) # SKIP",
+        "world-readable private store is refused (0.0717ms) # SKIP"
+      ],
+      "preload": "audit/preload-local.mjs",
+      "saturation": {
+        "bytes": 5505064,
+        "input": 362186,
+        "folds": 33,
+        "forwardedInput": 62392,
+        "verified": 121,
+        "provider": "loopback synthetic, step counter",
+        "offStatus": 502,
+        "onStatus": 200,
+        "offSends": 0,
+        "onSends": 1,
+        "attempted": 1035318,
+        "admittedForSession": 50000,
+        "globalPoolTokens": 200000,
+        "output": 1024,
+        "window": 262144
+      }
+    },
+    "managedView": {
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; $files = Get-ChildItem tests -Filter \"*egress*.test.ts\" | Where-Object Name -NotMatch \"bench\" | ForEach-Object FullName; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 $files tests/bc2*.test.ts tests/wire-contract.test.ts tests/server-issued-identity.test.ts tests/*invariant-judge*.test.ts tests/*snapshot-render*.test.ts",
+      "counts": {
+        "tests": 593,
+        "suites": 0,
+        "pass": 592,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0,
+        "duration_ms": 123831.2586
+      },
+      "skips": [
+        "local live model 127.0.0.1:8499 unavailable"
+      ],
+      "provider": "synthetic loopback step counter",
+      "control": {
+        "digest": false,
+        "status": 502,
+        "sends": 0
+      },
+      "first": {
+        "bytes": 5505064,
+        "input": 362186,
+        "outputReserved": 1024,
+        "window": 262144,
+        "forwardedInput": 230401,
+        "folds": 33,
+        "originalsVerified": 121,
+        "status": 200
+      },
+      "managed": {
+        "input": 362186,
+        "forwardedInput": 191589,
+        "folds": 33,
+        "status": 200,
+        "wireJudge": {
+          "matched": 1,
+          "total": 1,
+          "carriers": 30,
+          "truncated": 41
+        },
+        "independentAppendedCheck": {
+          "matched": 24,
+          "truncated": 12,
+          "restoredRefs": 24
+        },
+        "outputReserved": 1024,
+        "knownOverBudgetSends": 0
+      }
+    },
+    "usageFeedback": {
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/bc2*.test.ts tests/*calibr*.test.ts tests/*usage*.test.ts tests/*cache-ledger*.test.ts tests/wire-contract.test.ts tests/issue7537-preflight-passthrough.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts",
+      "beforeFixtureRepairs": {
+        "exit": 1,
+        "pass": 378,
+        "fail": 26,
+        "leakedTerminalHarnessStopped": true
+      },
+      "counts": {
+        "tests": 404,
+        "suites": 0,
+        "pass": 404,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 67232.9093
+      },
+      "wire": "loopback, synthetic usage",
+      "cachedReadIncludedOnce": {
+        "openai": 8000,
+        "anthropic": 8000,
+        "responses": 8000,
+        "google": 8000
+      },
+      "textEstimate": 4500,
+      "originalBound": 5000,
+      "observedBodies": [
+        8100,
+        9900
+      ],
+      "newBody": {
+        "forecast": 9000,
+        "transportFloor": 5000
+      }
+    },
+    "preflightRevision": {
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/*preflight*.test.ts tests/wire-contract.test.ts tests/bc2*.test.ts tests/issue3646-tier-recovery-picker.test.ts tests/accept-encoding-restrict.test.ts tests/fix-15-abort-lifetime.test.ts tests/request-body-budget.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts",
+      "counts": {
+        "tests": 638,
+        "suites": 0,
+        "pass": 636,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 178584.7998
+      },
+      "skips": [
+        "live external summary",
+        "world-readable private store"
+      ],
+      "conflict": {
+        "before": 200,
+        "after": 409,
+        "code": "STALE_REVISION",
+        "mutations": [
+          "epoch",
+          "state replacement",
+          "SQLite op-log append"
+        ],
+        "staleBlocks": 0,
+        "mainPayloadSends": 0
+      },
+      "lostFrontier": {
+        "summaryCalls": 1,
+        "committed": 0
+      },
+      "unknownFrontiersRejectedBeforeNetwork": 4
+    },
+    "codexLauncher": {
+      "command": "$env:GIT_ALLOW_PROTOCOL='file'; $env:E2E_CODEX_BIN=(Get-Command codex.exe).Source; $env:ACP_TEST_E2E_FAKE='1'; $env:E2E_UPSTREAM_HOST='127.0.0.1'; $env:E2E_UPSTREAM_URL_HOST='127.0.0.1'; $env:E2E_CODEX_ATTACH_ORIGIN=''; $env:E2E_BILI_DIST=(Resolve-Path dist/index.js).Path; $env:NODE_OPTIONS=\"--import=\"+([Uri](Resolve-Path audit/preload-local.mjs).Path).AbsoluteUri; $env:TEMP=(New-Item -ItemType Directory -Path (\"C:\\bc2-temp-\"+[guid]::NewGuid().ToString())).FullName; $env:TMP=$env:TEMP; $env:TMPDIR=$env:TEMP; $env:npm_config_offline=\"true\"; $env:NODE_OPTIONS; $env:TEMP; $env:npm_config_offline=\"true\"; npm run test:e2e:fake",
+      "client": "Codex 0.171.0",
+      "counts": {
+        "tests": 12,
+        "suites": 0,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0,
+        "duration_ms": 41939.177
+      },
+      "skips": [
+        "Docker external proxy"
+      ],
+      "localGitOnly": true,
+      "modelWindows": {
+        "before": "model-windows-mismatch",
+        "configured": 60000,
+        "cases": [
+          2195,
+          2222,
+          3203
+        ]
+      },
+      "attachment": {
+        "command": "node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-name-pattern='3436|2195|3203|2222|launcher channels' tests/issue3436-native-proxy-reuse.test.ts tests/launcher.test.ts tests/launcher-sqlite-overlay.test.ts",
+        "pass": 18,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 2650.8345
+      },
+      "priorRun": {
+        "duration_ms": 173130.6874,
+        "intervention": "Stopped native Git HTTPS helper for an automatic public marketplace clone in a test home. No OS-level network isolation."
+      }
+    },
+    "preflightDeadline": {
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/*preflight*.test.ts tests/wire-contract.test.ts tests/bc2*.test.ts tests/issue3646-tier-recovery-picker.test.ts tests/accept-encoding-restrict.test.ts tests/fix-15-abort-lifetime.test.ts tests/request-body-budget.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts",
+      "counts": {
+        "tests": 646,
+        "suites": 0,
+        "pass": 644,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 181039.6024
+      },
+      "skips": [
+        "live external summary",
+        "world-readable private store"
+      ],
+      "firstRun": {
+        "pass": 0,
+        "fail": 3,
+        "unexpectedSendDuringSynchronousStall": 1,
+        "clientTimedOutMs": 4500
+      },
+      "timeout": {
+        "configuredMs": 1500,
+        "http": 504,
+        "code": "BUDGET_EXCEEDED",
+        "mainSends": 0,
+        "summaries": 1,
+        "committedBlocks": 0,
+        "poolJobsAtResponse": 0
+      },
+      "nextClientRequest": {
+        "status": 200,
+        "mainSends": 1,
+        "newSummaries": 0,
+        "bodyBytes": 287453,
+        "renderClips": 10,
+        "verifiedRolesAndTextsAfterReopen": 13,
+        "verifiedAtSeq": 14
+      }
+    },
+    "partialAdmission": {
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/bc2*.test.ts tests/preflight-emergency*.test.ts tests/preflight-*parallel*.test.ts tests/preflight-*pool*.test.ts tests/preflight-one-shot-gate.test.ts tests/preflight-transport-recovery.test.ts tests/issue7537-preflight-passthrough.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts tests/issue2672-preflight-blocked-split.test.ts",
+      "unmatchedPatterns": [
+        "tests/preflight-*parallel*.test.ts",
+        "tests/preflight-*pool*.test.ts"
+      ],
+      "counts": {
+        "tests": 317,
+        "suites": 0,
+        "pass": 315,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 76799.6838
+      },
+      "skips": [
+        "live external summary",
+        "world-readable private store"
+      ],
+      "available": 1,
+      "firstSummary": 38146,
+      "before": {
+        "status": 502,
+        "sends": 0
+      },
+      "optOut": {
+        "status": 502,
+        "sends": 0
+      },
+      "optIn": {
+        "status": 200,
+        "readings": [
+          362186,
+          38146,
+          230401
+        ],
+        "reserved": 1024,
+        "sends": 1,
+        "summariesSent": 0,
+        "verifiedSourceTexts": 121
+      }
+    },
+    "foldProjection": {
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/*preflight*.test.ts tests/wire-contract.test.ts tests/bc2*.test.ts tests/issue3646-tier-recovery-picker.test.ts tests/accept-encoding-restrict.test.ts tests/fix-15-abort-lifetime.test.ts tests/request-body-budget.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts",
+      "counts": {
+        "tests": 652,
+        "suites": 0,
+        "pass": 650,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 182415.6663
+      },
+      "skips": [
+        "live external summary",
+        "world-readable private store"
+      ],
+      "before": {
+        "plateauFolds": 1,
+        "sends": 0
+      },
+      "window": 262144,
+      "reserved": 1024,
+      "provider": "Synthetic, canonical JSON as literal prompt. Size 23000 tests missing charge, 24000 a fixed floor.",
+      "scenarios": [
+        {
+          "size": 6000,
+          "wire": "openai",
+          "readings": [
+            94391,
+            94391
+          ],
+          "exact": [
+            0,
+            0
+          ],
+          "folds": 0,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 22000,
+          "wire": "openai",
+          "readings": [
+            286391,
+            221079,
+            221079,
+            221079
+          ],
+          "exact": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "folds": 1,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 28000,
+          "wire": "openai",
+          "readings": [
+            358391,
+            275079,
+            275079,
+            163683,
+            163683
+          ],
+          "exact": [
+            0,
+            1,
+            1,
+            3,
+            3
+          ],
+          "folds": 2,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 24000,
+          "wire": "openai",
+          "readings": [
+            310400,
+            310400
+          ],
+          "exact": [
+            0,
+            1
+          ],
+          "folds": 0,
+          "status": 413,
+          "sends": 0
+        },
+        {
+          "size": 23000,
+          "wire": "openai",
+          "readings": [
+            298391,
+            null
+          ],
+          "exact": [
+            0,
+            1
+          ],
+          "folds": 0,
+          "status": 413,
+          "sends": 0
+        },
+        {
+          "size": 6000,
+          "wire": "anthropic",
+          "readings": [
+            94597,
+            94597
+          ],
+          "exact": [
+            0,
+            0
+          ],
+          "folds": 0,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 22000,
+          "wire": "anthropic",
+          "readings": [
+            286597,
+            221191,
+            221191,
+            221191
+          ],
+          "exact": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "folds": 1,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 28000,
+          "wire": "anthropic",
+          "readings": [
+            358597,
+            275191,
+            275191,
+            163704,
+            163704
+          ],
+          "exact": [
+            0,
+            1,
+            1,
+            3,
+            3
+          ],
+          "folds": 2,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 24000,
+          "wire": "anthropic",
+          "readings": [
+            310400,
+            310400
+          ],
+          "exact": [
+            0,
+            1
+          ],
+          "folds": 0,
+          "status": 413,
+          "sends": 0
+        },
+        {
+          "size": 23000,
+          "wire": "anthropic",
+          "readings": [
+            298597,
+            null
+          ],
+          "exact": [
+            0,
+            1
+          ],
+          "folds": 0,
+          "status": 413,
+          "sends": 0
+        },
+        {
+          "size": 6000,
+          "wire": "google",
+          "readings": [
+            94341,
+            94341
+          ],
+          "exact": [
+            0,
+            0
+          ],
+          "folds": 0,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 22000,
+          "wire": "google",
+          "readings": [
+            286341,
+            220975,
+            220975,
+            220975
+          ],
+          "exact": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "folds": 1,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 28000,
+          "wire": "google",
+          "readings": [
+            358341,
+            274975,
+            274975,
+            163540,
+            163540
+          ],
+          "exact": [
+            0,
+            1,
+            1,
+            3,
+            3
+          ],
+          "folds": 2,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 24000,
+          "wire": "google",
+          "readings": [
+            310400,
+            310400
+          ],
+          "exact": [
+            0,
+            1
+          ],
+          "folds": 0,
+          "status": 413,
+          "sends": 0
+        },
+        {
+          "size": 23000,
+          "wire": "google",
+          "readings": [
+            298341,
+            null
+          ],
+          "exact": [
+            0,
+            1
+          ],
+          "folds": 0,
+          "status": 413,
+          "sends": 0
+        },
+        {
+          "size": 6000,
+          "wire": "responses",
+          "readings": [
+            94906,
+            94906
+          ],
+          "exact": [
+            0,
+            0
+          ],
+          "folds": 0,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 22000,
+          "wire": "responses",
+          "readings": [
+            286906,
+            221478,
+            221478,
+            221478
+          ],
+          "exact": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "folds": 1,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 28000,
+          "wire": "responses",
+          "readings": [
+            358906,
+            275478,
+            275478,
+            163923,
+            163923
+          ],
+          "exact": [
+            0,
+            1,
+            1,
+            3,
+            3
+          ],
+          "folds": 2,
+          "status": 200,
+          "sends": 1
+        },
+        {
+          "size": 24000,
+          "wire": "responses",
+          "readings": [
+            310400,
+            310400
+          ],
+          "exact": [
+            0,
+            1
+          ],
+          "folds": 0,
+          "status": 413,
+          "sends": 0
+        },
+        {
+          "size": 23000,
+          "wire": "responses",
+          "readings": [
+            298906,
+            null
+          ],
+          "exact": [
+            0,
+            1
+          ],
+          "folds": 0,
+          "status": 413,
+          "sends": 0
+        }
+      ]
+    },
+    "digestBatch": {
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/*preflight*.test.ts tests/wire-contract.test.ts tests/bc2*.test.ts tests/issue3646-tier-recovery-picker.test.ts tests/accept-encoding-restrict.test.ts tests/fix-15-abort-lifetime.test.ts tests/request-body-budget.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts",
+      "counts": {
+        "tests": 652,
+        "suites": 0,
+        "pass": 650,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 182613.5432
+      },
+      "skips": [
+        "﹣ live external summary preserves critical facts and restores exact synthetic source (0.6411ms) # SKIP",
+        "﹣ world-readable private store is refused (0.0762ms) # SKIP"
+      ],
+      "provider": "Loopback Chat, stepped synthetic counter. Compare projected and forwarded bytes in-process. Sizes vary between runs.",
+      "source": "tests/bc2-proxy.test.ts #8536",
+      "base": "494b477c8",
+      "initial": 362186,
+      "window": 262144,
+      "reserved": 1024,
+      "plateau": {
+        "plateau": [
+          362186,
+          362186
+        ],
+        "blocks": 0
+      },
+      "conflict": {
+        "stagedConflict": 409,
+        "blocks": 0,
+        "sends": 0
+      },
+      "full": {
+        "bytes": 5505064,
+        "input": 362186,
+        "folds": 33,
+        "forwardedInput": 230401,
+        "projectedBytes": 249567,
+        "verified": 121
+      },
+      "partial": {
+        "spareTokens": 1,
+        "sentBytes": 253798,
+        "status": 200,
+        "readings": [
+          362186,
+          38146,
+          230401,
+          230401
+        ],
+        "sends": 1
+      }
+    },
+    "orderedSummary": {
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/*preflight*.test.ts tests/dead-ranges.test.ts tests/wire-contract.test.ts tests/bc2*.test.ts tests/issue3646-tier-recovery-picker.test.ts tests/accept-encoding-restrict.test.ts tests/fix-15-abort-lifetime.test.ts tests/request-body-budget.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts",
+      "counts": {
+        "tests": 662,
+        "suites": 0,
+        "pass": 660,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 184082.5358
+      },
+      "skips": [
+        "﹣ live external summary preserves critical facts and restores exact synthetic source (0.565ms) # SKIP",
+        "﹣ world-readable private store is refused (0.0684ms) # SKIP"
+      ],
+      "source": [
+        "tests/bc2-proxy.test.ts",
+        "tests/issue2952-preflight-tier-recovery.test.ts",
+        "tests/preflight-transport-recovery.test.ts"
+      ],
+      "base": "78868f075",
+      "provider": "Loopback. Stepped Chat counter, injected tier pricing decision and deterministic empty completions.",
+      "flat": {
+        "flatSummary": 413,
+        "calls": 4,
+        "blocks": 0
+      },
+      "tiers": [
+        {
+          "accept": false,
+          "calls": 2,
+          "trials": 1,
+          "liveChanged": false
+        },
+        {
+          "accept": true,
+          "calls": 2,
+          "trials": 1,
+          "liveChanged": false
+        }
+      ],
+      "empty": {
+        "armedAfter": 3,
+        "next": 1
+      }
+    },
+    "sourceIntegrity": {
+      "base": "4761e5292",
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/*preflight*.test.ts tests/dead-ranges.test.ts tests/wire-contract.test.ts tests/bc2*.test.ts tests/issue3646-tier-recovery-picker.test.ts tests/accept-encoding-restrict.test.ts tests/fix-15-abort-lifetime.test.ts tests/request-body-budget.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts",
+      "counts": {
+        "tests": 664,
+        "suites": 0,
+        "pass": 662,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 182001.4298
+      },
+      "skips": [
+        "﹣ live external summary preserves critical facts and restores exact synthetic source (0.6764ms) # SKIP",
+        "﹣ world-readable private store is refused (0.0621ms) # SKIP"
+      ],
+      "cases": [
+        "✔ BC2 discards tier summaries after a concurrent in-place rewrite (10.6895ms)",
+        "✔ BC2 rejects changed source bytes, ordering or refs even at an unchanged revision (56.5015ms)"
+      ],
+      "source": [
+        "tests/preflight-transport-recovery.test.ts",
+        "tests/issue2952-preflight-tier-recovery.test.ts"
+      ],
+      "coverage": "Projected JSON messages in order, two-way refs and live blocks. In-memory precommit check only. No raw wire authentication or multi-step rollback."
+    },
+    "summaryCitations": {
+      "base": "15e420289",
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/*preflight*.test.ts tests/dead-ranges.test.ts tests/wire-contract.test.ts tests/bc2*.test.ts tests/issue3646-tier-recovery-picker.test.ts tests/accept-encoding-restrict.test.ts tests/fix-15-abort-lifetime.test.ts tests/request-body-budget.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts",
+      "counts": {
+        "tests": 673,
+        "suites": 0,
+        "pass": 671,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 182299.6422
+      },
+      "skips": [
+        "﹣ live external summary preserves critical facts and restores exact synthetic source (0.5906ms) # SKIP",
+        "﹣ world-readable private store is refused (0.1657ms) # SKIP"
+      ],
+      "cases": [
+        "✔ BC2 rejects a real but protected tail reference outside the distillation manifest (10.4574ms)",
+        "✔ BC2 permits direct child citations returned from the selected distillation input (17.9102ms)",
+        "✔ BC2 binds shorthand and padded summary citations to the selected source ids (120.6154ms)"
+      ],
+      "invalid": [
+        {
+          "invalidCitation": "message",
+          "status": 502,
+          "code": "INTEGRITY_ERROR",
+          "calls": 1,
+          "sends": 0,
+          "blocks": 0,
+          "jobs": 0
+        },
+        {
+          "invalidCitation": "block",
+          "status": 502,
+          "code": "INTEGRITY_ERROR",
+          "calls": 1,
+          "sends": 0,
+          "blocks": 0,
+          "jobs": 0
+        }
+      ],
+      "source": [
+        "tests/bc2-proxy.test.ts",
+        "tests/preflight-transport-recovery.test.ts",
+        "tests/issue2952-preflight-tier-recovery.test.ts"
+      ],
+      "coverage": "Opt-in preflight summary membership at fold granularity. Standalone numeric m/b labels only. No semantic verification. Kernel-generated media sections remain authoritative."
+    },
+    "lateStub": {
+      "base": "f80c5fcf0",
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/preflight-transport-recovery.test.ts tests/preflight-compress.test.ts tests/stub-resubmission-guard.test.ts tests/issue5161-compress-scan-log-noise.test.ts tests/fold-image-note-lookup.test.ts tests/dead-ranges.test.ts tests/wire-contract.test.ts tests/bc2*.test.ts tests/issue3646-tier-recovery-picker.test.ts tests/accept-encoding-restrict.test.ts tests/fix-15-abort-lifetime.test.ts tests/request-body-budget.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts",
+      "counts": {
+        "tests": 430,
+        "suites": 0,
+        "pass": 428,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 78068.9459
+      },
+      "skips": [
+        "﹣ live external summary preserves critical facts and restores exact synthetic source (0.663ms) # SKIP",
+        "﹣ world-readable private store is refused (0.0734ms) # SKIP"
+      ],
+      "before": {
+        "attempts": 2,
+        "priced": 1,
+        "newBlocks": 1,
+        "credits": 13560,
+        "cached": 1
+      },
+      "after": {
+        "attempts": 2,
+        "priced": 0,
+        "newBlocks": 0,
+        "credits": 0,
+        "cached": 0
+      },
+      "source": "tests/issue2952-preflight-tier-recovery.test.ts",
+      "coverage": "Duplicate fragment in second tier proposal. One-byte variant accepted. Does not provide a general atomic commit."
+    },
+    "exactReplay": {
+      "base": "b061c7358",
+      "command": "$env:PATH=\"$(Resolve-Path ../audit-z3/bin);$env:PATH\"; $env:PYTHONPATH=(Resolve-Path ../audit-z3).Path; $env:VERIF_PYTHON=(Get-Command python.exe).Source; node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/*overflow*.test.ts tests/issue4452-markerless-reject.test.ts tests/issue3645-calibrated-futility.test.ts tests/issue1841-preflight-futility.test.ts tests/preflight-transport-recovery.test.ts tests/dead-ranges.test.ts tests/wire-contract.test.ts tests/bc2*.test.ts tests/issue3646-tier-recovery-picker.test.ts tests/accept-encoding-restrict.test.ts tests/fix-15-abort-lifetime.test.ts tests/request-body-budget.test.ts tests/issue5807-first-byte-replay.test.ts tests/issue5904-upstream-first-byte.test.ts tests/retry-error-body*.test.ts tests/external-summary*.test.ts tests/issue2952-preflight-tier-recovery.test.ts",
+      "counts": {
+        "tests": 520,
+        "suites": 0,
+        "pass": 518,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "duration_ms": 80273.9898
+      },
+      "skips": [
+        "﹣ live external summary preserves critical facts and restores exact synthetic source (0.665ms) # SKIP",
+        "﹣ world-readable private store is refused (0.055ms) # SKIP"
+      ],
+      "http": {
+        "initial": 400,
+        "repeated": 413,
+        "exact": true,
+        "sends": 1
+      },
+      "cases": [
+        "✔ confirmed context rejection survives a new dispatch for the same live session and exact wire only (8.1901ms)",
+        "✔ rejection memory does not cross unbound requests, profiles, or unconfirmed error responses (3.505ms)",
+        "✔ confirmed context rejection history retains at most eight unique wire digests (3.3036ms)",
+        "✔ confirmed context rejection belongs to the session at send even after a delayed rebind (1.4429ms)",
+        "✔ BC2 HTTP client retry cannot resend identical bytes after a confirmed provider overflow (326.4303ms)"
+      ],
+      "upstream": {
+        "command": "node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/*overflow*.test.ts tests/issue4452-markerless-reject.test.ts tests/issue3645-calibrated-futility.test.ts tests/issue1841-preflight-futility.test.ts",
+        "counts": {
+          "tests": 103,
+          "suites": 0,
+          "pass": 103,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 30498.408
+        },
+        "skips": []
+      },
+      "source": [
+        "tests/bc2-orchestrator.test.ts",
+        "tests/bc2-proxy.test.ts"
+      ],
+      "coverage": "Only fully consumed 400 context rejections for the last eight exact main-wire digests per bound live session and pinned deployment. No disk state or in-flight suppression."
+    },
+    "orderedGuardReplay": {
+      "baseline": "b77d9395d",
+      "test": "tests/issue2952-preflight-tier-recovery.test.ts",
+      "command": "node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4  --test-name-pattern=\"lost coverage|growing second|copied display|distinct second\" tests/issue2952-preflight-tier-recovery.test.ts",
+      "provider": "loopback HTTP. Six T1 blocks, two proposed distillations. Price callback accepts if reached.",
+      "regressions": [
+        {
+          "issue": 2748,
+          "second": "14000 CJK characters in the second summary",
+          "before": {
+            "attempts": 2,
+            "priced": 1,
+            "newBlocks": 1,
+            "credits": 13560,
+            "cached": 1
+          }
+        },
+        {
+          "issue": 3322,
+          "second": "simulated loss of effectiveMessageIds on second kernel result including preview",
+          "before": {
+            "attempts": 2,
+            "priced": 1,
+            "newBlocks": 1,
+            "credits": 13560,
+            "cached": 1
+          }
+        }
+      ],
+      "afterEachRefusal": {
+        "attempts": 2,
+        "priced": 0,
+        "newBlocks": 0,
+        "credits": 0,
+        "cached": 0
+      },
+      "accepted": {
+        "attempts": 2,
+        "priced": 1,
+        "newBlocks": 2
+      },
+      "equivalence": {
+        "test": "tests/issue3322-coverage-regression-guard.test.ts",
+        "coverageTriples": 4096,
+        "tokenTriples": 512
+      },
+      "limit": "Prevents these deterministic late refusals. Does not provide a durable multi-step transaction or rollback after arbitrary publication errors."
+    },
+    "provisionalFolds": {
+      "baseline": "e35370dcf",
+      "command": "node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/issue2952-preflight-tier-recovery.test.ts",
+      "before": [
+        {
+          "batchEffects": "partial",
+          "injected": 4,
+          "events": [
+            1,
+            1
+          ],
+          "saves": 1,
+          "commits": 2,
+          "ledger": 2,
+          "attempts": 2,
+          "priced": 1,
+          "newBlocks": 2,
+          "credits": 27120,
+          "cached": 2
+        },
+        {
+          "batchEffects": "exception",
+          "injected": 1,
+          "events": [
+            1,
+            1
+          ],
+          "saves": 2,
+          "commits": 2,
+          "ledger": 2,
+          "attempts": 2,
+          "priced": 1,
+          "newBlocks": 2,
+          "credits": 13560,
+          "cached": 2
+        }
+      ],
+      "firstDraftRace": [
+        {
+          "batchEffects": "usage",
+          "injected": 0,
+          "events": [
+            2
+          ],
+          "saves": 1,
+          "commits": 2,
+          "ledger": 2,
+          "attempts": 2,
+          "priced": 1,
+          "newBlocks": 2,
+          "credits": 27120,
+          "cached": 2
+        },
+        {
+          "batchEffects": "ledger",
+          "injected": 0,
+          "events": [
+            2
+          ],
+          "saves": 1,
+          "commits": 2,
+          "ledger": 2,
+          "attempts": 2,
+          "priced": 1,
+          "newBlocks": 2,
+          "credits": 27120,
+          "cached": 2
+        }
+      ],
+      "after": [
+        {
+          "batchEffects": "copied",
+          "injected": 0,
+          "events": [],
+          "saves": 0,
+          "commits": 0,
+          "ledger": 0,
+          "attempts": 2,
+          "priced": 0,
+          "newBlocks": 0,
+          "credits": 0,
+          "cached": 0
+        },
+        {
+          "batchEffects": "growing",
+          "injected": 0,
+          "events": [],
+          "saves": 0,
+          "commits": 0,
+          "ledger": 0,
+          "attempts": 2,
+          "priced": 0,
+          "newBlocks": 0,
+          "credits": 0,
+          "cached": 0
+        },
+        {
+          "batchEffects": "missing",
+          "injected": 0,
+          "events": [],
+          "saves": 0,
+          "commits": 0,
+          "ledger": 0,
+          "attempts": 2,
+          "priced": 0,
+          "newBlocks": 0,
+          "credits": 0,
+          "cached": 0
+        },
+        {
+          "batchEffects": "partial",
+          "injected": 4,
+          "events": [],
+          "saves": 0,
+          "commits": 0,
+          "ledger": 0,
+          "attempts": 2,
+          "priced": 0,
+          "newBlocks": 0,
+          "credits": 0,
+          "cached": 0
+        },
+        {
+          "batchEffects": "exception",
+          "injected": 1,
+          "events": [],
+          "saves": 0,
+          "commits": 0,
+          "ledger": 0,
+          "attempts": 2,
+          "priced": 0,
+          "newBlocks": 0,
+          "credits": 0,
+          "cached": 0
+        },
+        {
+          "batchEffects": "usage",
+          "injected": 0,
+          "events": [],
+          "saves": 0,
+          "commits": 0,
+          "ledger": 0,
+          "attempts": 2,
+          "priced": 1,
+          "newBlocks": 0,
+          "credits": 0,
+          "cached": 0
+        },
+        {
+          "batchEffects": "ledger",
+          "injected": 0,
+          "events": [],
+          "saves": 0,
+          "commits": 0,
+          "ledger": 0,
+          "attempts": 2,
+          "priced": 1,
+          "newBlocks": 0,
+          "credits": 0,
+          "cached": 0
+        },
+        {
+          "batchEffects": "cancel",
+          "injected": 0,
+          "events": [],
+          "saves": 0,
+          "commits": 0,
+          "ledger": 0,
+          "attempts": 2,
+          "priced": 1,
+          "newBlocks": 0,
+          "credits": 0,
+          "cached": 0
+        }
+      ],
+      "proxyCommand": "node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-name-pattern=\"5.5 MB history\" tests/bc2-proxy.test.ts",
+      "sqlite": {
+        "usageBatch": 33,
+        "afterRestart": 33,
+        "flat": 0,
+        "stale": 0
+      },
+      "walCommand": "node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 tests/bc2-fold-wal.test.ts tests/cache-fold-registration.test.ts tests/egress-usage.test.ts",
+      "wal": {
+        "foldsAfterExit": [
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "scan": {
+        "visited": 500,
+        "prior": 500,
+        "added": 128
+      },
+      "limits": "Synchronous in-memory publication. Usage stream tested with exit before inserts 1, 2, 3 and after SQLite commit. No shared crash transaction with block persistence."
+    },
+    "jointFold": {
+      "base": "86038ef13",
+      "invariant": {
+        "before": [
+          {
+            "InvariantFault": "openai",
+            "status": 500,
+            "sends": 0
+          },
+          {
+            "InvariantFault": "responses",
+            "status": 200,
+            "sends": 1
+          },
+          {
+            "InvariantFault": "anthropic",
+            "status": 200,
+            "sends": 1
+          },
+          {
+            "InvariantFault": "google",
+            "status": 200,
+            "sends": 1
+          }
+        ],
+        "after": [
+          {
+            "InvariantFault": "openai",
+            "status": 500,
+            "sends": 0
+          },
+          {
+            "InvariantFault": "responses",
+            "status": 500,
+            "sends": 0
+          },
+          {
+            "InvariantFault": "anthropic",
+            "status": 500,
+            "sends": 0
+          },
+          {
+            "InvariantFault": "google",
+            "status": 500,
+            "sends": 0
+          }
+        ]
+      },
+      "sqlite": {
+        "before": [
+          {
+            "usageFailure": "openai",
+            "status": 200,
+            "sends": 1,
+            "blocks": 1,
+            "usage": 1
+          },
+          {
+            "usageFailure": "anthropic",
+            "status": 200,
+            "sends": 1,
+            "blocks": 1,
+            "usage": 1
+          },
+          {
+            "usageFailure": "google",
+            "status": 200,
+            "sends": 1,
+            "blocks": 1,
+            "usage": 1
+          },
+          {
+            "usageFailure": "responses",
+            "status": 200,
+            "sends": 1,
+            "blocks": 1,
+            "usage": 1
+          }
+        ],
+        "after": [
+          {
+            "usageFailure": "openai",
+            "status": 500,
+            "sends": 0,
+            "blocks": 0,
+            "usage": 0
+          },
+          {
+            "usageFailure": "anthropic",
+            "status": 500,
+            "sends": 0,
+            "blocks": 0,
+            "usage": 0
+          },
+          {
+            "usageFailure": "google",
+            "status": 500,
+            "sends": 0,
+            "blocks": 0,
+            "usage": 0
+          },
+          {
+            "usageFailure": "responses",
+            "status": 500,
+            "sends": 0,
+            "blocks": 0,
+            "usage": 0
+          }
+        ],
+        "retry": [
+          {
+            "retriedBatch": "openai",
+            "status": 200,
+            "sends": 1,
+            "blocks": 1,
+            "events": 1
+          },
+          {
+            "retriedBatch": "anthropic",
+            "status": 200,
+            "sends": 1,
+            "blocks": 1,
+            "events": 1
+          },
+          {
+            "retriedBatch": "google",
+            "status": 200,
+            "sends": 1,
+            "blocks": 1,
+            "events": 1
+          },
+          {
+            "retriedBatch": "responses",
+            "status": 200,
+            "sends": 1,
+            "blocks": 1,
+            "events": 1
+          }
+        ]
+      },
+      "wal": {
+        "tables": [
+          "egress_flow",
+          "egress_state",
+          "egress_block_flow",
+          "egress_block_state",
+          "egress_usage"
+        ],
+        "jointAfterExit": [
+          [
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "history": {
+        "usageBatch": 33,
+        "afterRestart": 33,
+        "flat": 0,
+        "stale": 0
+      },
+      "cases": [
+        "tests/egress-fold-atomic.test.ts",
+        "tests/bc2-proxy.test.ts",
+        "tests/bc2-fold-wal.test.ts",
+        "tests/preflight-transport-recovery.test.ts"
+      ],
+      "scope": "Loopback synthetic provider and node:sqlite. Process exit only. The session retains pending RAM changes on failure. No power-loss simulation."
+    }
+  }
+}

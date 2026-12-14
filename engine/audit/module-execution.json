@@ -1,0 +1,202 @@
+{
+  "commit": "aea61f582cf10010143abe5d3b10f486e00c86c1",
+  "node": "v26.13.1",
+  "platform": "win32",
+  "tests": 245,
+  "pass": 245,
+  "suites": [
+    "tests/bc2-ast.test.ts",
+    "tests/bc2-claims.test.ts",
+    "tests/bc2-consent.test.ts",
+    "tests/bc2-dag.test.ts",
+    "tests/bc2-evaluation.test.ts",
+    "tests/bc2-experience.test.ts",
+    "tests/bc2-index-disk.test.ts",
+    "tests/bc2-model-router.test.ts",
+    "tests/bc2-orchestrator.test.ts",
+    "tests/bc2-procedural.test.ts",
+    "tests/bc2-provider-cache.test.ts",
+    "tests/bc2-proxy.test.ts",
+    "tests/bc2-query-plan.test.ts",
+    "tests/bc2-reranker.test.ts",
+    "tests/bc2-temporal.test.ts",
+    "tests/bc2-vector.test.ts"
+  ],
+  "calls": [
+    {
+      "id": "M01",
+      "path": "src/bc2/cognitive/orchestrator.ts",
+      "suite": "tests/bc2-orchestrator.test.ts",
+      "name": "prepare",
+      "count": 14
+    },
+    {
+      "id": "M02",
+      "path": "src/bc2/memory/episodic.ts",
+      "suite": "tests/bc2-index-disk.test.ts",
+      "name": "append",
+      "count": 1153
+    },
+    {
+      "id": "M03",
+      "path": "src/bc2/memory/semantic.ts",
+      "suite": "tests/bc2-temporal.test.ts",
+      "name": "snapshot",
+      "count": 943
+    },
+    {
+      "id": "M04",
+      "path": "src/bc2/memory/procedural.ts",
+      "suite": "tests/bc2-procedural.test.ts",
+      "name": "recallProcedure",
+      "count": 48
+    },
+    {
+      "id": "M05",
+      "path": "src/bc2/memory/temporal-graph.ts",
+      "suite": "tests/bc2-temporal.test.ts",
+      "name": "projectHistory",
+      "count": 86
+    },
+    {
+      "id": "M06",
+      "path": "src/bc2/retrieval/hybrid-search.ts",
+      "suite": "tests/bc2-vector.test.ts",
+      "name": "openContextIndex",
+      "count": 26
+    },
+    {
+      "id": "M07",
+      "path": "src/bc2/retrieval/reranker.ts",
+      "suite": "tests/bc2-reranker.test.ts",
+      "name": "rank",
+      "count": 14
+    },
+    {
+      "id": "M08",
+      "path": "src/bc2/cognitive/query-planner.ts",
+      "suite": "tests/bc2-query-plan.test.ts",
+      "name": "planQueries",
+      "count": 117
+    },
+    {
+      "id": "M09",
+      "path": "src/bc2/reasoning/recursive-engine.ts",
+      "suite": "tests/bc2-query-plan.test.ts",
+      "name": "aggregateEvents",
+      "count": 92
+    },
+    {
+      "id": "M09",
+      "path": "src/bc2/reasoning/task-partition.ts",
+      "suite": "tests/bc2-query-plan.test.ts",
+      "name": "partition",
+      "count": 92
+    },
+    {
+      "id": "M10",
+      "path": "src/bc2/compression/async-compaction.ts",
+      "suite": "tests/bc2-dag.test.ts",
+      "name": "acquire",
+      "count": 57
+    },
+    {
+      "id": "M11",
+      "path": "src/bc2/compression/emergency-recovery.ts",
+      "suite": "tests/bc2-orchestrator.test.ts",
+      "name": "recover",
+      "count": 10
+    },
+    {
+      "id": "M12",
+      "path": "src/bc2/memory/consolidation.ts",
+      "suite": "tests/bc2-vector.test.ts",
+      "name": "groupEvents",
+      "count": 2
+    },
+    {
+      "id": "M13",
+      "path": "src/bc2/compression/cache-optimizer.ts",
+      "suite": "tests/bc2-vector.test.ts",
+      "name": "lookup",
+      "count": 300
+    },
+    {
+      "id": "M14",
+      "path": "src/bc2/code-intelligence/ast-index.ts",
+      "suite": "tests/bc2-ast.test.ts",
+      "name": "parseSymbols",
+      "count": 97
+    },
+    {
+      "id": "M14",
+      "path": "src/bc2/code-intelligence/dependency-graph.ts",
+      "suite": "tests/bc2-ast.test.ts",
+      "name": "dependencies",
+      "count": 21
+    },
+    {
+      "id": "M14",
+      "path": "src/bc2/code-intelligence/repository-map.ts",
+      "suite": "tests/bc2-ast.test.ts",
+      "name": "openRepositoryIndex",
+      "count": 18
+    },
+    {
+      "id": "M15",
+      "path": "src/bc2/reasoning/evidence-verifier.ts",
+      "suite": "tests/bc2-query-plan.test.ts",
+      "name": "plannedEvidence",
+      "count": 17
+    },
+    {
+      "id": "M16",
+      "path": "src/bc2/memory/conflict-resolver.ts",
+      "suite": "tests/bc2-temporal.test.ts",
+      "name": "conflicts",
+      "count": 285
+    },
+    {
+      "id": "M17",
+      "path": "src/bc2/memory/experience.ts",
+      "suite": "tests/bc2-experience.test.ts",
+      "name": "recallLesson",
+      "count": 42
+    },
+    {
+      "id": "M18",
+      "path": "src/bc2/cognitive/model-router.ts",
+      "suite": "tests/bc2-model-router.test.ts",
+      "name": "route",
+      "count": 29
+    },
+    {
+      "id": "M19",
+      "path": "src/bc2/security/memory-policy.ts",
+      "suite": "tests/bc2-consent.test.ts",
+      "name": "safeForContext",
+      "count": 22
+    },
+    {
+      "id": "M19",
+      "path": "src/bc2/security/scope-isolation.ts",
+      "suite": "tests/bc2-index-disk.test.ts",
+      "name": "isolate",
+      "count": 86
+    },
+    {
+      "id": "M20",
+      "path": "src/bc2/evaluation/metrics.ts",
+      "suite": "tests/bc2-evaluation.test.ts",
+      "name": "summarize",
+      "count": 46
+    },
+    {
+      "id": "M20",
+      "path": "src/bc2/evaluation/ablation.ts",
+      "suite": "tests/bc2-evaluation.test.ts",
+      "name": "compareContextRuns",
+      "count": 24
+    }
+  ]
+}

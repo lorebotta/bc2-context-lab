@@ -1,0 +1,14 @@
+{
+  "name": "@earendil-works/pi-tui",
+  "version": "0.83.0",
+  "license": "MIT",
+  "resolved": "https://registry.npmjs.org/@earendil-works/pi-tui/-/pi-tui-0.83.0.tgz",
+  "integrity": "sha512-IoYrb0rORjELmEpNtoCA/U8je3KopMkRAVJRdSzvXRvgb+Huo1gNh8Q5CSZvNOiYtDxJdj2tYZZHZ4B3+IN3hA==",
+  "gitHead": "845d6ff1f6643aba440341cce877ce1c43ebbc39",
+  "manifestBlob": "edecffc1b19b6a6c41e0cb98c4084ed2dbcbe14a",
+  "licenseBlob": "b0a8e9b81083294360c69b4ec45d3d39a2b28197",
+  "matches": 118,
+  "unpackedBytes": 1802523,
+  "tree": "73ea16d0475f6d8ca744f0e065320ac89d2daf4ff8ccc3164f3021344e88291d",
+  "generator": "91572a9445fc8a7d8f4f391bd5cc4f1bfd52b6d90ea52f8f8f351045185e2d14"
+}

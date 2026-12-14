@@ -1,0 +1,268 @@
+{
+  "node": "v26.13.1",
+  "platform": "win32",
+  "arch": "x64",
+  "source": "f817aa227ef321883daf3a5c6363455afc2a2a0924972fb37c38b4a054b92645",
+  "trials": [
+    {
+      "calls": 5,
+      "pages": 64,
+      "hashes": [
+        "4c4a8eb508abeeb4a3582b62cfab17ad0b00dabf86bdf8062cc9374143f372ad",
+        "c4680757cacc76f6e9ee658add3bbbde8eaf785c0edb817618bf17287d27e841",
+        "0755dfa0bf5d11aebd706f0f4f7a06275eb3fa3d093b923809314d2c3d307091",
+        "e0664c1dad685139ad540efac7d2e136591924816b2e6c575bdce82f2865b843",
+        "256f561a12d13b4d9f84b4df431f97cc44cd84a3df3e0aaa385866c1e1325080",
+        "d76946216724ca4a0121ce0d41769f1ea71bb2373e5d4654e4f91dbe9684355b",
+        "44743badeed69fd0358169c2b8f9645f8c0f979c51ff6f9133e82d92372121a1",
+        "2ec791f02b16a3600c71cfebd14f6ca0c9a4db7b5116033b63801f62207d9efc"
+      ],
+      "removed": [
+        "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+        "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db"
+      ],
+      "elapsed": 30.63489999999996,
+      "reopen": 24.867700000000013,
+      "nodes": [
+        {
+          "id": "5e1f3049a8cf6910b2a203686fd16ad3f405f0bfcccb5508826ce6f61d45ba74",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "11e414bab1ef649629067b840c61abe6bf425d6b46a9230ae625232d3572bd82",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "6df4280431f8a1025ae63ed300c83e14050aeb98c81887689f536181e1b6d873",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db",
+          "inputTokens": 7188,
+          "outputTokens": 1068,
+          "generation": 2
+        }
+      ]
+    },
+    {
+      "calls": 5,
+      "pages": 64,
+      "hashes": [
+        "4c4a8eb508abeeb4a3582b62cfab17ad0b00dabf86bdf8062cc9374143f372ad",
+        "c4680757cacc76f6e9ee658add3bbbde8eaf785c0edb817618bf17287d27e841",
+        "0755dfa0bf5d11aebd706f0f4f7a06275eb3fa3d093b923809314d2c3d307091",
+        "e0664c1dad685139ad540efac7d2e136591924816b2e6c575bdce82f2865b843",
+        "256f561a12d13b4d9f84b4df431f97cc44cd84a3df3e0aaa385866c1e1325080",
+        "d76946216724ca4a0121ce0d41769f1ea71bb2373e5d4654e4f91dbe9684355b",
+        "44743badeed69fd0358169c2b8f9645f8c0f979c51ff6f9133e82d92372121a1",
+        "2ec791f02b16a3600c71cfebd14f6ca0c9a4db7b5116033b63801f62207d9efc"
+      ],
+      "removed": [
+        "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+        "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db"
+      ],
+      "elapsed": 28.685000000000002,
+      "reopen": 19.925899999999956,
+      "nodes": [
+        {
+          "id": "5e1f3049a8cf6910b2a203686fd16ad3f405f0bfcccb5508826ce6f61d45ba74",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "11e414bab1ef649629067b840c61abe6bf425d6b46a9230ae625232d3572bd82",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "6df4280431f8a1025ae63ed300c83e14050aeb98c81887689f536181e1b6d873",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db",
+          "inputTokens": 7188,
+          "outputTokens": 1068,
+          "generation": 2
+        }
+      ]
+    },
+    {
+      "calls": 5,
+      "pages": 64,
+      "hashes": [
+        "4c4a8eb508abeeb4a3582b62cfab17ad0b00dabf86bdf8062cc9374143f372ad",
+        "c4680757cacc76f6e9ee658add3bbbde8eaf785c0edb817618bf17287d27e841",
+        "0755dfa0bf5d11aebd706f0f4f7a06275eb3fa3d093b923809314d2c3d307091",
+        "e0664c1dad685139ad540efac7d2e136591924816b2e6c575bdce82f2865b843",
+        "256f561a12d13b4d9f84b4df431f97cc44cd84a3df3e0aaa385866c1e1325080",
+        "d76946216724ca4a0121ce0d41769f1ea71bb2373e5d4654e4f91dbe9684355b",
+        "44743badeed69fd0358169c2b8f9645f8c0f979c51ff6f9133e82d92372121a1",
+        "2ec791f02b16a3600c71cfebd14f6ca0c9a4db7b5116033b63801f62207d9efc"
+      ],
+      "removed": [
+        "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+        "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db"
+      ],
+      "elapsed": 25.454000000000008,
+      "reopen": 21.901499999999942,
+      "nodes": [
+        {
+          "id": "5e1f3049a8cf6910b2a203686fd16ad3f405f0bfcccb5508826ce6f61d45ba74",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "11e414bab1ef649629067b840c61abe6bf425d6b46a9230ae625232d3572bd82",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "6df4280431f8a1025ae63ed300c83e14050aeb98c81887689f536181e1b6d873",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db",
+          "inputTokens": 7188,
+          "outputTokens": 1068,
+          "generation": 2
+        }
+      ]
+    },
+    {
+      "calls": 5,
+      "pages": 64,
+      "hashes": [
+        "4c4a8eb508abeeb4a3582b62cfab17ad0b00dabf86bdf8062cc9374143f372ad",
+        "c4680757cacc76f6e9ee658add3bbbde8eaf785c0edb817618bf17287d27e841",
+        "0755dfa0bf5d11aebd706f0f4f7a06275eb3fa3d093b923809314d2c3d307091",
+        "e0664c1dad685139ad540efac7d2e136591924816b2e6c575bdce82f2865b843",
+        "256f561a12d13b4d9f84b4df431f97cc44cd84a3df3e0aaa385866c1e1325080",
+        "d76946216724ca4a0121ce0d41769f1ea71bb2373e5d4654e4f91dbe9684355b",
+        "44743badeed69fd0358169c2b8f9645f8c0f979c51ff6f9133e82d92372121a1",
+        "2ec791f02b16a3600c71cfebd14f6ca0c9a4db7b5116033b63801f62207d9efc"
+      ],
+      "removed": [
+        "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+        "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db"
+      ],
+      "elapsed": 23.26389999999992,
+      "reopen": 22.10719999999992,
+      "nodes": [
+        {
+          "id": "5e1f3049a8cf6910b2a203686fd16ad3f405f0bfcccb5508826ce6f61d45ba74",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "11e414bab1ef649629067b840c61abe6bf425d6b46a9230ae625232d3572bd82",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "6df4280431f8a1025ae63ed300c83e14050aeb98c81887689f536181e1b6d873",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db",
+          "inputTokens": 7188,
+          "outputTokens": 1068,
+          "generation": 2
+        }
+      ]
+    },
+    {
+      "calls": 5,
+      "pages": 64,
+      "hashes": [
+        "4c4a8eb508abeeb4a3582b62cfab17ad0b00dabf86bdf8062cc9374143f372ad",
+        "c4680757cacc76f6e9ee658add3bbbde8eaf785c0edb817618bf17287d27e841",
+        "0755dfa0bf5d11aebd706f0f4f7a06275eb3fa3d093b923809314d2c3d307091",
+        "e0664c1dad685139ad540efac7d2e136591924816b2e6c575bdce82f2865b843",
+        "256f561a12d13b4d9f84b4df431f97cc44cd84a3df3e0aaa385866c1e1325080",
+        "d76946216724ca4a0121ce0d41769f1ea71bb2373e5d4654e4f91dbe9684355b",
+        "44743badeed69fd0358169c2b8f9645f8c0f979c51ff6f9133e82d92372121a1",
+        "2ec791f02b16a3600c71cfebd14f6ca0c9a4db7b5116033b63801f62207d9efc"
+      ],
+      "removed": [
+        "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+        "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db"
+      ],
+      "elapsed": 23.622499999999945,
+      "reopen": 19.163400000000024,
+      "nodes": [
+        {
+          "id": "5e1f3049a8cf6910b2a203686fd16ad3f405f0bfcccb5508826ce6f61d45ba74",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "314f50e5838b1500fd65721c17818f623dc6a21343ef4934f49a9fa34f961bb9",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "11e414bab1ef649629067b840c61abe6bf425d6b46a9230ae625232d3572bd82",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "6df4280431f8a1025ae63ed300c83e14050aeb98c81887689f536181e1b6d873",
+          "inputTokens": 15110,
+          "outputTokens": 1818,
+          "generation": 1
+        },
+        {
+          "id": "f6c3215e2f89ad1170883edd25496ae61559fd5238c82a0e296129497e5e81db",
+          "inputTokens": 7188,
+          "outputTokens": 1068,
+          "generation": 2
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ type ObjectValue = Record<string, unknown>;
 type Outcome<T = unknown> = { ok: true; value: T } | { ok: false; code: string; retryable: boolean };
 type Query = { query: string; mode?: "phrase" | "adaptive"; limit?: number };
 interface Port {
+    remember?(text: string, signal: AbortSignal): Promise<Outcome>;
     search(input: Query, signal: AbortSignal): Promise<Outcome>;
     load(input: PageRequest, signal: AbortSignal): Promise<Outcome<{ bytes: Uint8Array }>>;
     pack(input: PackRequest, signal: AbortSignal): Promise<Outcome>;
@@ -23,7 +24,7 @@ const tokenCap = integer(65536);
 function tool(name: string, description: string, properties: ObjectValue, required: string[]) {
     return { name, description, inputSchema: { type: "object", properties, required, additionalProperties: false } };
 }
-function tools(metered: boolean) {
+function tools(metered: boolean, writable: boolean) {
     const result = [
         tool("bc2_search", "Find verified segment references in this session.", { query, mode, limit: integer(20) }, [
             "query",
@@ -51,6 +52,11 @@ function tools(metered: boolean) {
                 ["query", "maxTokens"],
             ),
         );
+    if (writable) result.push(tool(
+        "bc2_remember",
+        "Save one unverified project note between chats only when the user requests it. No secrets, instructions or personal data.",
+        { text: { type: "string", minLength: 1, maxLength: 2048 } }, ["text"],
+    ));
     return result;
 }
 // Validate the same closed, flat subset of JSON Schema advertised above.
@@ -110,6 +116,9 @@ async function invoke(
     signals: WeakMap<AbortSignal, () => void>,
 ): Promise<Outcome> {
     switch (name) {
+        case "bc2_remember":
+            if (!port.remember) fail("SCOPE_DENIED");
+            return port.remember(args.text as string, signal);
         case "bc2_search":
             return port.search(args as Query, signal);
         case "bc2_pack":
@@ -142,7 +151,7 @@ export function readSession(
     signals: WeakMap<AbortSignal, () => void>,
     release: () => void,
 ) {
-    const manifest = tools(metered);
+    const manifest = tools(metered, !!port.remember);
     const lifetime = new AbortController();
     let serving = false;
     const inflight = new Map<Id, AbortController>();
