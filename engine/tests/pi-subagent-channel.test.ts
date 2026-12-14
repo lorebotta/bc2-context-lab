@@ -11,6 +11,7 @@
 // the real pipeline (field repro: pi child, strict allowlist, malformed call).
 
 import test from "node:test";
+import { postPluginFixture } from "./plugin-http-fixture.js";
 import assert from "node:assert/strict";
 import http from "node:http";
 import { once } from "node:events";
@@ -258,7 +259,7 @@ async function startRig(respond?: RigResponder): Promise<Rig> {
 
 async function postAnthropic(rig: Rig, convId: string, body: Record<string, unknown>, agent: string): Promise<number> {
     const url = `http://127.0.0.1:${rig.proxyPort}/bili/http://127.0.0.1:${rig.upstreamPort}/v1/messages`;
-    const res = await fetch(url, {
+    const res = await postPluginFixture(url, {
         method: "POST",
         headers: {
             "content-type": "application/json",
@@ -355,7 +356,7 @@ test("#2268+#5220: ACP-less delegate child whose compress fails gets a recovery 
             : sse(chunk({ role: "assistant", content: "CONTINUED-AFTER-RECEIPT-5220" }, "stop")));
     try {
         const url = `http://127.0.0.1:${rig.proxyPort}/bili/http://127.0.0.1:${rig.upstreamPort}/v1/chat/completions`;
-        const res = await fetch(url, {
+        const res = await postPluginFixture(url, {
             method: "POST",
             headers: {
                 "content-type": "application/json",

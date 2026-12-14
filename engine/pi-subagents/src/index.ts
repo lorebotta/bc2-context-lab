@@ -66,6 +66,8 @@ export function createSubagentsExtension(inline?: SubagentsAdapterConfig): Exten
     let standDownWarned = false;
     let unsupportedWarned = false;
     let fleetCommandRegistered = false;
+    let generation = 0;
+    let registeredFor: string | undefined;
 
     // Read-tracking for completion notifications (notifyIfRead: "skip"): when
     // the model reads a delegate's result file, mark the run as read so the
@@ -84,6 +86,12 @@ export function createSubagentsExtension(inline?: SubagentsAdapterConfig): Exten
     });
 
     pi.on("session_start", async (_event, ctx) => {
+      // Session teardown or replacement can race the async config read.
+      // Only advertise delegates registered by the current session.
+      const start = ++generation;
+      registeredFor = undefined;
+      state.policy = DEFAULT_DELEGATE_POLICY;
+      state.delegatePrompt = inline?.delegatePrompt;
       const sid = ctx.sessionManager.getSessionId();
       const cwd = ctx.cwd ?? process.cwd();
       // Embedded mode: billion-context-pi inlined this package and owns the
@@ -125,6 +133,7 @@ export function createSubagentsExtension(inline?: SubagentsAdapterConfig): Exten
       state.stoodDown = false;
       try {
         const user = await loadSubagentsUserConfig(cwd);
+        if (start !== generation || isEmbedded()) return;
         if (user.debug !== undefined) setDebugEnabled(user.debug === true);
         const adapter: SubagentsAdapterConfig = { ...inline, ...user };
         state.policy = resolveDelegate(adapter);
@@ -151,12 +160,14 @@ export function createSubagentsExtension(inline?: SubagentsAdapterConfig): Exten
           }
         }
       } catch (e) {
+        if (start !== generation || isEmbedded()) return;
         logThrow("config", e, { sid, phase: "session_start" });
       }
       if (state.policy.enabled && !state.stoodDown) {
         pi.registerTool(makeDelegateTool(pi));
         pi.registerTool(makeDelegateWaitTool(pi));
         pi.registerTool(makeDelegateCancelTool(pi));
+        registeredFor = sid;
         // Not every host implements the full ExtensionAPI surface (older pi,
         // embedded hosts) — shortcuts are a TUI nicety, never load-bearing.
         if (typeof pi.registerShortcut === "function" && state.policy.fleetShortcut !== "") {
@@ -172,12 +183,21 @@ export function createSubagentsExtension(inline?: SubagentsAdapterConfig): Exten
     });
 
     pi.on("session_shutdown", () => {
+      generation++;
+      registeredFor = undefined;
+      state.delegatePrompt = undefined;
       delegateStatusWidget.dispose();
       closeLogStream();
     });
 
-    pi.on("before_agent_start", (event) => {
-      if (isEmbedded()) return;
+    pi.on("before_agent_start", (event, ctx) => {
+      if (!registeredFor || isEmbedded()) return;
+      try {
+        if (ctx?.sessionManager?.getSessionId?.() !== registeredFor) return;
+      } catch {
+        // The host may have disposed the manager before a queued event.
+        return;
+      }
       if (!state.policy.enabled || state.stoodDown) return;
       const text = state.delegatePrompt !== undefined ? state.delegatePrompt : ACP_DELEGATE_PROMPT;
       if (text === null) return;

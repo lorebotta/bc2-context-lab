@@ -433,3 +433,69 @@ test("PI_ACP_DELEGATE_* env beats pi.subagents file values, which beat defaults 
         clearBiliConfig();
     }
 });
+
+test("delegate prompt follows successful registration in this session only", async t => {
+    const { pi, handlers, tools } = fakePi();
+    const key = Symbol.for("acp-delegate.embedded");
+    const globals = globalThis as Record<symbol, unknown>;
+    const previous = globals[key];
+    globals[key] = false;
+    wirePiSubagents(pi, "pi");
+    t.after(() => {
+        handlers.get("session_shutdown")!(undefined, undefined);
+        globals[key] = previous;
+        clearBiliConfig();
+    });
+    writeBiliConfig({ pi: { subagents: { prompt: "PROJECT_A_ONLY", forceEnable: true } } });
+    const first = sessionCtx();
+    const start = handlers.get("session_start")!;
+    const prompt = handlers.get("before_agent_start")!;
+    await start(undefined, first);
+    assert.equal(tools.length, 3);
+    const event = () => ({
+        get systemPrompt() { return ["BASE", ...Object.values(this.systemPromptOptions.sections)].join("\n\n"); },
+        systemPromptOptions: { sections: {} as Record<string, string> },
+    });
+    const good = event();
+    prompt(good, first);
+    assert.equal(good.systemPromptOptions.sections.acp_delegate, "PROJECT_A_ONLY");
+    const unrelated = sessionCtx();
+    unrelated.sessionManager.getSessionId = () => "another-session";
+    assert.equal(prompt({ systemPrompt: "BASE" }, unrelated), undefined);
+
+    const next = { ...sessionCtx(), sessionManager: { getSessionId: () => "unsupported" } };
+    await start(undefined, next);
+    const blocked = event();
+    prompt(blocked, next);
+    assert.deepEqual(blocked.systemPromptOptions.sections, {});
+    assert.equal(prompt({ systemPrompt: "BASE" }, next), undefined);
+    assert.equal(tools.length, 3);
+
+    // Forks without a session ID must present the very same manager.
+    const manager = { buildContextEntries: () => [] };
+    const anonymous = { ...sessionCtx(), sessionManager: manager };
+    await start(undefined, anonymous);
+    assert.ok(prompt({ systemPrompt: "BASE" }, anonymous));
+    assert.equal(prompt({ systemPrompt: "BASE" }, { ...anonymous, sessionManager: { ...manager } }), undefined);
+    assert.equal(prompt({ systemPrompt: "BASE" }, undefined), undefined);
+    const unreadable = { getSessionId() { throw new Error("session disposed"); } };
+    assert.equal(prompt({ systemPrompt: "BASE" }, { sessionManager: unreadable }), undefined);
+});
+
+test("shutdown while reading Pi config cannot resurrect delegate registration", async t => {
+    clearBiliConfig();
+    const { pi, handlers, tools } = fakePi();
+    const globals = globalThis as Record<symbol, unknown>;
+    const key = Symbol.for("acp-delegate.embedded");
+    const previous = globals[key];
+    globals[key] = false;
+    wirePiSubagents(pi, "pi");
+    t.after(() => { globals[key] = previous; });
+    const ctx = sessionCtx();
+    const pending = handlers.get("session_start")!(undefined, ctx);
+    handlers.get("session_shutdown")!(undefined, ctx);
+    await pending;
+    assert.deepEqual(tools, []);
+    assert.equal(handlers.get("before_agent_start")!({ systemPrompt: "BASE" }, ctx), undefined);
+    assert.equal(embeddedClaimed(), false);
+});

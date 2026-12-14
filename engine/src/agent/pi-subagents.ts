@@ -38,7 +38,7 @@ import {
     type DelegatePolicy,
     type SubagentsAdapterConfig,
 } from "billion-context-pi-subagents";
-import type { ExtensionAPI, ToolDefinition } from "./pi.js";
+import type { Ctx, ExtensionAPI, ToolDefinition } from "./pi.js";
 import { loadConfigFile, type PiSubagentsFileConfig } from "../config.js";
 import { logHostEvent } from "./host-log.js";
 
@@ -134,6 +134,14 @@ export function piSubagentsAdapter(section: PiSubagentsFileConfig | boolean): Su
 
 let warnedAcpJsonFallback = false;
 
+// Older compatible hosts can lack an ID. Bind to the manager instance
+// in that case, never to an absent value shared by unrelated sessions.
+function delegateSession(ctx: Ctx | undefined) {
+    const manager = ctx?.sessionManager;
+    try { return manager?.getSessionId?.() || manager; }
+    catch { return undefined; }
+}
+
 export function wirePiSubagents(pi: ExtensionAPI, agent: string): void {
     // omp never gets the delegate surface: it lacks buildContextEntries, the
     // exact host gap the package's UNSUPPORTED_HOST_MESSAGE describes.
@@ -149,6 +157,8 @@ export function wirePiSubagents(pi: ExtensionAPI, agent: string): void {
     const state = { policy: DEFAULT_DELEGATE_POLICY as DelegatePolicy, stoodDown: false, delegatePrompt: undefined as string | null | undefined };
     let standDownWarned = false;
     let fleetCommandRegistered = false;
+    let generation = 0;
+    let registeredFor: ReturnType<typeof delegateSession>;
 
     // Read-tracking for completion notifications (notifyIfRead: "skip"): when
     // the model reads a delegate's result file, mark the run as read so the
@@ -166,6 +176,12 @@ export function wirePiSubagents(pi: ExtensionAPI, agent: string): void {
     });
 
     pi.on("session_start", async (_event, ctx) => {
+        // A new session invalidates both the old prompt and pending I/O.
+        // An unsupported host still gets the command, but no delegate prompt.
+        const start = ++generation;
+        registeredFor = undefined;
+        state.policy = DEFAULT_DELEGATE_POLICY;
+        state.delegatePrompt = undefined;
         // /acp-fleet registers once per runtime build (not per session): every
         // rebuilt runtime gets fresh extension objects (#2875 re-wires after
         // /new/reload), and pi serves commands from the active runner only —
@@ -184,6 +200,7 @@ export function wirePiSubagents(pi: ExtensionAPI, agent: string): void {
             });
         }
         if (!hasBuildContextEntries(ctx)) return;
+        const owner = delegateSession(ctx);
         const cwd = ctx.cwd ?? process.cwd();
         resetDelegateUsage();
         setDelegateDisplayUsage("separate");
@@ -201,6 +218,7 @@ export function wirePiSubagents(pi: ExtensionAPI, agent: string): void {
                 user = piSubagentsAdapter(section);
             } else {
                 user = await loadSubagentsUserConfig(cwd);
+                if (start !== generation) return;
                 if (Object.keys(user).length > 0 && !warnedAcpJsonFallback) {
                     warnedAcpJsonFallback = true;
                     console.error("bili-plugin(pi): delegate config in acp.json is deprecated — move it to the \"pi\": {\"subagents\": {…}} section of billion-context.json (delegatePrompt renames to prompt); it will be removed in a future release");
@@ -228,6 +246,7 @@ export function wirePiSubagents(pi: ExtensionAPI, agent: string): void {
                 }
             }
         } catch (err) {
+            if (start !== generation) return;
             // Config load failure keeps the defaults — delegate stays enabled,
             // but a broken acp.json must not vanish silently (the standalone
             // package logs this via logThrow; bili's lane has no such channel).
@@ -241,6 +260,7 @@ export function wirePiSubagents(pi: ExtensionAPI, agent: string): void {
             pi.registerTool(makeDelegateTool(piCast) as unknown as ToolDefinition);
             pi.registerTool(makeDelegateWaitTool(piCast) as unknown as ToolDefinition);
             pi.registerTool(makeDelegateCancelTool(piCast) as unknown as ToolDefinition);
+            registeredFor = owner;
             if (typeof pi.registerShortcut === "function" && state.policy.fleetShortcut !== "") {
                 pi.registerShortcut(state.policy.fleetShortcut as KeyId, {
                     description: "Inspect acp_delegate runs (live list + transcript)",
@@ -254,12 +274,15 @@ export function wirePiSubagents(pi: ExtensionAPI, agent: string): void {
     });
 
     pi.on("session_shutdown", () => {
+        generation++;
+        registeredFor = undefined;
+        state.delegatePrompt = undefined;
         delegateStatusWidget.dispose();
         releaseEmbedded();
     });
 
-    pi.on("before_agent_start", (rawEvent) => {
-        if (!state.policy.enabled || state.stoodDown) return;
+    pi.on("before_agent_start", (rawEvent, ctx) => {
+        if (!registeredFor || registeredFor !== delegateSession(ctx) || !state.policy.enabled || state.stoodDown) return;
         const text = state.delegatePrompt !== undefined ? state.delegatePrompt : ACP_DELEGATE_PROMPT;
         if (typeof text !== "string") return;
         return addPromptSection(rawEvent, DELEGATE_PROMPT_SECTION, text);

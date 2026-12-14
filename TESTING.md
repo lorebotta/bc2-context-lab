@@ -13,6 +13,7 @@ These results cover specific paths. They do not measure the effect on a particul
 | Codex CLI 0.171.0 | Five memory tools discovered, note appended, searched, loaded and verified | App server and ephemeral thread. No model turn. |
 | Claude Code 2.1.329 | Five tools discovered. One client saved a random note and a second read-only client recovered the exact text. | Isolated profiles and a local simulated Messages provider. |
 | Engine retrieval | 10 requests, five pages, byte-exact recovery | Synthetic read-only index. |
+| Pi delegate integration | 277 component tests on both Node versions | Checks registration, shutdown during configuration, unsupported hosts and session-specific prompt text. A separate host test requires permission to create symlinks. |
 | Targeted proxy, storage and budget tests | 280/280 on Node 24 and 26 locally | Four wire formats, SQLite, queue ordering, handover and usage. [A 5.5 MB fixture](engine/docs/bc2/07-budget-overflow.md#adr-092--segmenti-residui-nella-compressione-locale) checks all 121 originals after reopening the database. The deployment readings are simulated. |
 | Legacy preflight | 39/39 on Node 24 and 26 locally | Emergency digests, budget limits, image reserves, calibration and batch retries. |
 | Responses replay and marker handling | 178/178 on Node 24 and 26 | Empty status echoes, tool payloads, signed content, position-sensitive inputs and refusal to commit when an actual answer lacks a required ID. |
@@ -51,6 +52,12 @@ node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baselin
 ```
 
 See [engine compatibility](engine/audit/compatibility.md), [host contracts](engine/docs/bc2/13-api-integrazioni.md) and [benchmark methodology](engine/docs/bc2/16-benchmark-test.md). Archived numbers in the engine refer to particular development revisions. Some comparisons require separate upstream checkouts, optional toolchains, authorization or external datasets.
+
+### Pi
+
+The embedded extension and the standalone Pi component only add delegation instructions after registering the tools for the current session. Closing the session invalidates pending configuration reads. The regression tests cover a different session ID, an unsupported host, shutdown during startup and a disposed session manager.
+
+The [Pi steps in the workflow](.github/workflows/checks.yml) list the component, host and CLI commands. The six native scenarios use the installed Pi CLI with a local simulated provider. They cover startup, tool calls, compression, protocol switches and the status command. Two additional scenarios require a separate third-party extension and are outside this selection.
 
 ## What to report
 

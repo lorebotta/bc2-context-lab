@@ -152,3 +152,44 @@ test("embedded marker: a bundled host stands this extension down entirely", asyn
         }
     });
 });
+
+test("standalone delegate prompt cannot leak into an unsupported host session", async t => {
+    const fork = process.env.PI_ACP_FORK_HOST;
+    delete process.env.PI_ACP_FORK_HOST;
+    t.after(() => { if (fork !== undefined) process.env.PI_ACP_FORK_HOST = fork; });
+    await withConfigs(undefined, { delegatePrompt: "PROJECT_A_ONLY", delegate: { forceEnable: true } }, async cwd => {
+        const { api, handlers } = captureApi();
+        createSubagentsExtension()(api as any);
+        const first = await boot(api, handlers, cwd);
+        assert.ok(first.systemPrompt.includes("PROJECT_A_ONLY"));
+        const unrelated = fakeCtx(cwd);
+        unrelated.sessionManager.getSessionId = () => "another-session";
+        assert.equal(await handlers.get("before_agent_start")![0]!({ systemPrompt: "BASE" }, unrelated), undefined);
+        unrelated.sessionManager.getSessionId = () => { throw new Error("session disposed"); };
+        assert.equal(await handlers.get("before_agent_start")![0]!({ systemPrompt: "BASE" }, unrelated), undefined);
+        const ctx = { ...fakeCtx(cwd), hasUI: true, sessionManager: { getSessionId: () => "unsupported" } };
+        await handlers.get("session_start")![0]!({}, ctx);
+        assert.equal(api.tools.length, 3);
+        const event = {
+            get systemPrompt() { return ["BASE", ...Object.values(this.systemPromptOptions.sections)].join("\n\n"); },
+            systemPromptOptions: { sections: {} as Record<string, string> },
+        };
+        const before = handlers.get("before_agent_start")![0]!;
+        await before(event, ctx);
+        assert.deepEqual(event.systemPromptOptions.sections, {});
+        assert.equal(await before({ systemPrompt: "BASE" }, ctx), undefined);
+    });
+});
+
+test("standalone shutdown during config load leaves delegates inactive", async () => {
+    await withConfigs(undefined, undefined, async cwd => {
+        const { api, handlers } = captureApi();
+        createSubagentsExtension()(api as any);
+        const ctx = fakeCtx(cwd);
+        const pending = handlers.get("session_start")![0]!({}, ctx);
+        await handlers.get("session_shutdown")![0]!({}, ctx);
+        await pending;
+        assert.deepEqual(api.tools, []);
+        assert.equal(await handlers.get("before_agent_start")![0]!({ systemPrompt: "BASE" }, ctx), undefined);
+    });
+});

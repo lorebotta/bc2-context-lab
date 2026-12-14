@@ -98,3 +98,42 @@ jobs:
           tests/preflight-zero-fold-calibration.test.ts
           tests/issue2678-preflight-batch-fold.test.ts
           tests/preflight-image-budget.test.ts
+      - name: Test Pi delegate component
+        working-directory: engine
+        shell: bash
+        env:
+          npm_config_offline: "true"
+        run: |
+          export NODE_OPTIONS="--import=$(node -p "require('node:url').pathToFileURL('audit/preload-local.mjs').href")"
+          npm --prefix pi-subagents run typecheck
+          npm --prefix pi-subagents test
+      - name: Check Pi host wiring and sessions
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/pi-commands.test.ts
+          tests/pi-host-stub.test.ts
+          tests/pi-inline-cancellation.test.ts
+          tests/pi-inline-fallback-request.test.ts
+          tests/pi-inline-ws.test.ts
+          tests/pi-inline.test.ts
+          tests/pi-message-threads.test.ts
+          tests/pi-msgids-8098.test.ts
+          tests/pi-msgids.test.ts
+          tests/pi-native.test.ts
+          tests/pi-subagent-channel.test.ts
+          tests/pi-subagent-registry.test.ts
+          tests/pi-subagents-wiring.test.ts
+      - name: Run the installed Pi CLI against loopback
+        if: runner.os == 'Linux'
+        working-directory: engine
+        env:
+          E2E_PI_BIN: ${{ github.workspace }}/engine/node_modules/.bin/pi
+          ACP_TEST_E2E_NATIVE: "1"
+          PI_SKIP_VERSION_CHECK: "1"
+          npm_config_offline: "true"
+        run: |
+          test -x "$E2E_PI_BIN"
+          "$E2E_PI_BIN" --version
+          mkdir -p tmp
+          node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-timeout=150000 --test-name-pattern="^preflight:|^native pi |^pi (cross-protocol|openai)|^/acp command" tests/e2e/e2e-native-pi.test.ts
