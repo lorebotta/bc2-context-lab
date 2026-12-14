@@ -1221,7 +1221,9 @@ test(
 
 test(
     "measured BPE overflow starts recovery even when the ordinary local text estimate fits",
-    { timeout: 20000 },
+    // Four serial protocol suites share the provider. Bound each independently
+    // so setup and the previous protocols cannot consume the next one's time.
+    { timeout: 90000 },
     async (t) => {
         _resetSessionsForTest();
         const limits = memoryReport().pool;
@@ -1365,7 +1367,7 @@ test(
             proxy.closeAllConnections();
         });
         for (const [wire, path] of cases)
-            await t.test(wire, async (lane) => {
+            await t.test(wire, { timeout: 20000 }, async (lane) => {
                 lane.after(() => _resetSessionsForTest(limits.maxSessions, limits.budgetBytes));
                 const endpoint = origin + path;
                 const address = "http://127.0.0.1:" + (proxy.address() as AddressInfo).port + "/bili/" + endpoint;
