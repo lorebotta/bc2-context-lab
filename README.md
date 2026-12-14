@@ -190,18 +190,18 @@ To return to normal use, close the launched client and start your usual client d
 
 **Did your agent get the decision right?**
 
-Choose an actual task with an answer you can verify. Keep the model, version, settings and prompt identical. Start a fresh conversation each time and disable other memory sources where possible.
+Run `node compare.mjs prompts` for two messages and a private answer key. The first message updates a release decision. The second asks for the current code and a detail the team never supplied.
 
-1. Run the task in the ordinary client without BC2. Record correct decisions, missing details, time and reported token usage.
-2. Repeat with project memory enabled. Check the retrieved evidence and count unsupported claims. For long chats compare the compression launcher separately.
-3. [Share the results](https://github.com/lorebotta/bc2-context-lab/issues/new/choose). Include failures and your client version. Remove private text, local paths and credentials.
+1. Use the same two messages twice, once in your usual client and once with BC2. Use isolated projects and profiles, with a fresh chat for the second message in each project. Keep the model and settings fixed.
+2. Score each run against the key. Include failures, elapsed time and costs if known. You can also use your own task with a verifiable answer.
+3. Run `node compare.mjs` to make a local comparison table. [Review the method](FEEDBACK.md) and [share your results](https://github.com/lorebotta/bc2-context-lab/issues/new/choose). The command never sends feedback or calls a model.
 
 <details>
 <summary>Verification and limits</summary>
 
 Run `npm test` at the root for isolated memory, MCP and retrieval tests. `npm run check:clients` exercises both installed CLIs in temporary profiles, including direct Codex tool calls with a synthetic note. No model prompt is submitted. The clients are native processes. For development, `npm ci --ignore-scripts` at the root provides TypeScript for `npm run typecheck`.
 
-Early testing on Windows x64 includes Node 24 and 26, Codex CLI 0.171.0, Claude Code 2.1.329 and 239 targeted engine tests. The installed clients exchanged a randomized note in both directions with the proxy running and simulated providers. Each receiving session had read-only access to the project notes. [Test details](TESTING.md) · [Compatibility](engine/audit/compatibility.md) · [Roadmap](engine/docs/bc2/17-roadmap.md). Live model quality, cost savings, large-scale performance and parity across all clients remain open.
+Early testing includes [offline checks on Windows and Ubuntu](https://github.com/lorebotta/bc2-context-lab/actions/runs/49220286797) with Node 24 and 26. On Windows, Codex CLI 0.171.0 and Claude Code 2.1.329 exchanged a randomized note in both directions with the proxy running and simulated providers. Each receiving session had read-only access to the project notes. [Test details](TESTING.md) · [Compatibility](engine/audit/compatibility.md) · [Roadmap](engine/docs/bc2/17-roadmap.md). Live model quality, cost savings, large-scale performance and parity across all clients remain open.
 
 </details>
 

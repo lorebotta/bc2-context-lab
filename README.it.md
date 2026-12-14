@@ -172,7 +172,11 @@ Il motore può leggere richieste e risposte, salvare conversazioni ed effettuare
 
 **Il tuo agente ha recuperato la decisione giusta?**
 
-Ripeti lo stesso compito con lo stesso modello, versione e impostazioni in due chat nuove. Usa prima il client abituale, poi attiva BC2. Per valutare la memoria scegli una decisione già salvata. Per la compressione usa una conversazione lunga con dettagli verificabili. Annota risposte corrette, omissioni, errori, tempi, token e costo se disponibile. [Invia un feedback](https://github.com/lorebotta/bc2-context-lab/issues/new/choose) senza dati privati.
+Con `node compare.mjs prompts --it` ottieni due messaggi e la risposta attesa da tenere privata. Il primo messaggio aggiorna una decisione. Il secondo chiede il codice di rilascio attuale e un dettaglio mai comunicato.
+
+1. Usa gli stessi due messaggi con il client abituale e con BC2, in progetti e profili separati. Mantieni fissi modello e impostazioni. Per il secondo messaggio apri ogni volta una nuova chat nello stesso progetto.
+2. Confronta le risposte con quella attesa. Conta anche i fallimenti e annota tempi e costi se disponibili. Puoi usare anche un tuo compito con una risposta verificabile.
+3. Esegui `node compare.mjs --it` per ottenere una tabella locale. [Consulta il metodo](FEEDBACK.md#italiano) e [condividi i risultati](https://github.com/lorebotta/bc2-context-lab/issues/new/choose). Il comando non invia dati e non chiama modelli.
 
 [Verifiche e limiti](TESTING.md) · [Architettura](engine/docs/bc2/04-architettura.md) · [Codice del motore](engine) · [Piano di sviluppo](engine/docs/bc2/17-roadmap.md)
 

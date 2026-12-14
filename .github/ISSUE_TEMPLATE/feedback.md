@@ -12,6 +12,8 @@ English and Italian welcome. Do not paste credentials, private prompts, note con
 
 **Task** Describe a reproducible task using anonymized inputs. Which details mattered?
 
+You can paste the summary from `node compare.mjs` instead of filling out the table. Review the numbers before sharing. Leave out the private answer key and individual runs.
+
 | Measure | Usual client | With BC2 |
 |---|---|---|
 | Correct details recovered | | |

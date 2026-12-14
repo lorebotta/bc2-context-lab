@@ -35,7 +35,7 @@ jobs:
       - name: Typecheck memory
         run: npm run typecheck
       - name: Exercise local memory and MCP
-        run: node --import ./engine/audit/preload-local.mjs --test audit/preview.test.ts audit/memory.test.ts
+        run: node --import ./engine/audit/preload-local.mjs --test audit/preview.test.ts audit/memory.test.ts audit/compare.test.ts
       - name: Build proxy, kernel and Pi integration
         run: npm run setup:engine
       - name: Typecheck engine
