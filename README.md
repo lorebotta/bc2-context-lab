@@ -1,25 +1,57 @@
-<div align="center">
-
 # Billion Context 2.0
 
-**Keep working across long conversations. Carry decisions from one agent to the next.**
+<p align="center"><a href="./README.md">English</a> | <a href="./README.it.md">Italiano</a></p>
 
-Context compression · Persistent project memory · Source retrieval · Agent integrations
+<p align="center"><strong>Memory and context compression for AI agents</strong><br>
+<em>Start in Codex. Pick up in Claude Code. Keep the reasoning behind your decisions.</em></p>
 
-**Early testing** · [Italiano](README.it.md) · [Agent guide](engine/docs/clients.md) · [Architecture](engine/docs/architecture.md) · [Feedback](https://github.com/lorebotta/bc2-context-lab/issues/new/choose)
+<p align="center"><sub>Local project memory · Source citations · Long conversations · 24 client adapters</sub></p>
 
-Maintained by [@lorebotta](https://github.com/lorebotta) · Independent fork of [billion-context](https://github.com/ranxianglei/billion-context) with [acp-kernel](https://github.com/ranxianglei/acp-kernel)
+<p align="center">
+<a href="TESTING.md"><img src="https://img.shields.io/badge/status-early%20testing-6366f1?style=flat-square" alt="Early testing"></a>
+<a href="#get-started"><img src="https://img.shields.io/badge/Node.js-24%20%7C%2026-388050?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 24 / 26"></a>
+<a href="NOTICE"><img src="https://img.shields.io/badge/BC2-Apache%202.0-2868b2?style=flat-square" alt="BC2 · Apache 2.0"></a>
+<a href="https://github.com/lorebotta"><img src="https://img.shields.io/badge/GitHub-lorebotta-181717?style=flat-square&amp;logo=github" alt="GitHub · lorebotta"></a>
+<a href="https://github.com/lorebotta/bc2-context-lab/issues/new/choose"><img src="https://img.shields.io/badge/Feedback-share%20results-0f766e?style=flat-square" alt="Feedback"></a>
+</p>
 
-</div>
+<p align="center"><code>git clone https://github.com/lorebotta/bc2-context-lab.git</code></p>
 
-Start a task in Codex, save the design decision, then ask Claude Code to recover it in a fresh conversation. For longer sessions, run your agent through the local compression engine. Search and load the supporting text when details matter.
+<p align="center">
+<a href="https://claude.com/product/claude-code" title="Claude Code"><img src="https://cdn.simpleicons.org/claude/D97757" height="26" alt="Claude Code"></a>&nbsp;
+<a href="https://github.com/openai/codex" title="Codex"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/simple-icons/openai.svg?color=white"><img src="https://api.iconify.design/simple-icons/openai.svg" height="26" alt="Codex"></picture></a>&nbsp;
+<a href="https://opencode.ai" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/opencode/FFFFFF"><img src="https://cdn.simpleicons.org/opencode/000000" height="26" alt="OpenCode"></picture></a>&nbsp;
+<a href="https://pi.dev" title="pi"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/pi/FFFFFF"><img src="https://cdn.simpleicons.org/pi/000000" height="26" alt="pi"></picture></a>&nbsp;
+<a href="https://github.com/google-gemini/gemini-cli" title="Gemini CLI"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" height="26" alt="Gemini CLI"></a>&nbsp;
+<a href="https://www.kimi.com" title="Kimi"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/kimi/FFFFFF"><img src="https://cdn.simpleicons.org/kimi/000000" height="26" alt="Kimi"></picture></a>&nbsp;
+<a href="https://github.com/QwenLM/qwen-code" title="Qwen Code"><img src="https://cdn.simpleicons.org/qwen/6950EF" height="26" alt="Qwen Code"></a>&nbsp;
+<a href="https://github.com/github/copilot-cli" title="GitHub Copilot CLI"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/githubcopilot/FFFFFF"><img src="https://cdn.simpleicons.org/githubcopilot/000000" height="26" alt="GitHub Copilot CLI"></picture></a>&nbsp;
+<a href="https://www.trae.ai" title="TRAE"><img src="https://cdn.simpleicons.org/trae/32F08C" height="26" alt="TRAE"></a>&nbsp;
+<a href="https://www.codebuddy.cn" title="CodeBuddy"><img src="https://cdn.simpleicons.org/codebuddy/6C4DFF" height="26" alt="CodeBuddy"></a>&nbsp;
+<a href="https://www.minimax.io" title="MiniMax Code (mcode)"><img src="https://cdn.simpleicons.org/minimax/E73562" height="26" alt="MiniMax Code"></a>&nbsp;
+<a href="https://www.deepseek.com" title="deepseek-harness (dsh)"><img src="https://cdn.simpleicons.org/deepseek/5786FE" height="26" alt="deepseek-harness"></a>&nbsp;
+<a href="https://zed.dev" title="Zed"><img src="https://icons.duckduckgo.com/ip3/zed.dev.ico" height="26" alt="Zed"></a>&nbsp;
+<a href="https://aider.chat" title="aider"><img src="https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/assets/icons/favicon-32x32.png" height="26" alt="aider"></a>&nbsp;
+<a href="https://github.com/aaif-goose/goose" title="goose"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/static/img/logo_dark.png"><img src="https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/static/img/logo_light.png" height="26" alt="goose"></picture></a>&nbsp;
+<a href="https://omp.sh" title="omp (oh-my-pi, Stencil Labs)"><img src="https://omp.sh/favicon.svg" height="26" alt="omp"></a>
+</p>
 
-| What you want | Where to start |
-|---|---|
-| Keep decisions across chats and agents | [Project memory](#project-memory) stores notes you choose to save in a local SQLite database. |
-| Fit a longer conversation into a model window | [Compression engine](#compression-engine) runs the agent through the local proxy or a supported native integration. |
-| Connect a different agent | [MCP configuration](#other-mcp-clients) uses local standard input and output. |
-| Build on the system | [Engine source](engine) includes the kernel, proxy, native plugins, BC2 modules, tests, audit and benchmark tools. |
+<p align="center"><a href="#get-started">Quick start</a> · <a href="#project-memory">Memory</a> · <a href="#compression-engine">Compression</a> · <a href="engine/docs/clients.md">Agents</a> · <a href="#feedback">Feedback</a></p>
+
+---
+
+## How it works
+
+Yesterday you chose SQLite for the cache with Codex. Today you open Claude Code. Can it tell you **why** you chose SQLite?
+
+![Codex saves a decision in local SQLite. Claude Code finds and reads the note in the same project.](assets/memory.en.svg)
+
+**Across chats**, ask your agent to save a decision. A new session can search the project's notes and cite the original text, even when you switch agents.
+
+**Within a long chat**, the compression engine lets the agent summarize a stretch of conversation and restore the original messages when it needs an exact detail.
+
+> [!NOTE]
+> Billion Context 2.0 is in early testing. Memory and compression have separate launchers. [Test results](TESTING.md) · [Report an issue](https://github.com/lorebotta/bc2-context-lab/issues/new/choose)
 
 ## Get started
 
@@ -32,7 +64,9 @@ cd bc2-context-lab
 
 ## Project memory
 
-This part runs directly from source. No package install is required. Launch your client with the **same absolute project directory** each time. If you omit `--project`, the current directory determines the memory.
+**1. Save a decision in Codex**
+
+Project memory runs directly from source. No package install is required. Launch your client with the **same absolute project directory** each time. If you omit `--project`, the current directory determines the memory.
 
 ```sh
 node memory.mjs codex --project "/absolute/path/to/my-project" --write
@@ -42,6 +76,8 @@ On Windows replace the path with a directory such as `"C:\Projects\MyApp"`. In t
 
 > Use bc2_remember to save this project decision as a note. We use SQLite for the offline cache because field laptops lose their connection. Return the note ID.
 
+**2. Recall it in Claude Code**
+
 Close that session. Open another agent in the same project in read-only mode.
 
 ```sh
@@ -50,7 +86,12 @@ node memory.mjs claude --project "/absolute/path/to/my-project"
 
 > Search project memory for SQLite with bc2_search. Use bc2_load to read the matching source. Why did we choose it? Cite the reference and say if evidence is missing.
 
-The order of clients is interchangeable. On Windows the direct launchers target the standard global npm installation of each CLI. For a different installation, use the configuration below. Claude Code uses a session-specific, strict MCP configuration. Codex may also load other configured tools.
+Compare the answer with the cited note. It should mention that the laptops lose their connection. You can also reverse the two clients or use the same one twice.
+
+<details>
+<summary>Client setup and available MCP tools</summary>
+
+On Windows the direct launchers target the standard global npm installation of each CLI. For a different installation, use the configuration below. Claude Code uses a session-specific, strict MCP configuration. Codex may also load other configured tools.
 
 | Tool | Purpose |
 |---|---|
@@ -59,6 +100,8 @@ The order of clients is interchangeable. On Windows the direct launchers target 
 | `bc2_load` | Retrieve source text by reference and revision, with byte offsets and SHA-256. |
 | `bc2_pack` | Select cited text under a local byte-based budget. |
 | `bc2_status` | Check note count, revision, capacity and write mode. |
+
+</details>
 
 The storage boundary is a project directory under one OS account. Write mode lets the connected agent append notes for the session. Review tool requests. The server does not capture whole chats or scan the project. Memory entries are untrusted evidence. Keep secrets and personal information out of notes and prompts. The credential screen cannot catch every sensitive string.
 
@@ -75,7 +118,7 @@ node memory.mjs forget NOTE_ID --confirm
 
 `remember` reads one line from an interactive terminal. `list` displays private note contents, IDs and timestamps. Check the ID before confirming removal. The agent has no deletion tool. Deletion clears the local note body and preserves a hash and deletion receipt. Client histories, backups and previously sent text remain separate. Moving the project can change its identity.
 
-The private directory `~/.bc2-context-lab` holds an **unencrypted** SQLite file per project. Protect the OS account and directory permissions. Do not share that directory or put it under version control. Limits are 512 active notes, 2,048 UTF-16 code units and 4,096 UTF-8 bytes per note, and 8,192 journal events. The search index is rebuilt in memory on reads. The pack counter prices bytes and does not predict the final provider bill.
+The private directory `~/.bc2-context-lab` holds an **unencrypted** SQLite file per project. Protect the OS account and directory permissions. Do not share that directory or put it under version control. Limits are 512 active notes, 2,048 UTF-16 code units and 4,096 UTF-8 bytes per note, and 8,192 journal events. The search index lives in memory. The pack counter prices bytes and does not predict the final provider bill.
 
 ## Other MCP clients
 
@@ -87,17 +130,26 @@ Copy the printed server entry into your client's local MCP configuration. Add `-
 
 ## Compression engine
 
+![A selected range becomes a summary while recent messages stay visible. The proportions are illustrative.](assets/compression.en.svg)
+
+The agent can use `compress` to summarize older messages and `decompress` to restore them on supported integrations. The model’s native window stays the same. [Proxy diagram](engine/docs/how-it-works.en.svg) · [Architecture](engine/docs/architecture.md) · [Source and tests](engine)
+
 From the repository root, install the engine's locked dependencies and compile it. The setup command runs npm ci in `engine`, replacing any existing `engine/node_modules`, then builds the kernel, Pi subagents and proxy. The entry point runs this checkout with automatic updates disabled.
 
 ```sh
 npm run setup:engine
 node bili.mjs --help
-node bili.mjs codex
-# Or choose another installed client
-node bili.mjs claude
 ```
 
-From another project, use the absolute path to `bili.mjs`. Inspect the [client documentation](engine/docs/clients.md) and [configuration](engine/docs/configuration.md) before first use. Some clients route HTTPS through a local certificate-based proxy. Others use a base URL rewrite. The proxy can see requests and responses, persist conversation data and trigger model calls for compression. Only use it with accounts, providers and networks where this is permitted.
+In your project directory, point to the launcher in this checkout and choose one installed client.
+
+```sh
+node /path/to/bc2-context-lab/bili.mjs codex
+# or
+node /path/to/bc2-context-lab/bili.mjs claude
+```
+
+Inspect the [client documentation](engine/docs/clients.md) and [configuration](engine/docs/configuration.md) before first use. Some clients route HTTPS through a local certificate-based proxy. Others use a base URL rewrite. The proxy can see requests and responses, persist conversation data and trigger model calls for compression. Only use it with accounts, providers and networks where this is permitted.
 
 | Integration | Client names accepted by the launcher |
 |---|---|
@@ -105,11 +157,13 @@ From another project, use the absolute path to `bili.mjs`. Inspect the [client d
 | Provider and agent CLIs | `gemini`, `qwen`, `kimi`, `dsh`, `hermes`, `goose`, `iflow`, `mcode`, `antigravity`, `codebuddy`, `qoder`, `trae`, `jcode` |
 | Other entry points | [OpenAI Chat and Responses, Anthropic Messages and Google wire contracts](engine/docs/wire-contracts.md) · [Plugins](engine/PLUGIN.md) · [Host APIs](engine/README.md) |
 
-These are available adapters. Client versions and features differ. **Memory and compression are separate entry points.** The memory launcher alone leaves model traffic unchanged. The compression launcher alone does not grant access to the project notes. Host-controlled features such as calibrated deployment budgets, embeddings, reasoning and routing require explicit configuration. The project does not enlarge a model's native context window.
+These are available adapters. Client versions and features differ. **Memory and compression are separate entry points.** The memory launcher alone leaves model traffic unchanged. The compression launcher alone does not grant access to the project notes. Host-controlled features such as calibrated deployment budgets, embeddings, reasoning and routing require explicit configuration.
 
 To return to normal use, close the launched client and start your usual client directly. Consult [lifecycle and storage](engine/docs/lifecycle.md) for existing proxy sessions and [project memory](#manage-your-notes) for the separate notes. Installing `billion-context` from npm selects the original upstream package.
 
-## Does it help your agent?
+## Feedback
+
+**Did your agent get the decision right?**
 
 Choose an actual task with an answer you can verify. Keep the model, version, settings and prompt identical. Start a fresh conversation each time and disable other memory sources where possible.
 
@@ -117,12 +171,15 @@ Choose an actual task with an answer you can verify. Keep the model, version, se
 2. Repeat with project memory enabled. Check the retrieved evidence and count unsupported claims. For long chats compare the compression launcher separately.
 3. [Share the results](https://github.com/lorebotta/bc2-context-lab/issues/new/choose). Include failures and your client version. Remove private text, local paths and credentials.
 
-### Verification and limits
+<details>
+<summary>Verification and limits</summary>
 
 Run `npm test` at the root for isolated memory, MCP and retrieval tests. `npm run check:clients` exercises both installed CLIs in temporary profiles, including direct Codex tool calls with a synthetic note. No model prompt is submitted. The clients are native processes. For development, `npm ci --ignore-scripts` at the root provides TypeScript for `npm run typecheck`.
 
 Early testing on Windows x64 includes Node 24 and 26, Codex CLI 0.171.0, Claude Code 2.1.329 and 239 targeted engine tests. The clients saved, searched and retrieved notes in controlled runs. Claude Code recovered the exact note in a separate read-only session using a simulated provider. [Test details](TESTING.md) · [Compatibility](engine/audit/compatibility.md) · [Roadmap](engine/docs/bc2/17-roadmap.md). Live model quality, cost savings, large-scale performance and parity across all clients remain open.
 
+</details>
+
 ## Credits and licensing
 
-BC2 development and integration by [lorebotta](https://github.com/lorebotta). This fork uses [billion-context](https://github.com/ranxianglei/billion-context) and [acp-kernel](https://github.com/ranxianglei/acp-kernel) by ranxianglei, including the Pi subagent integration. Original BC2 contributions use [Apache 2.0](LICENSE). Upstream code retains its [original terms](engine/LICENSE), including the visible attribution requirement. See [NOTICE](NOTICE) and [third-party notices](engine/THIRD_PARTY_NOTICES).
+BC2 development and integration by [@lorebotta](https://github.com/lorebotta). This fork uses [billion-context](https://github.com/ranxianglei/billion-context) and [acp-kernel](https://github.com/ranxianglei/acp-kernel) by ranxianglei, including the Pi subagent integration. Original BC2 contributions use [Apache 2.0](LICENSE). Upstream code retains its [original terms](engine/LICENSE), including the visible attribution requirement. See [NOTICE](NOTICE) and [third-party notices](engine/THIRD_PARTY_NOTICES).

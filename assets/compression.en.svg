@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="292" viewBox="0 0 1040 292" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title>Compressing a message range</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#cbd5e1"/></pattern>
+    <g id="tail"><rect width="214" height="64" rx="9" fill="#0f766e"/><text x="107" y="39" font-size="18" fill="white">Recent messages</text></g>
+    <g id="message"><rect width="87" height="64" rx="9" fill="#1e293b"/><path d="M17 21h49M17 32h53M17 43h28" fill="none" stroke="#94a3b8" stroke-linecap="round" stroke-width="4"/></g>
+  </defs>
+  <rect width="1040" height="292" rx="18" fill="#f5f7ff"/>
+  <rect width="1040" height="292" rx="18" fill="url(#dots)"/>
+  <g text-anchor="middle" font-weight="600">
+    <g transform="translate(178 37)">
+      <text x="-88" y="39" font-size="20" fill="#1e293b">Before</text>
+      <use href="#message" x="0"/>
+      <use href="#message" x="99"/>
+      <use href="#message" x="198"/>
+      <use href="#message" x="297"/>
+      <use href="#message" x="396"/>
+      <use href="#message" x="495"/>
+      <use href="#tail" x="594"/>
+    </g>
+    <path d="M178 108L178 184H396L760 108Z" fill="#c7d2fe" opacity="0.8"/>
+    <text x="304" y="151" font-size="20" fill="#3730a3" font-family="Consolas, monospace">↓ compress</text>
+    <g transform="translate(178 191)">
+      <text x="-88" y="39" font-size="20" fill="#1e293b">After</text>
+      <rect width="218" height="64" rx="9" fill="#4f46e5"/>
+      <text x="109" y="39" font-size="18" fill="white">Summary</text>
+      <use href="#tail" x="230"/>
+      <rect x="456" width="352" height="64" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="632" y="39" font-size="18" fill="#475569">Room for the next request</text>
+    </g>
+  </g>
+</svg>

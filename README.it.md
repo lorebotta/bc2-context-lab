@@ -1,10 +1,59 @@
 # Billion Context 2.0
 
-**Compressione delle conversazioni lunghe, memoria di progetto tra chat e recupero delle fonti per agenti IA.** In fase iniziale di test.
+<p align="center"><a href="./README.md">English</a> | <a href="./README.it.md">Italiano</a></p>
 
-Sviluppo BC2 a cura di [@lorebotta](https://github.com/lorebotta). Il progetto usa [billion-context](https://github.com/ranxianglei/billion-context) e [acp-kernel](https://github.com/ranxianglei/acp-kernel) di ranxianglei.
+<p align="center"><strong>Memoria e compressione del contesto per agenti IA</strong><br>
+<em>Inizia in Codex. Riprendi in Claude Code. Ritrova il perché di ogni scelta salvata.</em></p>
 
-## Da dove iniziare
+<p align="center"><sub>Memoria locale per progetto · Fonti verificabili · Conversazioni lunghe · 24 adattatori</sub></p>
+
+<p align="center">
+<a href="TESTING.md"><img src="https://img.shields.io/badge/stato-test%20iniziali-6366f1?style=flat-square" alt="Fase iniziale di test"></a>
+<a href="#installazione"><img src="https://img.shields.io/badge/Node.js-24%20%7C%2026-388050?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 24 / 26"></a>
+<a href="NOTICE"><img src="https://img.shields.io/badge/BC2-Apache%202.0-2868b2?style=flat-square" alt="BC2 · Apache 2.0"></a>
+<a href="https://github.com/lorebotta"><img src="https://img.shields.io/badge/GitHub-lorebotta-181717?style=flat-square&amp;logo=github" alt="GitHub · lorebotta"></a>
+<a href="https://github.com/lorebotta/bc2-context-lab/issues/new/choose"><img src="https://img.shields.io/badge/Feedback-scrivi-0f766e?style=flat-square" alt="Feedback"></a>
+</p>
+
+<p align="center"><code>git clone https://github.com/lorebotta/bc2-context-lab.git</code></p>
+
+<p align="center">
+<a href="https://claude.com/product/claude-code" title="Claude Code"><img src="https://cdn.simpleicons.org/claude/D97757" height="26" alt="Claude Code"></a>&nbsp;
+<a href="https://github.com/openai/codex" title="Codex"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/simple-icons/openai.svg?color=white"><img src="https://api.iconify.design/simple-icons/openai.svg" height="26" alt="Codex"></picture></a>&nbsp;
+<a href="https://opencode.ai" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/opencode/FFFFFF"><img src="https://cdn.simpleicons.org/opencode/000000" height="26" alt="OpenCode"></picture></a>&nbsp;
+<a href="https://pi.dev" title="pi"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/pi/FFFFFF"><img src="https://cdn.simpleicons.org/pi/000000" height="26" alt="pi"></picture></a>&nbsp;
+<a href="https://github.com/google-gemini/gemini-cli" title="Gemini CLI"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" height="26" alt="Gemini CLI"></a>&nbsp;
+<a href="https://www.kimi.com" title="Kimi"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/kimi/FFFFFF"><img src="https://cdn.simpleicons.org/kimi/000000" height="26" alt="Kimi"></picture></a>&nbsp;
+<a href="https://github.com/QwenLM/qwen-code" title="Qwen Code"><img src="https://cdn.simpleicons.org/qwen/6950EF" height="26" alt="Qwen Code"></a>&nbsp;
+<a href="https://github.com/github/copilot-cli" title="GitHub Copilot CLI"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/githubcopilot/FFFFFF"><img src="https://cdn.simpleicons.org/githubcopilot/000000" height="26" alt="GitHub Copilot CLI"></picture></a>&nbsp;
+<a href="https://www.trae.ai" title="TRAE"><img src="https://cdn.simpleicons.org/trae/32F08C" height="26" alt="TRAE"></a>&nbsp;
+<a href="https://www.codebuddy.cn" title="CodeBuddy"><img src="https://cdn.simpleicons.org/codebuddy/6C4DFF" height="26" alt="CodeBuddy"></a>&nbsp;
+<a href="https://www.minimax.io" title="MiniMax Code (mcode)"><img src="https://cdn.simpleicons.org/minimax/E73562" height="26" alt="MiniMax Code"></a>&nbsp;
+<a href="https://www.deepseek.com" title="deepseek-harness (dsh)"><img src="https://cdn.simpleicons.org/deepseek/5786FE" height="26" alt="deepseek-harness"></a>&nbsp;
+<a href="https://zed.dev" title="Zed"><img src="https://icons.duckduckgo.com/ip3/zed.dev.ico" height="26" alt="Zed"></a>&nbsp;
+<a href="https://aider.chat" title="aider"><img src="https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/assets/icons/favicon-32x32.png" height="26" alt="aider"></a>&nbsp;
+<a href="https://github.com/aaif-goose/goose" title="goose"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/static/img/logo_dark.png"><img src="https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/static/img/logo_light.png" height="26" alt="goose"></picture></a>&nbsp;
+<a href="https://omp.sh" title="omp (oh-my-pi, Stencil Labs)"><img src="https://omp.sh/favicon.svg" height="26" alt="omp"></a>
+</p>
+
+<p align="center"><a href="#installazione">Installazione</a> · <a href="#memoria-tra-chat">Memoria</a> · <a href="#compressione-e-agenti">Compressione</a> · <a href="engine/docs/clients.md">Agenti</a> · <a href="#feedback">Feedback</a></p>
+
+---
+
+## Come funziona
+
+Hai appena deciso con Codex di usare SQLite per la cache. Il giorno dopo apri Claude Code. Come fai a recuperare il motivo della scelta?
+
+![Codex salva una decisione in SQLite. Claude Code cerca la nota nello stesso progetto e ne legge il testo.](assets/memory.it.svg)
+
+**Tra una chat e l’altra**, chiedi all’agente di salvare la decisione. La prossima volta potrà cercarla nella memoria del progetto e mostrarti la nota originale con il suo riferimento.
+
+**Durante una conversazione lunga**, puoi avviare il motore di compressione. L’agente può riassumere una parte della cronologia e recuperare i messaggi originali quando serve un dettaglio preciso.
+
+> [!NOTE]
+> Billion Context 2.0 è in fase iniziale di test. Memoria e compressione si attivano separatamente. [Risultati delle verifiche](TESTING.md) · [Segnala un problema](https://github.com/lorebotta/bc2-context-lab/issues/new/choose)
+
+## Installazione
 
 Con Node 24.24 o 26.13, Git e il tuo client installato, apri un terminale e scarica il progetto.
 
@@ -17,13 +66,17 @@ Per la memoria puoi iniziare subito. Per la compressione serve anche la compilaz
 
 ## Memoria tra chat
 
+**1. Salva una decisione con Codex**
+
 Scegli una cartella di lavoro affidabile, per esempio `C:\Progetti\MiaApp`. Sostituiscila nei comandi. Usa la stessa cartella per le diverse chat. Se ometti `--project`, conta la directory corrente.
 
 ```powershell
 node memory.mjs codex --project "C:\Progetti\MiaApp" --write
 ```
 
-Chiedi di ricordare una decisione reale. Per esempio, «Usa bc2_remember per salvare questa decisione. La cache locale usa SQLite perché i portatili lavorano spesso offline. Restituisci l’ID della nota».
+> Usa `bc2_remember` per salvare questa decisione. La cache locale usa SQLite perché i portatili lavorano spesso offline. Restituisci l’ID della nota.
+
+**2. Recupera la nota in Claude Code**
 
 Chiudi la chat e aprine una nuova con Claude Code oppure con lo stesso client.
 
@@ -31,14 +84,28 @@ Chiudi la chat e aprine una nuova con Claude Code oppure con lo stesso client.
 node memory.mjs claude --project "C:\Progetti\MiaApp"
 ```
 
-Scrivi «Cerca SQLite con bc2_search e leggi la fonte con bc2_load. Perché abbiamo scelto quel database? Cita il riferimento. Se mancano dati, dillo». Verifica il testo recuperato. Puoi invertire i due client.
+> Cerca SQLite con `bc2_search` e leggi la fonte con `bc2_load`. Perché abbiamo scelto quel database? Cita il riferimento. Se mancano dati, dillo.
+
+Confronta la risposta con la nota citata. Dovresti ritrovare il motivo della scelta, cioè la necessità di lavorare offline. Puoi anche invertire i due client.
+
+<details>
+<summary>Configurazione dei client e strumenti MCP disponibili</summary>
 
 - Senza `--write` l'agente può usare `bc2_search`, `bc2_load`, `bc2_pack` e `bc2_status`. I testi salvati restano dati da verificare.
 - Con `--write` l'agente può anche aggiungere note tramite `bc2_remember`. Controlla le richieste di scrittura. La memoria non registra automaticamente l'intera chat.
 - Su Windows l'avvio diretto usa le CLI installate con npm nel percorso globale standard. Claude Code riceve la sola configurazione MCP di questa sessione. Codex può caricare anche altri strumenti configurati.
-- Per altri client MCP, `node memory.mjs config --project "C:\Progetti\MiaApp"` stampa la configurazione per il server locale stdio. Aggiungi `--write` per consentire il salvataggio. Copia la voce nella configurazione locale del tuo agente. Non pubblicarla con i tuoi percorsi.
 
-## Controllare ed eliminare le note
+</details>
+
+### Altri client MCP
+
+```powershell
+node memory.mjs config --project "C:\Progetti\MiaApp"
+```
+
+Il comando stampa la configurazione per il server locale stdio. Aggiungi `--write` per consentire il salvataggio. Copia la voce nella configurazione locale del tuo agente. Non pubblicarla con i tuoi percorsi.
+
+### Controllare ed eliminare le note
 
 ```powershell
 node memory.mjs remember --project "C:\Progetti\MiaApp"
@@ -53,11 +120,20 @@ I dati sono in SQLite **senza cifratura** nella cartella `.bc2-context-lab` del 
 
 ## Compressione e agenti
 
+![Un riepilogo sostituisce un intervallo di messaggi. Quelli recenti restano visibili. Le proporzioni sono illustrative.](assets/compression.it.svg)
+
+Nelle integrazioni che lo consentono, l’agente può usare `compress` per riassumere i messaggi precedenti e `decompress` per rileggerli. [Schema del proxy](engine/docs/how-it-works.en.svg) · [Architettura](engine/docs/bc2/04-architettura.md) · [Codice e test](engine)
+
 Dalla radice del repository esegui i primi due comandi, poi scegli il client. La configurazione ricrea le dipendenze in `engine/node_modules` e compila kernel, subagenti Pi e proxy.
 
 ```powershell
 npm run setup:engine
 node bili.mjs --help
+```
+
+Scegli una sola riga fra gli esempi seguenti.
+
+```powershell
 node bili.mjs codex
 node bili.mjs claude
 node bili.mjs gemini
@@ -69,10 +145,16 @@ Per lavorare in un altro progetto, apri il terminale nella sua cartella e indica
 
 Il motore può leggere richieste e risposte, salvare conversazioni ed effettuare chiamate di compressione. Alcuni client passano per un proxy HTTPS locale con certificato, altri usano un URL alternativo. Usa il proxy solo dove autorizzato. Chiudi il client avviato e riapri quello abituale per tornare all'uso ordinario. La memoria di progetto e il proxy si attivano separatamente. Le funzioni avanzate richiedono un host configurato. La finestra nativa del modello resta quella del provider.
 
-## Aiutaci a misurare il risultato
+## Feedback
+
+**Il tuo agente ha recuperato la decisione giusta?**
 
 Ripeti lo stesso compito con lo stesso modello, versione e impostazioni in due chat nuove. Usa prima il client abituale, poi attiva BC2. Per valutare la memoria scegli una decisione già salvata. Per la compressione usa una conversazione lunga con dettagli verificabili. Annota risposte corrette, omissioni, errori, tempi, token e costo se disponibile. [Invia un feedback](https://github.com/lorebotta/bc2-context-lab/issues/new/choose) senza dati privati.
 
 [Verifiche e limiti](TESTING.md) · [Architettura](engine/docs/bc2/04-architettura.md) · [Codice del motore](engine) · [Piano di sviluppo](engine/docs/bc2/17-roadmap.md)
+
+## Autori e licenze
+
+Sviluppo e integrazioni BC2 a cura di [@lorebotta](https://github.com/lorebotta). Questo fork usa [billion-context](https://github.com/ranxianglei/billion-context) e [acp-kernel](https://github.com/ranxianglei/acp-kernel) di ranxianglei, inclusa l’integrazione dei subagenti Pi.
 
 I contributi originali BC2 sono sotto [Apache 2.0](LICENSE). Il codice derivato mantiene [licenze e obblighi di attribuzione originali](engine/LICENSE). Vedi [NOTICE](NOTICE).

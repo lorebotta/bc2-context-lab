@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="286" viewBox="0 0 1040 286" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title>One decision across two chats</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#cbd5e1"/></pattern>
+    <linearGradient id="db"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+    <g id="terminal">
+      <rect y="6" width="336" height="206" rx="14" fill="#cbd5e1"/>
+      <rect width="336" height="206" rx="14" fill="#10182b"/>
+      <path d="M0 47h336" stroke="#334155"/>
+      <circle cx="21" cy="24" r="5" fill="#fa7883"/><circle cx="38" cy="24" r="5" fill="#fcd476"/><circle cx="55" cy="24" r="5" fill="#57d8ae"/>
+    </g>
+    <path id="arrow" d="M0 0h62m-8-8 8 8-8 8" stroke="#6366f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </defs>
+  <rect width="1040" height="286" rx="18" fill="#f5f7ff"/>
+  <rect width="1040" height="286" rx="18" fill="url(#dots)"/>
+  <g transform="translate(30 37)" fill="#f8fafc" font-size="19">
+    <use href="#terminal"/>
+    <text x="168" y="30" text-anchor="middle" font-weight="600" font-size="17">Codex</text>
+    <text x="21" y="84">Save this decision.</text>
+    <text x="21" y="115" fill="#cbd5e1">Use SQLite for offline caching.</text>
+    <text x="21" y="172" font-family="Consolas, monospace" fill="#5eead4">✓ bc2_remember</text>
+  </g>
+  <use href="#arrow" x="380" y="138"/>
+  <g transform="translate(520 138)" text-anchor="middle">
+    <text y="-68" font-size="18" font-weight="600" fill="#312e81">Same project</text>
+    <path d="M-46-34v68a46 15 0 0 0 92 0v-68" fill="url(#db)"/>
+    <ellipse cy="-34" rx="46" ry="15" fill="#a5b4fc" stroke="#6366f1" stroke-width="2"/>
+    <path d="M-46-12a46 15 0 0 0 92 0M-46 11a46 15 0 0 0 92 0" fill="none" stroke="#e0e7ff" stroke-width="3"/>
+    <text y="81" font-size="17" font-weight="600" fill="#4338ca">Local SQLite</text>
+  </g>
+  <use href="#arrow" x="596" y="138"/>
+  <g transform="translate(674 37)" fill="#f8fafc" font-size="19">
+    <use href="#terminal"/>
+    <text x="168" y="30" text-anchor="middle" font-weight="600" font-size="17">Claude Code</text>
+    <text x="21" y="84">Why did we choose SQLite?</text>
+    <text x="21" y="125" font-family="Consolas, monospace" fill="#fdba97">✓ bc2_search → bc2_load</text>
+    <text x="21" y="172" fill="#cbd5e1">“For offline caching.”</text>
+  </g>
+</svg>
