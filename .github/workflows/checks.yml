@@ -1,0 +1,86 @@
+name: BC2 checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bc2-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: ${{ matrix.os }} · Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [24, 26]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Install pinned development dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Typecheck memory
+        run: npm run typecheck
+      - name: Exercise local memory and MCP
+        run: node --import ./engine/audit/preload-local.mjs --test audit/preview.test.ts audit/memory.test.ts
+      - name: Build proxy, kernel and Pi integration
+        run: npm run setup:engine
+      - name: Typecheck engine
+        working-directory: engine
+        run: node node_modules/typescript/bin/tsc --noEmit --project tsconfig.json
+      - name: Check compiled MCP API
+        working-directory: engine
+        run: node --import ./audit/preload-local.mjs audit/mcp-smoke.mjs
+      - name: Check Responses identity and tool replay
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-storage-baseline.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/bc2-responses-replay.test.ts
+          tests/identity-codex-wire-ids.test.ts
+          tests/marker-lane-coverage.test.ts
+          tests/acp-status-marker-block.test.ts
+          tests/responses-proxy-id-replay.test.ts
+          tests/responses-empty-messages.test.ts
+          tests/pi-omp-fork-adopt.test.ts
+          tests/pins-wire-id-mints.test.ts
+          tests/responses-tool-images.test.ts
+          tests/egress-identity-floor.test.ts
+          tests/egress-orphan-reconcile.test.ts
+          tests/preflight-responses-wire.test.ts
+          tests/fastpath.test.ts
+          tests/fastpath-json-grammar.test.ts
+          tests/issue7884-egress-envelope-gate.test.ts
+          tests/egress-authority-pinned.test.ts
+      - name: Check proxy and storage
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/bc2-proxy.test.ts
+          tests/cache-fold-registration.test.ts
+          tests/egress-fold-atomic.test.ts
+          tests/server-issued-identity.test.ts
+          tests/bc2-fold-wal.test.ts
+          tests/session-lock-concurrency.test.ts
+          tests/egress-usage.test.ts
+          tests/egress-state.test.ts
+          tests/egress-block.test.ts
+          tests/egress-block-coord-carryforward.test.ts
+          tests/issue3918-resident-eviction-refusal.test.ts
+          tests/issue4788-resident-minimal.test.ts
+          tests/issue7857-egress7table-nonpinned-persist.test.ts
+          tests/session-gc.test.ts
+          tests/storage-json-writer-off.test.ts
+          tests/storage-json-writer-off-json-writes.test.ts
