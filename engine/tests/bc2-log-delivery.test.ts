@@ -2,11 +2,14 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 import test from "node:test";
 import {
     closeLogger, configureLogger, currentSessionContext, enterSessionContext, log, setLogCapture,
 } from "../src/logger.ts";
-import { isMaskHostsEnabled, setMaskHostsEnabled } from "../src/log-mask.ts";
+import { isMaskHostsEnabled, redactForPublish, redactSecretsInText, setMaskHostsEnabled } from "../src/log-mask.ts";
+import { logHostEvent } from "../src/agent/host-log.ts";
+import { defaultLogFile } from "../src/paths.ts";
 import { simpleSessionLabel } from "../src/attach-heartbeat.ts";
 import { rmrf } from "./tmp-rm.ts";
 
@@ -18,6 +21,86 @@ function intercept() {
     });
     return { out, restore: () => Object.defineProperty(process, "stderr", descriptor) };
 }
+
+const userInfo = "https://u:sk-" + "syntheticFixture@relay.invalid/v1?query=privateTail#fragment";
+const queryURL = "https://relay.invalid/v2?token=syntheticFixture&other=privateTail#fragment";
+const keys = [
+    ...["ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "hf_", "gsk_"].map(p => p + "syntheticFixture_0123456789-abc"),
+    ...["AKIA", "ASIA"].map(p => p + "FAKE".repeat(4)),
+];
+
+test("R04: scrub whole URLs before inserting credential placeholders into public text", () => {
+    const original = isMaskHostsEnabled();
+    try {
+        for (const enabled of [false, true]) {
+            setMaskHostsEnabled(enabled);
+            const once = redactForPublish(userInfo + " " + queryURL);
+            assert.equal(once, "https://<private-host>/v1 https://<private-host>/v2");
+            assert.equal(redactForPublish(once), once);
+        }
+    } finally { setMaskHostsEnabled(original); }
+});
+
+test("R04: recognized project credential shapes stay out of free text and session labels", () => {
+    for (const value of keys) {
+        assert.equal(redactSecretsInText("failed " + value + " request"), "failed <masked key> request");
+        assert.equal(simpleSessionLabel(value), undefined);
+        assert.equal(redactForPublish("path https://api.openai.com/v1/" + value), "path https://api.openai.com/v1/<masked key>");
+    }
+    for (const field of ["refresh_token", "client-secret", "private_key"]) {
+        const data = JSON.stringify({ [field]: "syntheticFixture" });
+        assert.equal(redactSecretsInText(data), JSON.stringify({ [field]: "<masked 16 chars>" }));
+    }
+    for (const benign of ["ghp_short", "ASIA region", "hf_hub_download", "token_count=12345678"])
+        assert.equal(redactSecretsInText(benign), benign);
+});
+
+test("R04: both log destinations remove URL credentials and query tails before writing", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "bc2-log-urls-"));
+    const file = join(dir, "proxy.log");
+    const previous = process.env.XDG_STATE_HOME;
+    const cap = intercept();
+    try {
+        process.env.XDG_STATE_HOME = dir;
+        const line = [userInfo, queryURL, ...keys, "done"].join(" ");
+        logHostEvent("warn", "[fixture]", line);
+        configureLogger(file);
+        log("warn", line);
+        await closeLogger();
+        for (const output of [cap.out.join(""), readFileSync(file, "utf8"), readFileSync(defaultLogFile(), "utf8")]) {
+            assert.match(output, /done/);
+            assert.doesNotMatch(output, /relay\.invalid|syntheticFixture|privateTail|fragment|FAKE|0123456789/);
+        }
+    } finally {
+        cap.restore();
+        if (previous === undefined) delete process.env.XDG_STATE_HOME;
+        else process.env.XDG_STATE_HOME = previous;
+        await closeLogger();
+        rmrf(dir);
+    }
+});
+
+test("R04: scanning repeated JWT header fragments advances even with an incomplete suffix", () => {
+    const prefix = "eyJ".repeat(32_000) + ".abcd.";
+    const sample = "eyJabcdefgh.abcd.signature";
+    const input = prefix + " " + sample + " " + sample;
+    const result = runInNewContext("scrub(input)", { input, scrub: redactSecretsInText }, { timeout: 2000 });
+    assert.ok(result === prefix + " <masked jwt> <masked jwt>");
+});
+
+test("R04: JWT matching agrees with the previous grammar on short synthetic inputs", () => {
+    const atoms = ["", "a", "eyJ", "eyJ________", "eYJ12345678", "1234", ".", "😀", " +", "eyJeyJeyJeyJ", "-_12"];
+    let seed = 41;
+    for (let i = 0; i < 2500; i++) {
+        let line = "";
+        for (let j = 0; j < 20; j++) {
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            line += atoms[seed % atoms.length];
+        }
+        const expected = line.replace(/eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}/g, "<masked jwt>");
+        assert.equal(redactSecretsInText(line), expected);
+    }
+});
 
 test("R04: a failed log directory emits one warning without disclosing paths or filesystem messages", async () => {
     const dir = mkdtempSync(join(tmpdir(), "bc2-log-"));

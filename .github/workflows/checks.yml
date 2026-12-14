@@ -55,6 +55,12 @@ jobs:
           tests/issue903-request-cost-log.test.ts
           tests/attach-invalid-timestamps.test.ts
           tests/web-logs-view.test.ts
+          tests/loopback-diagnostic-hosts.test.ts
+          tests/rejection-diagnostics.test.ts
+          tests/publish-json-home-paths.test.ts
+          tests/web-diagnostics-*.test.ts
+          tests/web-storage-diagnostics-redaction.test.ts
+          tests/issue5706-opencode-host-console.test.ts
       - name: Check Responses identity and tool replay
         working-directory: engine
         run: >-

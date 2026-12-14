@@ -42,7 +42,7 @@ import path from "node:path";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { constants as osConstants } from "node:os";
 import { VERSION } from "./version.js";
-import { maskIpsInText, redactSecretsInText } from "./log-mask.js";
+import { maskIpsInText, maskUrlsForDiagnostics, redactSecretsInText } from "./log-mask.js";
 import {
     LOG_FILE_MODE,
     logRetention,
@@ -436,7 +436,7 @@ export const log: Logger = (level, msg) => {
             // best-effort: a broken test/probe sink must never crash logging
         }
     }
-    const safe = maskIpsInText(redactSecretsInText(msg));
+    const safe = maskIpsInText(redactSecretsInText(maskUrlsForDiagnostics(msg)));
     const ts = logTimestamp();
     const sess = sessionCtx.getStore();
     const head = `${ts} [${level}]${sess ? ` [sess=${sess}]` : ""} [v=${VERSION}]`;

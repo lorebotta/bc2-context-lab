@@ -192,7 +192,7 @@ export function maskPathsForPublish(text: string): string {
 
 /** #4427: the single publish-boundary redaction primitive for any byte that
  *  lands in a PUBLIC artifact (the diagnostics blob / prefilled issue body) —
- *  credential-shape scrubbing, then UNCONDITIONAL non-public URL-host masking,
+ *  UNCONDITIONAL non-public URL-host masking, then credential-shape scrubbing,
  *  then home-dir path stripping. Composes the three existing nets in one fixed
  *  order so every caller applies them instead of re-deriving it; idempotent, so
  *  a second pass over already-redacted text is a no-op (the sink-level net in
@@ -200,7 +200,9 @@ export function maskPathsForPublish(text: string): string {
  *  BILI_LOG_MASK_HOSTS — the local log host-visibility preference must not
  *  weaken the publish boundary (#3811). */
 export function redactForPublish(text: string): string {
-    return maskPathsForPublish(maskUrlsForPublish(redactSecretsInText(text)));
+    // A <masked ...> placeholder inside userinfo or a query would split the
+    // URL and leave the rest of the original host and query unprocessed.
+    return maskPathsForPublish(redactSecretsInText(maskUrlsForPublish(text)));
 }
 
 /** Mask a URL for DIAGNOSTIC payloads (#3651): same public/private rule as
@@ -376,11 +378,15 @@ export function redactSecretsInText(text: string): string {
     return text
         .replace(/\b(bearer|basic)\s+([A-Za-z0-9._~+\/=-]{8,})/gi, (_m, scheme: string, tok: string) => `${scheme} <masked ${tok.length} chars>`)
         .replace(/(?<![A-Za-z0-9])(?:sk|xai)-[A-Za-z0-9_-]{8,}/g, "<masked key>")
-        // Groq (gsk_…) and Hugging Face (hf_…) keys, both on PUBLIC_HOST_SUFFIXES.
-        .replace(/(?<![A-Za-z0-9])(?:gsk|hf)_[A-Za-z0-9]{20,}/g, "<masked key>")
+        // Groq, Hugging Face, GitHub and AWS identifiers in project diagnostics.
+        .replace(/(?<![A-Za-z0-9])(?:gsk_|hf_|gh[pousr]_|github_pat_)[A-Za-z0-9_-]{20,}/g, "<masked key>")
+        .replace(/(?<![A-Za-z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])/g, "<masked key>")
         .replace(/(?<![A-Za-z0-9])AIza[A-Za-z0-9_-]{20,}/g, "<masked key>")
-        .replace(/eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}/g, "<masked jwt>")
+        // Consume a whole candidate header even when its suffix is absent.
+        // Retrying the same run from every embedded eyJ is quadratic.
+        .replace(/eyJ[A-Za-z0-9_-]{8,}(\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,})?/g,
+            (match, suffix: string | undefined) => suffix ? "<masked jwt>" : match)
         // The optional quote after the name covers JSON/dict keys ("api_key": "…"), the shape
         // upstream error bodies and config dumps use; without it only key=value / key: value matched.
-        .replace(/(\b(?:api[_-]?key|access[_-]?token|auth(?:orization)?|secret|passwd|password|token)\b["']?\s*[:=]\s*)(["']?)([A-Za-z0-9._~+\/=-]{8,})\2/gi, (_m, pre: string, q: string, val: string) => `${pre}${q}<masked ${val.length} chars>${q}`);
+        .replace(/(\b(?:(?:api|private)[_-]?key|(?:access|refresh)[_-]?token|client[_-]?secret|auth(?:orization)?|secret|passwd|password|token)\b["']?\s*[:=]\s*)(["']?)([A-Za-z0-9._~+\/=-]{8,})\2/gi, (_m, pre: string, q: string, val: string) => `${pre}${q}<masked ${val.length} chars>${q}`);
 }

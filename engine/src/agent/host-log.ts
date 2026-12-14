@@ -33,7 +33,7 @@ export function logHostEvent(level: "info" | "warn" | "error", origin: string, m
         // side events wrote real upstream hosts verbatim — the #3651 field log
         // leaked provider domains through [dsh-client] lines while every
         // proxy-side line masked them.
-        const safe = maskUrlsForDiagnostics(maskIpsInText(redactSecretsInText(msg)));
+        const safe = maskIpsInText(redactSecretsInText(maskUrlsForDiagnostics(msg)));
         appendFileSync(file, `${logTimestamp()} [${level}] [v=${VERSION}] ${origin ? `${origin} ` : ""}${safe}\n`);
     } catch {
         // best-effort: logging must never break the host
