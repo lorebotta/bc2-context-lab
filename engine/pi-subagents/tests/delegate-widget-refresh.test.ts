@@ -178,6 +178,21 @@ test("idle TUI: first async run renders immediately and clears on finish (#2737)
   }
 });
 
+// An idle host may receive both terminal sections in one batched message.
+// Count deliveries of each launched run, not calls to sendUserMessage.
+function notifiedRuns(sent: string[]): string[] {
+  return sent.flatMap(text => Array.from(text.matchAll(/\[acp_delegate (?:completed|FAILED ⚠️)\] \*\*[^\n]+?\*\* \(runId `(del_[a-z0-9_]+)`/g), m => m[1]!)).sort();
+}
+
+test("widget completion checks distinguish two runs from a duplicate or missing delivery", () => {
+  const a = "[acp_delegate completed] **researcher** (runId `del_a`, exit 0)";
+  const b = "[acp_delegate completed] **worker** (runId `del_b`, exit 0)";
+  assert.deepEqual(notifiedRuns([a, b]), ["del_a", "del_b"]);
+  assert.deepEqual(notifiedRuns([b + "\n\n" + a]), ["del_a", "del_b"]);
+  assert.deepEqual(notifiedRuns([a, a]), ["del_a", "del_a"]);
+  assert.deepEqual(notifiedRuns([a, "worker launch `del_b`"]), ["del_a"]);
+});
+
 test("queued run renders once it enters running under maxConcurrent=1 (#2737)", async () => {
   const { ui, calls } = makeMockUi();
   const sent: string[] = [];
@@ -229,7 +244,14 @@ test("queued run renders once it enters running under maxConcurrent=1 (#2737)", 
       "B rendered after entering running",
       10000,
     );
-    await waitFor(() => sent.length >= 2, "both completions", 15000);
+    const expected = [launchA, launchB].map(launch => {
+      const id = /`(del_[a-z0-9_]+)`/.exec(launch)?.[1];
+      assert.ok(id, "run ID in launch message");
+      return id;
+    }).sort();
+    assert.notEqual(expected[0], expected[1]);
+    await waitFor(() => notifiedRuns(sent).length >= 2, "both completions", 15000);
+    assert.deepEqual(notifiedRuns(sent), expected);
     await waitFor(
       () => [...calls].reverse().find((c) => c.key === WIDGET_KEY)?.lines === undefined,
       "widget cleared after all runs finished",
