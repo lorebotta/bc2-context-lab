@@ -2,9 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
+import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
 import { createInterface } from "node:readline";
 import { linkSync, mkdtempSync, mkdirSync, renameSync, rmdirSync, unlinkSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { readdirSync, symlinkSync } from "node:fs";
@@ -113,6 +115,128 @@ test("user memory survives a process restart, separates projects, rejects forged
         assert.equal((await tool("bc2_load", { ref, revision })).code, "STALE_REVISION");
     });
     await session(p, false, async tool => assert.equal((await tool("bc2_search", { query })).code, "NO_MATCH"));
+});
+
+test("first startup shares an archive created by a competing client without overwriting it", t => {
+    const p = isolatedProject();
+    const second = join(p.cwd, "second");
+    mkdirSync(second);
+    const open = fs.openSync;
+    let injected = false;
+    let competingID: string | undefined;
+    t.mock.method(fs, "openSync", (...args: Parameters<typeof open>) => {
+        if (!injected && args[1] === "wx" && String(args[0]).endsWith(".sqlite")) {
+            injected = true;
+            const other = projectMemory(second, true);
+            try { competingID = other.remember(note).id; }
+            finally { other.close(); }
+        }
+        return open(...args);
+    });
+    syncBuiltinESMExports();
+    try {
+        const reader = projectMemory(second, false);
+        try {
+            assert.ok(competingID);
+            assert.deepEqual(reader.list().map(n => [n.id, n.body]), [[competingID, note]]);
+        } finally { reader.close(); }
+    } finally {
+        t.mock.restoreAll();
+        syncBuiltinESMExports();
+        for (const entry of readdirSync(dirname(p.file))) {
+            const file = join(dirname(p.file), entry);
+            if (file !== p.file && entry.endsWith(".sqlite")) unlinkSync(file);
+        }
+        rmdirSync(second);
+        p.restore();
+    }
+});
+
+test("unexpected creation errors and an archive linked during creation fail closed", t => {
+    const p = isolatedProject();
+    const second = join(p.cwd, "second");
+    mkdirSync(second);
+    const open = fs.openSync;
+    let target: string | undefined;
+    let linked = false;
+    t.mock.method(fs, "openSync", (...args: Parameters<typeof open>) => {
+        if (args[1] === "wx" && String(args[0]).endsWith(".sqlite")) {
+            if (!linked) throw Object.assign(new Error("denied"), { code: "EACCES" });
+            target = String(args[0]);
+            linkSync(p.file, target);
+        }
+        return open(...args);
+    });
+    syncBuiltinESMExports();
+    try {
+        assert.throws(() => projectMemory(second, true), { code: "EACCES" });
+        linked = true;
+        assert.throws(() => projectMemory(second, true), /SCOPE_DENIED/);
+        assert.ok(target);
+    } finally {
+        t.mock.restoreAll();
+        syncBuiltinESMExports();
+        if (target && fs.existsSync(target)) unlinkSync(target);
+        rmdirSync(second);
+        p.restore();
+    }
+});
+
+test("a retired journal during validation keeps the connection usable, a linked one revokes it", t => {
+    const p = isolatedProject();
+    const journal = p.file + "-journal";
+    try {
+        p.writer.remember(note);
+        fs.closeSync(fs.openSync(journal, "wx", 0o600));
+        const resolve = fs.realpathSync.native;
+        let retired = false;
+        t.mock.method(fs.realpathSync, "native", (path: string) => {
+            if (path === journal && !retired) {
+                retired = true;
+                unlinkSync(journal);
+            }
+            return resolve(path);
+        });
+        assert.deepEqual(p.writer.list().map(n => n.body), [note]);
+        assert.ok(retired);
+        assert.equal(p.writer.list().length, 1);
+        // A separate file is hard-linked, leaving the database itself untouched.
+        const other = join(p.cwd, "other");
+        fs.closeSync(fs.openSync(other, "wx", 0o600));
+        try {
+            linkSync(other, journal);
+            assert.throws(() => p.writer.list(), /SCOPE_DENIED/);
+            unlinkSync(journal);
+            assert.throws(() => p.writer.list(), /SCOPE_DENIED/);
+        } finally { unlinkSync(other); }
+    } finally {
+        t.mock.restoreAll();
+        if (fs.existsSync(journal)) unlinkSync(journal);
+        p.restore();
+    }
+});
+
+test("a persistent journal permission error is bounded and revokes access", t => {
+    const p = isolatedProject();
+    const journal = p.file + "-journal";
+    try {
+        fs.closeSync(fs.openSync(journal, "wx", 0o600));
+        const resolve = fs.realpathSync.native;
+        let calls = 0;
+        t.mock.method(fs.realpathSync, "native", (path: string) => {
+            if (path !== journal) return resolve(path);
+            calls++;
+            throw Object.assign(new Error("denied"), { code: "EPERM" });
+        });
+        assert.throws(() => p.writer.list(), /SCOPE_DENIED/);
+        assert.equal(calls, process.platform === "win32" ? 3 : 1);
+        unlinkSync(journal);
+        assert.throws(() => p.writer.list(), /SCOPE_DENIED/);
+    } finally {
+        t.mock.restoreAll();
+        if (fs.existsSync(journal)) unlinkSync(journal);
+        p.restore();
+    }
 });
 
 test("parallel clients see later writes, reject outdated pages and keep instructions as data", async () => {

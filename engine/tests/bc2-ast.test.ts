@@ -23,7 +23,7 @@ const source =
     "// 🦀\r\nimport { decode } from './wire';\r\nexport function verifyJwt(value:string) {\r\n  return decode(value);\r\n}\r\n";
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 function setup(t: TestContext) {
-    const parent = realpathSync(tmpdir());
+    const parent = realpathSync.native(tmpdir());
     const dir = mkdtempSync(join(parent, "bc2-ast-"));
     t.after(() => {
         const absolute = realpathSync(dir);

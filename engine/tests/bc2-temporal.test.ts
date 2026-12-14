@@ -27,7 +27,7 @@ function denied(result: unknown, code: string) {
 }
 
 async function fixture(t: TestContext, enabled = true, archive = false) {
-    const parent = realpathSync(tmpdir());
+    const parent = realpathSync.native(tmpdir());
     const dirs: string[] = [];
     function directory() {
         const path = mkdtempSync(join(parent, "bc2-time-"));

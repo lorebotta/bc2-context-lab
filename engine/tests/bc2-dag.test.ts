@@ -15,7 +15,7 @@ function fails(out: { ok: boolean }, code: string) {
     assert.deepEqual(out, { ok: false, code, retryable: code === "STALE_REVISION" || code === "INDEX_DEGRADED" });
 }
 function fixture(t: TestContext, render = false) {
-    const dir = mkdtempSync(join(realpathSync(tmpdir()), "bc2-dag-"));
+    const dir = mkdtempSync(join(realpathSync.native(tmpdir()), "bc2-dag-"));
     const opts = { privateDirectory: dir };
     const grant = { principalId: "p", scopeId: "a", sessionId: "s", version: 1 };
     const state = {
@@ -475,8 +475,8 @@ test("M10 migration from v3 keeps embeddings, supports further vector writes and
         },
     };
     const current = openContextIndex(enhanced, opts);
-    const archive = mkdtempSync(join(realpathSync(tmpdir()), "bc2-dag-bak-"));
-    const destination = mkdtempSync(join(realpathSync(tmpdir()), "bc2-dag-restore-"));
+    const archive = mkdtempSync(join(realpathSync.native(tmpdir()), "bc2-dag-bak-"));
+    const destination = mkdtempSync(join(realpathSync.native(tmpdir()), "bc2-dag-restore-"));
     t.after(() => {
         for (const root of [archive, destination]) rmSync(root, { recursive: true, force: true, maxRetries: 3 });
     });
@@ -692,8 +692,8 @@ test("M10 a durable backup restores jobs with the original identity, selector an
     await seed();
     const first = ok(await index.compact(a));
     const second = ok(await index.scheduleCompaction(b));
-    const backupDirectory = mkdtempSync(join(realpathSync(tmpdir()), "bc2-jobs-backup-"));
-    const privateDirectory = mkdtempSync(join(realpathSync(tmpdir()), "bc2-jobs-restore-"));
+    const backupDirectory = mkdtempSync(join(realpathSync.native(tmpdir()), "bc2-jobs-backup-"));
+    const privateDirectory = mkdtempSync(join(realpathSync.native(tmpdir()), "bc2-jobs-restore-"));
     t.after(() => {
         for (const root of [backupDirectory, privateDirectory])
             rmSync(root, { recursive: true, force: true, maxRetries: 3 });

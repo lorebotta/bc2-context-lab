@@ -20,7 +20,7 @@ import { openSqliteDatabase } from "../src/storage/driver.js";
 import { openContextIndex, restoreContextIndex } from "../src/bc2/retrieval/hybrid-search.js";
 
 function privateStore(t: TestContext) {
-    const parent = realpathSync(tmpdir());
+    const parent = realpathSync.native(tmpdir());
     const dir = mkdtempSync(join(parent, "bc2-private-"));
     t.after(() => {
         const absolute = realpathSync(dir);

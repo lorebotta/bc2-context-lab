@@ -9,7 +9,8 @@ These results cover specific paths. They do not measure the effect on a particul
 | Clean clone, locked engine setup and build | Passed with Node 26.13.1 on Windows x64 | Root `npm run setup:engine` with a populated offline npm cache. Proxy, kernel, Pi subagents and declarations built. |
 | TypeScript strict | Passed in root and engine | Separate packages. Root development dependencies are optional for users of the memory server. |
 | Proxy logs | [124 passed on Ubuntu, 122 on Windows](https://github.com/lorebotta/bc2-context-lab/actions/runs/49215916973) per Node version, two Unix permission tests skipped on Windows | [Delivery checks](engine/tests/bc2-log-delivery.test.ts) cover failed opens and session tags. [The proxy test](engine/tests/web-logs-view.test.ts) checks that the startup line omits the private log path. Logs can still contain project data. Review them before sharing. |
-| Project memory, CLI and stdio | 22/22 on Node 24.24.0 and 26.13.1 | Process restart, separate directories, adaptive search, deletion, correction at capacity, rollback after an interrupted replacement, concurrent reads, cancellation, external SQLite edits, idle index reuse, rejected routes, linked storage and project replacement during a request. |
+| Project memory, CLI and stdio | 26/26 on Node 24.24.0 and 26.13.1 | Simultaneous first open, journal removal, access revocation, process restart, separate directories, adaptive search, deletion, correction at capacity, rollback after an interrupted replacement, concurrent reads, cancellation, external SQLite edits, idle index reuse, rejected routes, linked storage and project replacement during a request. |
+| Four local writers | All 128 notes recovered in each of 12 runs per Node version on Windows | Four Node processes race to open the same empty archive, append 32 synthetic notes each and read after each commit. A fresh reader checks exact text and distinct IDs. |
 | Engine search, citations and MCP | 158/158 locally per Node version | [Keyword tests](engine/tests/bc2-index.test.ts) check source bytes, access changes, phrase priority and abstention at the candidate limit. [Development comparison](engine/docs/bc2/09-retrieval.md#adr-099--parole-vicine-nelle-ricerche-adattive) includes misses and latency. Cross-language paraphrases remain a limitation. |
 | Codex → Claude Code and Claude Code → Codex | Exact note recovered in both directions on both Node versions | Installed clients, two separate processes, a read-only recipient, native MCP tools and a local proxy with simulated Responses and Messages endpoints. Codex also called `acp_status`. |
 | Codex CLI 0.171.0 | Five memory tools discovered, note appended, searched, loaded and verified | App server and ephemeral thread. No model turn. |
@@ -35,11 +36,14 @@ node --import ./engine/audit/preload-local.mjs audit/verify-claude-mcp.mjs --han
 node --import ./engine/audit/preload-local.mjs audit/verify-claude-mcp.mjs --reverse
 node --import ./engine/audit/preload-local.mjs audit/verify-claude-mcp.mjs --combined
 node --import ./engine/audit/preload-local.mjs audit/project-scale.ts
+node --import ./engine/audit/preload-local.mjs audit/project-concurrency.ts
 ```
 
 The first two checks run Codex → Claude Code and Claude Code → Codex. The third uses two Claude Code sessions. Each uses the combined launcher. The fixture scripts the model replies, checks the tool list and verifies the recovered text. The Codex harness checks each request against the expected tool and exact synthetic arguments before accepting it for that call. No global client settings change. These short conversations exercise routing and memory. They do not measure summarization accuracy or force a context overflow.
 
 Add `--correct` to either `--handoff` or `--reverse` to replace the saved note between clients. The fixture edits its own temporary archive through the local writer. The read-only client must retrieve the exact replacement at revision 3. The [memory tests](audit/memory.test.ts) also check that the old reference expires and that a failed correction leaves both the previous content and the revision intact.
+
+The [concurrency check](audit/project-concurrency.ts) runs separately from CI. It uses disposable local storage and no model. Earlier runs exposed a race opening the first file, a journal that disappeared during validation and contention under the original 250 ms SQLite busy timeout. Writers now wait up to 1,250 ms for a lock, and SQLite still serializes their commits. Sustained contention can still fail an operation. Check the current notes before retrying. An unsafe file or a persistent permission failure invalidates the connection.
 
 The combined launcher uses native MCP for both clients. It requires a provider that accepts the client's tool format, including Codex namespaces. It rejects `BILI_LAUNCHER_PLUGIN=0` and Codex direct URL mode. Use separate proxy ports if pinning `ACP_PORT` across clients.
 

@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { lstatSync, realpathSync, mkdirSync, openSync, closeSync } from "node:fs";
+import { lstatSync, realpathSync, mkdirSync, openSync, closeSync, type BigIntStats } from "node:fs";
 import { homedir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -23,18 +23,40 @@ function local(path: string) {
     return folder;
 }
 
-function protect(file: string, directory: boolean) {
-    const info = lstatSync(file, { bigint: true });
-    if (info.isSymbolicLink() || realpathSync.native(file) !== file ||
+function protectMetadata(info: BigIntStats, directory: boolean) {
+    if (info.isSymbolicLink() ||
         (directory ? !info.isDirectory() : !info.isFile() || info.nlink !== 1n || info.size > 64 * 1024 * 1024) ||
         (process.platform !== "win32" && (Number(info.uid) !== process.getuid?.() || (info.mode & 0o077n))))
         fail("SCOPE_DENIED");
+}
+
+function protect(file: string, directory: boolean) {
+    const info = lstatSync(file, { bigint: true });
+    protectMetadata(info, directory);
+    if (realpathSync.native(file) !== file) fail("SCOPE_DENIED");
     return info;
 }
 
 function protectSidecars(file: string) {
     for (const suffix of ["-journal", "-wal", "-shm"]) {
-        if (lstatSync(file + suffix, { throwIfNoEntry: false })) protect(file + suffix, false);
+        const path = file + suffix;
+        // SQLite can retire the journal between stat and realpath. On
+        // Windows, a pending deletion can also yield EPERM or a retired
+        // handle name. Require a fresh absence or a fully verified file.
+        for (let attempt = 0; ; attempt++) {
+            try {
+                const info = lstatSync(path, { bigint: true, throwIfNoEntry: false });
+                if (!info) break;
+                protectMetadata(info, false);
+                if (realpathSync.native(path) === path) break;
+                if (process.platform !== "win32" || attempt >= 2 ||
+                    lstatSync(path, { throwIfNoEntry: false })) fail("SCOPE_DENIED");
+            } catch (error) {
+                const code = (error as NodeJS.ErrnoException).code;
+                if (attempt >= 2 || !(code === "ENOENT" || (process.platform === "win32" && code === "EPERM")))
+                    throw error;
+            }
+        }
     }
 }
 
@@ -49,7 +71,16 @@ function openArchive(folder: string) {
     mkdirSync(root, { mode: 0o700, recursive: true });
     const directory = protect(root, true);
     const file = join(root, scope + ".sqlite");
-    if (!lstatSync(file, { throwIfNoEntry: false })) closeSync(openSync(file, "wx", 0o600));
+    if (!lstatSync(file, { throwIfNoEntry: false })) {
+        let fd: number | undefined;
+        try { fd = openSync(file, "wx", 0o600); }
+        catch (error) {
+            // Another client can win first creation. Validate its file through
+            // exactly the same path as an existing archive before SQLite opens.
+            if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+        }
+        if (fd !== undefined) closeSync(fd);
+    }
     const archive = protect(file, false);
     protectSidecars(file);
     // A long-running MCP server can outlive its checkout. Revalidate both
@@ -66,7 +97,7 @@ function openArchive(folder: string) {
     }
     const db = new DatabaseSync(file, { allowExtension: false });
     try {
-        db.exec(`PRAGMA trusted_schema=OFF; PRAGMA busy_timeout=250; PRAGMA secure_delete=ON;
+        db.exec(`PRAGMA trusted_schema=OFF; PRAGMA busy_timeout=1250; PRAGMA secure_delete=ON;
             PRAGMA synchronous=FULL; PRAGMA temp_store=MEMORY;
             CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY, id TEXT NOT NULL, stamp INTEGER NOT NULL,
                 digest TEXT NOT NULL, entry TEXT NOT NULL, removed INTEGER NOT NULL, body TEXT) STRICT;`);

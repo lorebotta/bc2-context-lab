@@ -115,6 +115,9 @@ jobs:
           tests/bc2-pack.test.ts
           tests/bc2-mcp.test.ts
           tests/bc2-query-plan.test.ts
+            tests/bc2-ast.test.ts
+            tests/bc2-dag.test.ts
+            tests/bc2-temporal.test.ts
       - name: Check legacy preflight and emergency folding
         working-directory: engine
         run: >-
