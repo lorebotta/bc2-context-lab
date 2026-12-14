@@ -89,6 +89,20 @@ Ask Codex to remember the SQLite decision [below](#project-memory). In a fresh C
 
 This mode runs both MCP servers and routes model requests through the engine. Review the [proxy and storage settings](engine/docs/configuration.md) before starting. The proxy can store conversations and make billable requests. Use it only where permitted. On Windows the wrapper looks for the native executable in the standard global npm installation. For other locations set `BILI_CLIENT_BIN` to the absolute path of the selected client’s `.exe` for that launch.
 
+### Analyze saved notes with your agent
+
+Add `--analyze-notes` to make **bc2_analyze** available in Codex, Claude Code or the generated MCP config. It works independently of `--compress` and `--write`. After building the engine, you can combine all three in one launch.
+
+```sh
+node memory.mjs codex --project "/absolute/path/to/my-project" --compress --analyze-notes --write
+```
+
+Replace `codex` with `claude` for Claude Code. Omit `--write` for read-only access. After saving a few test notes, try this prompt.
+
+> Check bc2_status for analyzeNotes. Use bc2_analyze with operation count, format list and two lines starting with “- ”, one for SQLite and one for cache. How many distinct notes mention both? Use find with the same revision and verify one match with bc2_load. Report any gaps.
+
+Find returns up to 20 matches across three case-sensitive literals. Count checks up to 64 active notes and refuses partial totals. It counts notes, so repeating a word in one note counts once. [Examples and limits](MODULES.md#analyze-notes)
+
 ## Project memory
 
 **1. Save a decision in Codex**

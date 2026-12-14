@@ -23,6 +23,7 @@ const dead = "http://127.0.0.1:1",
   name = (t) => "mcp__bc2_memory__bc2_" + t;
 let note = "Tramontana " + randomUUID();
 const correct = process.argv.includes("--correct");
+const analyzeNotes = process.argv.includes("--analyze-notes");
 const readRevision = correct ? 3 : 1;
 const handoff = process.argv.includes("--handoff");
 const reverse = process.argv.includes("--reverse");
@@ -57,13 +58,13 @@ const server = createServer(async (req, res) => {
       .filter((b) => b.type === "tool_result");
     assert.deepEqual(
       tools.sort(),
-      ["search", "load", "pack", "status", ...(write ? ["remember"] : [])].map(name).sort(),
+      ["search", "load", "pack", "status", ...(write ? ["remember"] : []), ...(analyzeNotes ? ["analyze"] : [])].map(name).sort(),
     );
     const item = results.at(-1);
     let tool, args;
     if (!item) {
-      tool = write ? "remember" : "search";
-      args = write ? { text: note } : { query: "Tramontana" };
+      tool = write ? "remember" : analyzeNotes ? "analyze" : "search";
+      args = write ? { text: note } : { query: "Tramontana", ...(analyzeNotes ? { operation: "find" } : {}) };
     } else {
       assert.ok(!item.is_error);
       const body = typeof item.content === "string" ? item.content : item.content[0].text;
@@ -79,8 +80,10 @@ const server = createServer(async (req, res) => {
           !!result.value.id;
       else if (results.length === 1) {
         tool = "load";
-        assert.equal(result.value.length, 1);
-        const [{ ref, revision }] = result.value;
+        const hits = analyzeNotes ? result.value.steps[0].matches : result.value;
+        assert.equal(hits.length, 1);
+        const ref = hits[0].ref;
+        const revision = analyzeNotes ? result.value.revision : hits[0].revision;
         assert.equal(revision, readRevision);
         args = { ref, revision };
       } else verified = result.value.authority === "data" && result.value.text === note;
@@ -204,7 +207,7 @@ try {
     if (!write && correct) correctFixture();
     if (combined) env.ACP_PORT = await freshPort();
     if ((write && handoff) || (!write && reverse)) {
-      await codexNote({ cwd, home, env, note, write, readRevision });
+      await codexNote({ cwd, home, env, note, write, readRevision, analyzeNotes });
       if (write) saved = true;
       else verified = true;
       continue;
@@ -216,13 +219,14 @@ try {
             fileURLToPath(new URL("../memory.mjs", import.meta.url)),
             "claude",
             "--compress",
+            ...(analyzeNotes ? ["--analyze-notes"] : []),
             "--project",
             cwd,
             ...(write ? ["--write"] : []),
             "--",
           ],
         ]
-      : clientCommand("claude", { cwd, write });
+      : clientCommand("claude", { cwd, write, analyzeNotes });
     const child = spawn(
       bin,
       [
@@ -235,7 +239,7 @@ try {
         "--tools",
         "",
         "--allowedTools",
-        ["search", "load", ...(write ? ["remember"] : [])].map(name).join(","),
+        ["search", "load", ...(write ? ["remember"] : []), ...(analyzeNotes ? ["analyze"] : [])].map(name).join(","),
         "--",
         "Local test.",
       ],
@@ -250,7 +254,7 @@ try {
     assert.ok(!error && saved && (write || verified));
   }
   assert.ok(saved && verified && !error);
-  console.log("Exact cross-session note verified.", { combined, handoff, reverse, readRevision });
+  console.log("Exact cross-session note verified.", { combined, handoff, reverse, readRevision, analyzeNotes });
 } finally {
   server.closeAllConnections();
   server.close();

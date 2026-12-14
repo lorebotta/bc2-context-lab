@@ -7,8 +7,8 @@ import { projectMemory } from "./src/project-memory.ts";
 import { clientCommand, nativeCodex } from "./prova-bc2.mjs";
 
 function usage() {
-    console.error("node memory.mjs codex|claude|config|--stdio [--project ABSOLUTE_DIRECTORY] [--write]");
-    console.error("node memory.mjs codex|claude --compress [--project ABSOLUTE_DIRECTORY] [--write] [-- CLIENT_ARGS...]");
+    console.error("node memory.mjs codex|claude|config|--stdio [--project ABSOLUTE_DIRECTORY] [--write] [--analyze-notes]");
+    console.error("node memory.mjs codex|claude --compress [--project ABSOLUTE_DIRECTORY] [--write] [--analyze-notes] [-- CLIENT_ARGS...]");
     console.error("node memory.mjs list|status|remember [--project ABSOLUTE_DIRECTORY]");
     console.error("node memory.mjs forget|replace ID --confirm [--project ABSOLUTE_DIRECTORY]");
     process.exitCode = 2;
@@ -66,6 +66,12 @@ async function main([command, ...args]) {
         cwd = realpathSync.native(path);
         args.splice(position, 2);
     }
+    const analysis = args.indexOf("--analyze-notes");
+    if (analysis >= 0) {
+        if (!["codex", "claude", "config", "--stdio"].includes(command)) return usage();
+        args.splice(analysis, 1);
+    }
+    const analyzeNotes = analysis >= 0;
     const write = args.length === 1 && args[0] === "--write";
     const confirmed = (command === "forget" || command === "replace") && args.length === 2 &&
         /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(args[0]) && args[1] === "--confirm";
@@ -73,15 +79,16 @@ async function main([command, ...args]) {
         write && ["list", "status", "remember"].includes(command))) return usage();
     if (command === "config") {
         const server = { command: process.execPath, args: [fileURLToPath(import.meta.url), "--stdio", "--project", cwd,
-            ...(write ? ["--write"] : [])] };
+            ...(write ? ["--write"] : []), ...(analyzeNotes ? ["--analyze-notes"] : [])] };
         console.log(JSON.stringify({ mcpServers: { bc2_memory: server } }, null, 2));
         return;
     }
     if (command === "codex" || command === "claude") {
-        const [bin, flags] = clientCommand(command, { cwd, write });
+        const [bin, flags] = clientCommand(command, { cwd, write, analyzeNotes });
         if (compress < 0 && process.platform === "win32" && (!process.env.APPDATA || !existsSync(command === "codex" ? flags[0] : bin)))
             throw new Error();
         console.error("Billion Context 2.0 · " + (write ? "Project memory: read and append" : "Project memory: read only"));
+        if (analyzeNotes) console.error("bc2_analyze enabled for local literal searches and note counts.");
         console.error("Your client may send retrieved text to its provider. Normal account charges apply.");
         if (compress >= 0) return combinedClient(command, bin, flags, extra, cwd);
         const result = spawnSync(bin, flags, { cwd, stdio: "inherit", shell: false });
@@ -95,7 +102,7 @@ async function main([command, ...args]) {
         process.exitCode = 1;
         return;
     }
-    const store = projectMemory(cwd, write || confirmed || command === "remember");
+    const store = projectMemory(cwd, write || confirmed || command === "remember", analyzeNotes);
     try {
         if (command === "--stdio") await store.connect().serve(process.stdin, process.stdout);
         else if (prompt) {

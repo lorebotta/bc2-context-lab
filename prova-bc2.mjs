@@ -21,7 +21,8 @@ export function nativeCodex() {
 
 export function clientCommand(name, project) {
     const server = { command: process.execPath, args: project ? [fileURLToPath(new URL("./memory.mjs", import.meta.url)), "--stdio",
-        "--project", project.cwd, ...(project.write ? ["--write"] : [])] : [script, "--stdio"] };
+        "--project", project.cwd, ...(project.write ? ["--write"] : []),
+        ...(project.analyzeNotes ? ["--analyze-notes"] : [])] : [script, "--stdio"] };
     const key = project ? "bc2_memory" : "bc2_demo";
     const win = process.platform === "win32";
     const modules = join(process.env.APPDATA ?? "", "npm", "node_modules");

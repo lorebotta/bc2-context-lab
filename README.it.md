@@ -91,6 +91,20 @@ Chiedi a Codex di ricordare la scelta di SQLite [come nell’esempio qui sotto](
 
 Questa modalità avvia entrambi i server MCP e fa passare le richieste al modello attraverso il motore. Prima di iniziare controlla [le impostazioni del proxy](engine/docs/configuration.md). Può salvare conversazioni ed effettuare chiamate a pagamento. Usalo solo dove autorizzato. Su Windows il comando cerca gli eseguibili nativi nell’installazione globale standard di npm. Per altri percorsi imposta `BILI_CLIENT_BIN` sul percorso assoluto dell’eseguibile `.exe` del client scelto per quell’avvio.
 
+### Analizza le note con il tuo agente
+
+Con `--analyze-notes` puoi usare **bc2_analyze** in Codex, Claude Code o nella configurazione MCP generata. L’opzione funziona anche senza compressione o permessi di scrittura. Dopo la compilazione puoi combinare le tre funzioni con un solo comando.
+
+```powershell
+node memory.mjs codex --project "C:\Progetti\MiaApp" --compress --analyze-notes --write
+```
+
+Per Claude Code sostituisci `codex` con `claude`. Per la sola lettura togli `--write`. Dopo aver salvato qualche nota di prova, chiedi all’agente di fare questo controllo.
+
+> Controlla analyzeNotes con bc2_status. Usa bc2_analyze con operazione count, formato list e due righe che iniziano con “- ”, una per SQLite e una per cache. Quante note distinte citano entrambe le parole? Usa find alla stessa revisione e verifica una corrispondenza con bc2_load. Segnala eventuali risultati mancanti.
+
+La ricerca distingue maiuscole e minuscole e restituisce fino a 20 corrispondenze per un massimo di tre stringhe. Il conteggio esamina fino a 64 note attive e rifiuta i totali parziali. Una parola ripetuta nella stessa nota conta una sola volta. [Esempi e limiti](MODULES.md#analyze-notes)
+
 ## Memoria tra chat
 
 **1. Salva una decisione con Codex**

@@ -19,6 +19,7 @@ const script = fileURLToPath(new URL("../memory.mjs", import.meta.url));
 test("combined launcher rejects incompatible routes, misplaced writes and non-client commands", () => {
     for (const args of [
         ["--stdio", "--compress"], ["config", "--compress"], ["remember", "--compress"],
+        ["--stdio", "--analyze-notes", "--analyze-notes"], ["remember", "--analyze-notes"],
         ["codex", "--compress", "--compress"], ["claude", "--write", "--write", "--compress"],
         ["config", "--", "--write"], ["claude", "--compress"], ["codex", "--compress"],
     ]) {
@@ -42,8 +43,8 @@ const project = () => {
     return { home, cwd, other, env: { ...process.env, HOME: home, USERPROFILE: home } };
 };
 type Tool = (name: string, args?: Record<string, unknown>) => Promise<ReturnType<typeof JSON.parse>>;
-async function session(options: ReturnType<typeof project>, write: boolean, work: (rpc: Tool) => Promise<void>) {
-    const child = spawn(process.execPath, [script, "--stdio", ...(write ? ["--write"] : [])],
+async function session(options: ReturnType<typeof project>, write: boolean, work: (rpc: Tool) => Promise<void>, analyze = false) {
+    const child = spawn(process.execPath, [script, "--stdio", ...(write ? ["--write"] : []), ...(analyze ? ["--analyze-notes"] : [])],
         { cwd: options.cwd, env: options.env, windowsHide: true, timeout: 15000, stdio: "pipe" });
     const closed = once(child, "close");
     let errors = "";
@@ -66,6 +67,7 @@ async function session(options: ReturnType<typeof project>, write: boolean, work
         const tools = manifest.map((t: {name: string}) => t.name);
         assert.match(manifest.find((t: {name: string}) => t.name === "bc2_search").description, /project notes.*across chats/i);
         assert.equal(tools.includes("bc2_remember"), write);
+        assert.equal(tools.includes("bc2_analyze"), analyze);
         assert.equal(tools.includes("bc2_forget"), false);
         assert.equal(tools.includes("bc2_replace"), false);
         await work(async (name: string, args = {}) => {
@@ -80,6 +82,96 @@ async function session(options: ReturnType<typeof project>, write: boolean, work
 }
 const note = "Meridiana usa SQLite e la finestra di rilascio è giovedì alle 16.";
 const query = "Meridiana";
+test("the MCP config propagates note analysis separately from write access", () => {
+    const p = project();
+    for (const write of [true, false]) {
+        const run = spawnSync(process.execPath, [script, "config", "--analyze-notes", ...(write ? ["--write"] : [])],
+            { cwd: p.cwd, env: p.env, encoding: "utf8", windowsHide: true });
+        assert.equal(run.status, 0);
+        const args = JSON.parse(run.stdout).mcpServers.bc2_memory.args;
+        assert.equal(args.includes("--analyze-notes"), true);
+        assert.equal(args.includes("--write"), write);
+    }
+});
+
+test("note analysis is opt-in, scoped, read-only and counts distinct current notes", async () => {
+    const p = project();
+    const args = { operation: "count", format: "list", query: "- SQLite\n- caffè" };
+    await session(p, true, async tool => {
+        assert.equal((await tool("bc2_analyze", args)).code, -32602);
+        for (const text of ["SQLite SQLite", "SQLite e caffè", "Solo caffè"]) {
+            assert.equal((await tool("bc2_remember", { text })).ok, true);
+        }
+    });
+    await session(p, false, async tool => {
+        assert.equal((await tool("bc2_status")).value.analyzeNotes, true);
+        assert.equal((await tool("bc2_remember", { text: note })).code, -32602);
+        assert.equal((await tool("bc2_analyze", { ...args, scope: "other" })).code, -32602);
+        assert.equal((await tool("bc2_analyze", { operation: "find", query: "api_key=PRIVATE_TEST_NEVER_STORE" })).code, "SCOPE_DENIED");
+        assert.equal((await tool("bc2_analyze", { ...args, revision: 1 })).code, "STALE_REVISION");
+        assert.equal((await tool("bc2_analyze", { ...args, query: "- a\n- b\n- c\n- d" })).code, "BUDGET_EXCEEDED");
+        const counts = await tool("bc2_analyze", args);
+        assert.equal(counts.value.status, "exact");
+        assert.deepEqual(counts.value.counts, { perStep: [2, 2], any: 3, all: 1 });
+        assert.equal(counts.value.revision, 3);
+        assert.doesNotMatch(JSON.stringify(counts), /SQLite|caffè/);
+        const found = await tool("bc2_analyze", { ...args, operation: "find" });
+        assert.equal(found.value.steps.length, 2);
+        for (const match of found.value.steps[1].matches) {
+            const page = await tool("bc2_load", { ref: match.ref, revision: found.value.revision });
+            assert.match(page.value.text, /caffè/);
+            assert.equal(Buffer.from(page.value.text).subarray(match.startByte, match.endByte).toString(), "caffè");
+        }
+        assert.equal(found.value.steps[1].matches.length, 2);
+    }, true);
+    await session({ ...p, cwd: p.other }, false, async tool => {
+        assert.equal((await tool("bc2_analyze", args)).value.counts.any, 0);
+    }, true);
+});
+
+test("an interrupted or stale analysis cannot deliver sources or totals", async t => {
+    const p = isolatedProject();
+    const reader = projectMemory(p.cwd, false, true);
+    const client = await connect(reader);
+    t.after(() => { client.close(); reader.close(); p.restore(); });
+    const saved = p.writer.remember("Glacier confidential decision");
+    const find = { operation: "find", query: "Glacier" };
+    const interrupted = client.rawCall("bc2_analyze", find);
+    await client.cancel();
+    assert.equal(await interrupted, undefined);
+    const pending = [find, { ...find, operation: "count" }].map(args => client.call("bc2_analyze", args));
+    p.writer.forget(saved.id);
+    for (const answer of await Promise.all(pending)) {
+        assert.equal(answer.code, "STALE_REVISION");
+        assert.equal(answer.value, undefined);
+    }
+});
+
+test("analysis uses the project revision after replacement and refuses partial totals", async t => {
+    const p = isolatedProject();
+    const first = p.writer.remember("Glacier 0");
+    p.writer.replace(first.id, "Glacier corrected");
+    const reader = projectMemory(p.cwd, false, true);
+    const client = await connect(reader);
+    t.after(() => { client.close(); reader.close(); p.restore(); });
+    const args = { operation: "count", query: "Glacier" };
+    const result = await client.call("bc2_analyze", args);
+    assert.equal(result.value.revision, 3);
+    assert.equal(result.value.counts.any, 1);
+    const found = await client.call("bc2_analyze", { operation: "find", query: "Glacier" });
+    const ref = found.value.steps[0].matches[0].ref;
+    assert.equal(found.value.revision, 3);
+    assert.equal((await client.call("bc2_load", { ref, revision: 3 })).value.text, "Glacier corrected");
+    for (let i = 1; i < 64; i++) p.writer.remember("Glacier " + i);
+    assert.equal((await client.call("bc2_load", { ref, revision: 3 })).code, "STALE_REVISION");
+    assert.equal((await client.call("bc2_analyze", args)).value.counts.any, 64);
+    p.writer.remember("Glacier 64");
+    assert.equal((await client.call("bc2_analyze", args)).code, "BUDGET_EXCEEDED");
+    const truncated = await client.call("bc2_analyze", { operation: "find", query: "Glacier" });
+    assert.equal(truncated.value.incomplete, true);
+    assert.equal(truncated.value.steps[0].matches.length, 20);
+});
+
 test("user memory survives a process restart, separates projects, rejects forged scope and supports explicit forgetting", async () => {
     const p = project();
     let id = "";

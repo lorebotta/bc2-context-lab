@@ -6,8 +6,8 @@ import { DatabaseSync } from "node:sqlite";
 import { openContextIndex } from "./bc2/retrieval/hybrid-search.ts";
 import { safeForContext } from "./bc2/security/memory-policy.ts";
 import { fail, failure } from "./bc2/security/scope-isolation.ts";
-import { readSession } from "./bc2/integration/mcp-session.ts";
-import type { PageRequest } from "./bc2/retrieval/source-page.ts";
+import { readSession, type Analysis } from "./bc2/integration/mcp-session.ts";
+import { decodeBookmark, type PageRequest } from "./bc2/retrieval/source-page.ts";
 import type { PackRequest } from "./bc2/retrieval/evidence-pack.ts";
 
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
@@ -117,7 +117,7 @@ function screened(text: string) {
 
 // Original notes and deletion receipts live outside the disposable search index.
 // The chain detects damage, not a local administrator rewriting the database.
-export function projectMemory(folder: string, writable: boolean) {
+export function projectMemory(folder: string, writable: boolean, analyzeNotes = false) {
     const { db, scope, verify } = openArchive(folder);
     let closed = false;
     let revoked = false;
@@ -227,6 +227,7 @@ export function projectMemory(folder: string, writable: boolean) {
 
     const signals = new WeakMap<AbortSignal, () => void>();
     const allowed = new Set(["open", "ingest", "load", "index", "pack", "search", "status"]);
+    if (analyzeNotes) for (const action of ["plan", "aggregate", "bookmark"]) allowed.add(action);
     // At most one idle index, never shared by concurrent calls. Keep the
     // request's cancellation signal and deadline out of the reusable host.
     type Index = ReturnType<typeof openContextIndex>;
@@ -242,6 +243,7 @@ export function projectMemory(folder: string, writable: boolean) {
             authorize: action => allowed.has(action)
                 ? { principalId: "os-owner", scopeId: scope, sessionId: "memory", version: 1 } : null,
             localElisions: true, localTypos: true, localProximity: true,
+            localQueryPlanning: analyzeNotes, localAggregation: analyzeNotes,
             localTokenizer: { revision: "bytes-v1", count: text => ({ revision: "bytes-v1", upper: Buffer.byteLength(text) }) },
             async readSource(s, originRef, active) {
                 if (active.aborted) fail("CANCELLED");
@@ -251,7 +253,7 @@ export function projectMemory(folder: string, writable: boolean) {
             },
         });
     }
-    async function read(kind: "search" | "load" | "pack", args: PageRequest | PackRequest | { query: string }, signal: AbortSignal) {
+    async function read(kind: "search" | "load" | "pack" | "analyze", args: PageRequest | PackRequest | Analysis | { query: string }, signal: AbortSignal) {
         const start = performance.now();
         try {
             assertOpen();
@@ -268,6 +270,10 @@ export function projectMemory(folder: string, writable: boolean) {
             };
             signals.set(signal, guard);
             if ("revision" in args && args.revision !== undefined && args.revision !== rev) fail("STALE_REVISION");
+            if (kind === "analyze") {
+                if (!analyzeNotes || !("operation" in args)) fail("SCOPE_DENIED");
+                if (args.operation === "count" && notes.size > 64) fail("BUDGET_EXCEEDED");
+            }
             guard();
             if (idle && idle.rev !== rev) discard();
             const cached = idle;
@@ -290,6 +296,32 @@ export function projectMemory(folder: string, writable: boolean) {
                     }
                 }
                 guard();
+                if (kind === "analyze" && "operation" in args) {
+                    // The ephemeral index has one revision per active note.
+                    // Only the durable journal revision may cross the MCP boundary.
+                    const input = { query: args.query, format: args.format, revision: notes.size, maxTokens: 65536 };
+                    const count = args.operation === "count";
+                    const result = count
+                        ? await dbIndex.aggregate({ ...input, maxEvents: 64, maxReadBytes: 2 * 64 * MAX_BYTES }, signal)
+                        : await dbIndex.planSearch(input, signal);
+                    guard();
+                    if (!result.ok) return result;
+                    const data = JSON.parse(result.value.json);
+                    if (count) {
+                        if (result.incomplete || data.status !== "exact" || data.covered !== notes.size) fail("BUDGET_EXCEEDED");
+                        reusable = true;
+                        return ok({ authority: "data", revision: rev, status: "exact", covered: data.covered,
+                            lines: data.lines, counts: data.counts });
+                    }
+                    // A bookmark is scoped to the temporary index. Expose the
+                    // underlying chunk reference for the existing bc2_load tool.
+                    const steps = data.steps.map((step: { lines: number[]; status: string; matches: { ref: string; sha256: string }[] }) => ({
+                        lines: step.lines, status: step.status,
+                        matches: step.matches.map(match => ({ ...decodeBookmark(match.ref), sha256: match.sha256 })),
+                    }));
+                    reusable = true;
+                    return ok({ authority: "data", revision: rev, incomplete: !!result.incomplete, steps });
+                }
                 if (kind === "load") {
                     const page = await dbIndex.load({ ...args as PageRequest, revision: notes.size || undefined }, signal);
                     guard();
@@ -324,8 +356,9 @@ export function projectMemory(folder: string, writable: boolean) {
     const port = {
         status() {
             const { rev, notes } = snapshot();
-            return ok({ revision: rev, notes: notes.size, writable, capacity: MAX_NOTES });
+            return ok({ revision: rev, notes: notes.size, writable, capacity: MAX_NOTES, analyzeNotes });
         },
+        analyze: analyzeNotes ? (args: Analysis, signal: AbortSignal) => read("analyze", args, signal) : undefined,
         search: (args: { query: string }, signal: AbortSignal) => read("search", args, signal),
         pack: (args: PackRequest, signal: AbortSignal) => read("pack", args, signal),
         async load(args: PageRequest, signal: AbortSignal) {

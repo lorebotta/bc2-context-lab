@@ -43,7 +43,7 @@ function reply(res, item, id) {
   res.end("data: [DONE]\n\n");
 }
 
-export async function codexNote({ cwd, home, env, note, write, readRevision = 1 }) {
+export async function codexNote({ cwd, home, env, note, write, readRevision = 1, analyzeNotes = false }) {
   let calls = 0,
     verified = false,
     failed = false;
@@ -51,7 +51,9 @@ export async function codexNote({ cwd, home, env, note, write, readRevision = 1 
     { server: "bili", name: "acp_status", args: {} },
     write
       ? { server: "bc2_memory", name: "bc2_remember", args: { text: note } }
-      : { server: "bc2_memory", name: "bc2_search", args: { query: "Tramontana" } },
+      : analyzeNotes
+        ? { server: "bc2_memory", name: "bc2_analyze", args: { operation: "count", query: "Tramontana" } }
+        : { server: "bc2_memory", name: "bc2_search", args: { query: "Tramontana" } },
   ];
   const hash = createHash("sha256").update(note).digest("hex");
   const model = "qwen3.8-27b";
@@ -75,6 +77,7 @@ export async function codexNote({ cwd, home, env, note, write, readRevision = 1 
         request.tools.find((t) => t.name === "mcp__" + server)?.tools?.map((t) => t.name) ?? [];
       for (const t of ["compress", "decompress", "acp_status"]) assert.ok(tools("bili").includes(t));
       assert.equal(tools("bc2_memory").includes("bc2_remember"), write);
+      assert.equal(tools("bc2_memory").includes("bc2_analyze"), analyzeNotes);
       const prev = steps[calls - 2];
       if (prev) {
         const result = request.input.find(
@@ -90,6 +93,11 @@ export async function codexNote({ cwd, home, env, note, write, readRevision = 1 
           if (prev.name === "bc2_remember") {
             assert.ok(value.revision === 1 && value.verified === false && !value.duplicate);
             assert.match(value.id, /^[a-f0-9-]{36}$/);
+          } else if (prev.name === "bc2_analyze") {
+            assert.equal(value.revision, readRevision);
+            assert.equal(value.status, "exact");
+            assert.deepEqual(value.counts, { perStep: [1], any: 1, all: 1 });
+            steps.push({ server: "bc2_memory", name: "bc2_search", args: { query: "Tramontana" } });
           } else if (prev.name === "bc2_search") {
             assert.equal(value.length, 1);
             const [{ ref, revision, sha256 }] = value;
@@ -118,7 +126,7 @@ export async function codexNote({ cwd, home, env, note, write, readRevision = 1 
           "resp_" + calls,
         );
       } else {
-        assert.equal(calls, write ? 3 : 4);
+        assert.equal(calls, write ? 3 : analyzeNotes ? 5 : 4);
         verified = true;
         reply(
           res,
@@ -186,6 +194,7 @@ export async function codexNote({ cwd, home, env, note, write, readRevision = 1 
         fileURLToPath(new URL("../memory.mjs", import.meta.url)),
         "codex",
         "--compress",
+        ...(analyzeNotes ? ["--analyze-notes"] : []),
         "--project",
         cwd,
         ...(write ? ["--write"] : []),

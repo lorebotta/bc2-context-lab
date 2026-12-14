@@ -47,6 +47,8 @@ The first two checks run Codex → Claude Code and Claude Code → Codex. The th
 
 Add `--correct` to either `--handoff` or `--reverse` to replace the saved note between clients. The fixture edits its own temporary archive through the local writer. The read-only client must retrieve the exact replacement at revision 3. The [memory tests](audit/memory.test.ts) also check that the old reference expires and that a failed correction leaves both the previous content and the revision intact.
 
+Add `--analyze-notes` to those commands to check the optional [project analysis tool](MODULES.md#analyze-notes). In the handoff run, Claude Code finds the replacement through the planner and loads its source. In the reverse run, Codex checks the exact count before looking up the note. Both runs use the installed clients, a loopback provider, synthetic text and a scripted sequence. They do not measure autonomous tool selection.
+
 The [concurrency check](audit/project-concurrency.ts) runs separately from CI. It uses disposable local storage and no model. Earlier runs exposed a race opening the first file, a journal that disappeared during validation and contention under the original 250 ms SQLite busy timeout. Writers now wait up to 1,250 ms for a lock, and SQLite still serializes their commits. Sustained contention can still fail an operation. Check the current notes before retrying. An unsafe file or a persistent permission failure invalidates the connection.
 
 The combined launcher uses native MCP for both clients. It requires a provider that accepts the client's tool format, including Codex namespaces. It rejects `BILI_LAUNCHER_PLUGIN=0` and Codex direct URL mode. Use separate proxy ports if pinning `ACP_PORT` across clients.
