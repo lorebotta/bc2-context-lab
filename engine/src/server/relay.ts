@@ -32,7 +32,7 @@ import { makeContinuationRefetch } from "../degenerate-retry.js";
 import { dumpRejectedBody } from "../error-dump.js";
 import { conversationPromptSections, externalSummaryEnabled, messageTimestampSections } from "../external-summary-surface.js";
 import { fakeBufCap, injectFakeCompletionHint, isFakeCompletion, maxFakeCompletionRetries } from "../fake-completion.js";
-import { fetchWithTimeout, fetchWithTransportRetry } from "../fetch-util.js";
+import { fetchWithTimeout, fetchWithTransportRetry, UpstreamHttpError } from "../fetch-util.js";
 import { applyEgressTransforms, type EgressTransformBase } from "../egress-transforms.js";
 import { currentFetchTransport } from "../fetch-transport.js";
 import { countImagesInParsedBody, countImagesInRawBody, upstreamHost } from "../image-tokens.js";
@@ -54,7 +54,7 @@ import { reasoningGuardEngages, runReasoningGuard } from "../reasoning-guard.js"
 import { wrapStreamWithRunawayGuard } from "../runaway-guard.js";
 import { diagnoseSuccessWithoutUsage, markDirty, releaseNudgeHold, rejectNudge, markNativeCompactionBoundary, withSessionLock, type Session } from "../session.js";
 import { adoptContentStore, ccrLoopConfig, commitRetrievalNotes, commitRetrievals, contentStoreOf, dropRetrievals } from "../store.js";
-import { captureWireContinuation, captureWireUsage, WireBudgetError } from "../bc2/wire-budget.js";
+import { captureWireContinuation, captureWireUsage, markBufferedReplyStarted, WireBudgetError } from "../bc2/wire-budget.js";
 import { emitStreamError } from "../stream-error.js";
 import { rewriteGoogleJsonResponseAsync } from "../stream-google.js";
 import { v1UnwrapStream, wrapV1Internal, wrapV1ResponseJson, wrapV1SseFrame } from "../v1internal.js";
@@ -2187,6 +2187,10 @@ const reply = prepared && !prepared.sidePassthrough ? createHandoffReply(prepare
     // 2xx path: now safe to commit the status + headers, then stream the body.
     // When the #568 hold already committed an early 200, the upstream's own
     // headers (x-request-id etc.) are dropped — informational only.
+    // A JSON proxy-tool round is not the final reply. Reserve the HTTP
+    // status until we know whether the continuation was accepted.
+    const useRewriter = prepared !== null && !prepared.pluginMode && prepared.compressInjected && prepared.processedMessages.length > 0;
+    const bufferedJson = useRewriter && prepared !== null && !prepared.stream && upstream.body !== null;
     if (!res.headersSent) {
         // #4082 negotiated-session protocol: surface the server's own session
         // id so a cooperating client can carry stable identity on retries and
@@ -2196,7 +2200,8 @@ const reply = prepared && !prepared.sidePassthrough ? createHandoffReply(prepare
         if (prepared !== null) respHeaders["x-bili-session"] = prepared.session.id;
         // #5418: the prepare lane's own success-response headers (watermark seq stamp).
         if (prepared !== null && prepared.responseExtraHeaders !== undefined) Object.assign(respHeaders, prepared.responseExtraHeaders);
-        res.writeHead(upstream.status, respHeaders);
+        if (bufferedJson) markBufferedReplyStarted();
+        else res.writeHead(upstream.status, respHeaders);
     }
     // #4204: a resolved response preserves the existing account-hold recovery
     // signal and clears only the matching model hold.
@@ -2514,10 +2519,6 @@ const reply = prepared && !prepared.sidePassthrough ? createHandoffReply(prepare
     // enter the compress loop — but their chat SSE still gets render-tag
     // echo stripping (#460) below, so history-borne tags echoed in model
     // prose cannot leak to the client and amplify via its replay.
-    const useRewriter =
-        prepared !== null &&
-        prepared.compressInjected &&
-        prepared.processedMessages.length > 0;
     if (!useRewriter || prepared === null) {
         // #2328: pipes cite the first upstream response's HTTP identity.
         const upstreamMeta: UpstreamMeta = {
@@ -2890,9 +2891,22 @@ const reply = prepared && !prepared.sidePassthrough ? createHandoffReply(prepare
             // the accounting below); res.end hands the bare JSON to the v1
             // framer, which re-wraps it for the client.
             const buf = responseBody ? Buffer.from(await new Response(responseBody).arrayBuffer()) : Buffer.alloc(0);
-            let text = Buffer.from(buf).toString("utf8");
+            let json: Record<string, unknown>;
             try {
-                let json = JSON.parse(text) as Record<string, unknown>;
+                json = JSON.parse(buf.toString("utf8")) as Record<string, unknown>;
+            } catch {
+                // Preserve upstream non-JSON bodies only before any tool work.
+                if (!res.headersSent) res.writeHead(upstream.status, respHeaders);
+                res.end(buf);
+                return;
+            }
+            if (!json || typeof json !== "object" || Array.isArray(json)) {
+                if (!res.headersSent) res.writeHead(upstream.status, respHeaders);
+                res.end(buf);
+                return;
+            }
+            let output: string;
+            try {
                 if (prepared.protocol === "responses" && prepared.responsesTextProtocol) {
                     const requestBody = JSON.parse(typeof body === "string" ? body : body.toString("utf8")) as Record<string, unknown>;
                     const requestHeaders = buildForwardHeaders(headers);
@@ -2923,6 +2937,8 @@ const reply = prepared && !prepared.sidePassthrough ? createHandoffReply(prepare
                         { url: upstreamUrl, headers: anthropicReqHeaders, wireTransform, resign: applyResign, egress: (b) => runEgress(b, "loop", anthropicReqHeaders) },
                     );
                 }
+                // A continuation must produce an object before settlement.
+                if (!json || typeof json !== "object" || Array.isArray(json)) throw new Error("invalid JSON continuation");
                 // Capture upstream usage so tokenCount (which drives nudge +
                 // emergency-truncate) reflects reality for non-streaming
                 // sessions too. The streaming loops do this in their SSE
@@ -2978,12 +2994,26 @@ const reply = prepared && !prepared.sidePassthrough ? createHandoffReply(prepare
                 } else {
                     await withSessionLock(prepared.session, () => rewriteJsonResponseAsync(json, ctx, clientAbort.signal));
                 }
+                output = JSON.stringify(json);
                 captureHandoffJson(reply, prepared.protocol, json);
                 reply?.save();
-                res.end(JSON.stringify(json));
-            } catch {
-                res.end(text);
+            } catch (error) {
+                // The original may contain an internal call that has already
+                // run. Never hand it to the client as a successful response.
+                if (res.destroyed || res.writableEnded || clientAbort.signal.aborted) return;
+                const budget = error instanceof WireBudgetError;
+                const denied = budget && error.code === "SCOPE_DENIED";
+                const code = budget ? error.code : "JSON_CONTINUATION_FAILED";
+                const status = budget ? (denied ? 403 : 413)
+                    : error instanceof UpstreamHttpError && error.status >= 400 && error.status <= 599 ? error.status : 502;
+                const type = denied ? "permission_error" : budget ? "request_too_large" : "api_error";
+                if (!res.headersSent) res.writeHead(status, { "content-type": "application/json", "x-bili-retryable": "false" });
+                res.end(JSON.stringify({ ...(prepared.protocol === "anthropic" ? { type: "error" } : {}),
+                    error: { type, code, message: code, retryable: false } }));
+                return;
             }
+            if (!res.headersSent) res.writeHead(upstream.status, respHeaders);
+            res.end(output);
         } finally {
             clearUpstreamTimer();
             // #411: persist even when arrayBuffer() throws (client cancel /

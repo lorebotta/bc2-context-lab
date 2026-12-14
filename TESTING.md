@@ -84,6 +84,8 @@ The [streaming error tests](engine/tests/bc2-stream-diagnostics.test.ts) check t
 
 The [disconnect tests](engine/tests/bc2-cut-diagnostics.test.ts) exercise incomplete JSON, failed retries and network exceptions. Truncation reports retain the size of the pending UTF-8 text, known event and error labels, and selected trace IDs. Treat these IDs as sensitive when sharing logs.
 
+In non-streaming Messages and Responses, a tool may already have run before the next request fails. The [JSON continuation tests](engine/tests/bc2-json-failure.test.ts) check that the proxy returns an error without exposing the internal call as an answer. A budget rejection stops the second send. Check the session before retrying because earlier changes can persist.
+
 ### Large tool results
 
 When enabled, the engine can replace a large tool result with a reference. Calling `acp_retrieve` returns the original inline or gives the agent a file path for larger results. File exports use `retrieve/<snapshot>/<ref>.txt` under the [proxy state directory](engine/docs/lifecycle.md). Each snapshot name depends on the session ID, reference and content hash. These plaintext files are separate from the MCP note database. Closing a chat or deleting a project note leaves them in place. Keep the state directory local, private and protected by OS permissions, including Windows ACLs.

@@ -194,6 +194,14 @@ jobs:
           tests/issue5981-truncated-upstream-compress.test.ts
           tests/google-stream-errors.test.ts
           tests/proxy-stream-error.test.ts
+      - name: Check buffered JSON continuations
+        working-directory: engine
+        run: >-
+          node --import ./audit/preload-local.mjs --import ./tests/preload-test-env.mjs --import tsx --test --test-concurrency=4 --test-timeout=90000
+          tests/bc2-json-failure.test.ts
+          tests/issue1547-nonstream-cache-ledger.test.ts
+          tests/issue3280-v1internal-loop-rounds.test.ts
+          tests/issue411-abort-usage.test.ts
       - name: Check tool calls and session routing
         working-directory: engine
         run: >-

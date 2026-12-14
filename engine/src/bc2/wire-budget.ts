@@ -163,6 +163,13 @@ export function inContextScope(): boolean {
     return scope.getStore() !== undefined;
 }
 
+// A buffered JSON reply may already have executed local tools. Delaying
+// HTTP headers until it settles must not reopen the transport retry window.
+export function markBufferedReplyStarted(): void {
+    const state = scope.getStore();
+    if (state) state.responseStarted = () => true;
+}
+
 export function mayResolveTunnel(endpoint: string): boolean {
     const state = scope.getStore();
     return !state || state.meter.canResolve?.(endpoint) === true;
