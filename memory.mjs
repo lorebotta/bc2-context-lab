@@ -4,16 +4,60 @@ import { createInterface } from "node:readline/promises";
 import { isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { projectMemory } from "./src/project-memory.ts";
-import { clientCommand } from "./prova-bc2.mjs";
+import { clientCommand, nativeCodex } from "./prova-bc2.mjs";
 
 function usage() {
     console.error("node memory.mjs codex|claude|config|--stdio [--project ABSOLUTE_DIRECTORY] [--write]");
+    console.error("node memory.mjs codex|claude --compress [--project ABSOLUTE_DIRECTORY] [--write] [-- CLIENT_ARGS...]");
     console.error("node memory.mjs list|status|remember [--project ABSOLUTE_DIRECTORY]");
     console.error("node memory.mjs forget ID --confirm [--project ABSOLUTE_DIRECTORY]");
     process.exitCode = 2;
 }
 
+function combinedClient(command, bin, flags, extra, cwd) {
+    if (process.env.BILI_LAUNCHER_PLUGIN === "0" ||
+        (command === "codex" && process.env.BILI_LAUNCHER_DIRECT === "1")) {
+        console.error("--compress requires the native MCP integration and a routed client. Check the BILI_LAUNCHER_PLUGIN and BILI_LAUNCHER_DIRECT settings.");
+        process.exitCode = 2;
+        return;
+    }
+    const engine = fileURLToPath(new URL("./engine/dist/index.js", import.meta.url));
+    if (!existsSync(engine)) {
+        console.error("Build this checkout with npm run setup:engine before using --compress.");
+        process.exitCode = 1;
+        return;
+    }
+    // Let each client route both tool sets through its native MCP client.
+    // Do not put JSON/TOML arguments through a Windows cmd shim.
+    const env = { ...process.env, ACP_AUTO_UPDATE: "0", BILI_LAUNCHER_PLUGIN: "1" };
+    if (process.platform === "win32") {
+        if (command === "codex") {
+            flags.shift(); // codex.js is only needed by the direct Node launcher.
+            bin = nativeCodex();
+        }
+        env.BILI_CLIENT_BIN ||= bin;
+        if (!isAbsolute(env.BILI_CLIENT_BIN) || !env.BILI_CLIENT_BIN.toLowerCase().endsWith(".exe") ||
+            !existsSync(env.BILI_CLIENT_BIN)) {
+            console.error("Set BILI_CLIENT_BIN to the absolute path of the installed client .exe.");
+            process.exitCode = 1;
+            return;
+        }
+    }
+    console.error("Starting the compression engine. The local proxy may store conversations and make billable requests.");
+    const result = spawnSync(process.execPath, [engine, command, "--", ...flags, ...extra], {
+        cwd, env, stdio: "inherit", shell: false,
+    });
+    process.exitCode = result.status ?? 1;
+}
+
 async function main([command, ...args]) {
+    const split = args.indexOf("--");
+    const extra = split < 0 ? [] : args.splice(split).slice(1);
+    const compress = args.indexOf("--compress");
+    if (compress >= 0) {
+        if (command !== "claude" && command !== "codex") return usage();
+        args.splice(compress, 1);
+    } else if (split >= 0) return usage();
     const position = args.indexOf("--project");
     let cwd = process.cwd();
     if (position !== -1) {
@@ -34,10 +78,11 @@ async function main([command, ...args]) {
     }
     if (command === "codex" || command === "claude") {
         const [bin, flags] = clientCommand(command, { cwd, write });
-        if (process.platform === "win32" && (!process.env.APPDATA || !existsSync(command === "codex" ? flags[0] : bin)))
+        if (compress < 0 && process.platform === "win32" && (!process.env.APPDATA || !existsSync(command === "codex" ? flags[0] : bin)))
             throw new Error();
-        console.log("Billion Context 2.0 · " + (write ? "Project memory: read and append" : "Project memory: read only"));
-        console.log("Your client may send retrieved text to its provider. Normal account charges apply.");
+        console.error("Billion Context 2.0 · " + (write ? "Project memory: read and append" : "Project memory: read only"));
+        console.error("Your client may send retrieved text to its provider. Normal account charges apply.");
+        if (compress >= 0) return combinedClient(command, bin, flags, extra, cwd);
         const result = spawnSync(bin, flags, { cwd, stdio: "inherit", shell: false });
         if (result.error) throw new Error();
         process.exitCode = result.status ?? 1;

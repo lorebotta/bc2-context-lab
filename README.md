@@ -51,7 +51,7 @@ Yesterday you chose SQLite for the cache with Codex. Today you open Claude Code.
 **Within a long chat**, the compression engine lets the agent summarize a stretch of conversation and restore the original messages when it needs an exact detail.
 
 > [!NOTE]
-> Billion Context 2.0 is in early testing. Memory and compression have separate launchers. [Test results](TESTING.md) · [Report an issue](https://github.com/lorebotta/bc2-context-lab/issues/new/choose)
+> Billion Context 2.0 is in early testing. Use memory on its own or [combine it with compression](#memory-and-compression) in Codex and Claude Code. [Test results](TESTING.md) · [Report an issue](https://github.com/lorebotta/bc2-context-lab/issues/new/choose)
 
 ## Get started
 
@@ -61,6 +61,21 @@ Use Node.js 24.24 or 26.13 with built-in SQLite, Git and an installed AI client.
 git clone https://github.com/lorebotta/bc2-context-lab.git
 cd bc2-context-lab
 ```
+
+## Memory and compression
+
+To use both features in **Codex** or **Claude Code**, build the [compression engine](#compression-engine) once. Run the two clients one at a time, in the same project. The first can save notes. The second can only read them.
+
+```sh
+npm run setup:engine
+node memory.mjs codex --compress --project "/absolute/path/to/my-project" --write
+# After closing Codex
+node memory.mjs claude --compress --project "/absolute/path/to/my-project"
+```
+
+Ask Codex to remember the SQLite decision [below](#project-memory). In a fresh Claude Code chat, ask for the original note. You can also switch the order. The client may ask you to approve individual tools.
+
+This mode runs both MCP servers and routes model requests through the engine. Review the [proxy and storage settings](engine/docs/configuration.md) before starting. The proxy can store conversations and make billable requests. Use it only where permitted. On Windows the wrapper looks for the native executable in the standard global npm installation. For other locations set `BILI_CLIENT_BIN` to the absolute path of the selected client’s `.exe` for that launch.
 
 ## Project memory
 
@@ -157,7 +172,7 @@ Inspect the [client documentation](engine/docs/clients.md) and [configuration](e
 | Provider and agent CLIs | `gemini`, `qwen`, `kimi`, `dsh`, `hermes`, `goose`, `iflow`, `mcode`, `antigravity`, `codebuddy`, `qoder`, `trae`, `jcode` |
 | Other entry points | [OpenAI Chat and Responses, Anthropic Messages and Google wire contracts](engine/docs/wire-contracts.md) · [Plugins](engine/PLUGIN.md) · [Host APIs](engine/README.md) |
 
-These are available adapters. Client versions and features differ. **Memory and compression are separate entry points.** The memory launcher alone leaves model traffic unchanged. The compression launcher alone does not grant access to the project notes. Host-controlled features such as calibrated deployment budgets, embeddings, reasoning and routing require explicit configuration.
+These are available adapters. Client versions and features differ. Without `--compress`, the memory launcher leaves model traffic unchanged. The compression launcher alone does not grant access to the project notes. Host-controlled features such as calibrated deployment budgets, embeddings, reasoning and routing require explicit configuration.
 
 To return to normal use, close the launched client and start your usual client directly. Consult [lifecycle and storage](engine/docs/lifecycle.md) for existing proxy sessions and [project memory](#manage-your-notes) for the separate notes. Installing `billion-context` from npm selects the original upstream package.
 
@@ -176,7 +191,7 @@ Choose an actual task with an answer you can verify. Keep the model, version, se
 
 Run `npm test` at the root for isolated memory, MCP and retrieval tests. `npm run check:clients` exercises both installed CLIs in temporary profiles, including direct Codex tool calls with a synthetic note. No model prompt is submitted. The clients are native processes. For development, `npm ci --ignore-scripts` at the root provides TypeScript for `npm run typecheck`.
 
-Early testing on Windows x64 includes Node 24 and 26, Codex CLI 0.171.0, Claude Code 2.1.329 and 239 targeted engine tests. The clients saved, searched and retrieved notes in controlled runs. Claude Code recovered the exact note in a separate read-only session using a simulated provider. [Test details](TESTING.md) · [Compatibility](engine/audit/compatibility.md) · [Roadmap](engine/docs/bc2/17-roadmap.md). Live model quality, cost savings, large-scale performance and parity across all clients remain open.
+Early testing on Windows x64 includes Node 24 and 26, Codex CLI 0.171.0, Claude Code 2.1.329 and 239 targeted engine tests. The installed clients exchanged a randomized note in both directions with the proxy running and simulated providers. Each receiving session had read-only access to the project notes. [Test details](TESTING.md) · [Compatibility](engine/audit/compatibility.md) · [Roadmap](engine/docs/bc2/17-roadmap.md). Live model quality, cost savings, large-scale performance and parity across all clients remain open.
 
 </details>
 

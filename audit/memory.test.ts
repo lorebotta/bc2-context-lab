@@ -13,6 +13,23 @@ import { connect, isolatedProject } from "./project-fixture.ts";
 import { setTimeout as wait } from "node:timers/promises";
 
 const script = fileURLToPath(new URL("../memory.mjs", import.meta.url));
+test("combined launcher rejects incompatible routes, misplaced writes and non-client commands", () => {
+    for (const args of [
+        ["--stdio", "--compress"], ["config", "--compress"], ["remember", "--compress"],
+        ["codex", "--compress", "--compress"], ["claude", "--write", "--write", "--compress"],
+        ["config", "--", "--write"], ["claude", "--compress"], ["codex", "--compress"],
+    ]) {
+        const result = spawnSync(process.execPath, [script, ...args], {
+            stdio: ["ignore", "pipe", "pipe"], timeout: 5000, windowsHide: true,
+            env: { ...process.env, BILI_LAUNCHER_PLUGIN: args[0] === "codex" ? "1" : "0",
+                BILI_LAUNCHER_DIRECT: "1", BILI_CLIENT_BIN: "missing-test-client" },
+            encoding: "utf8",
+        });
+        assert.equal(result.status, 2, args.join(" "));
+        assert.equal(result.stdout, "");
+        assert.match(result.stderr, /node memory\.mjs|requires the native MCP/);
+    }
+});
 const project = () => {
     const home = mkdtempSync(join(tmpdir(), "bc2-memory-"));
     const cwd = join(home, "one");

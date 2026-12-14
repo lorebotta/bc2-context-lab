@@ -6,7 +6,8 @@ These results cover specific paths. They do not measure the effect on a particul
 |---|---|---|
 | Clean clone, locked engine setup and build | Passed with Node 26.13.1 on Windows x64 | Root `npm run setup:engine` with a populated offline npm cache. Proxy, kernel, Pi subagents and declarations built. |
 | TypeScript strict | Passed in root and engine | Separate packages. Root development dependencies are optional for users of the memory server. |
-| Project memory, CLI and stdio | 6/6 on Node 24.24.0 and 26.13.1 | Process restart, separate directories, deletion, two clients, rejected writes and stale reads, corruption and linked storage checks. |
+| Project memory, CLI and stdio | 12/12 on Node 24.24.0 and 26.13.1 | Process restart, separate directories, deletion, concurrent reads, cancellation, external SQLite edits, idle index reuse, rejected routes and linked storage. |
+| Codex → Claude Code and Claude Code → Codex | Exact note recovered in both directions on both Node versions | Installed clients, two separate processes, a read-only recipient, native MCP tools and a local proxy with simulated Responses and Messages endpoints. Codex also called `acp_status`. |
 | Codex CLI 0.171.0 | Five memory tools discovered, note appended, searched, loaded and verified | App server and ephemeral thread. No model turn. |
 | Claude Code 2.1.329 | Five tools discovered. One client saved a random note and a second read-only client recovered the exact text. | Isolated profiles and a local simulated Messages provider. |
 | Engine retrieval | 10 requests, five pages, byte-exact recovery | Synthetic read-only index. |
@@ -15,11 +16,26 @@ These results cover specific paths. They do not measure the effect on a particul
 
 ## Reproduce
 
-From the repository root, `npm test` runs the six offline tests without installing dependencies. For the native client checks use `npm run check:clients`. The latter requires both CLIs and starts them under temporary profiles with synthetic credentials and disabled provider endpoints. Temporary test directories may remain. This is not OS-level network isolation.
+From the repository root, `npm test` runs the twelve offline tests without installing dependencies. For the native client checks use `npm run check:clients`. The latter requires both CLIs and starts them under temporary profiles with synthetic credentials and disabled provider endpoints. Temporary test directories may remain. This is not OS-level network isolation.
 
 To exercise the full Claude Code memory loop separately, run `node audit/verify-claude-mcp.mjs` with the CLI installed. It starts a temporary local provider on 127.0.0.1 and supplies synthetic credentials. Only the memory tools needed for the test are allowed. The first process saves a randomized note. The second searches and retrieves it without write access. The fixture controls the tool choices, so this measures integration and persistence. A real model may make different choices.
 
-After `npm run setup:engine`, run the following in `engine` for the targeted engine selection.
+After `npm run setup:engine`, run these checks from the repository root with both clients installed.
+
+```sh
+node --import ./engine/audit/preload-local.mjs audit/verify-claude-mcp.mjs --handoff
+node --import ./engine/audit/preload-local.mjs audit/verify-claude-mcp.mjs --reverse
+node --import ./engine/audit/preload-local.mjs audit/verify-claude-mcp.mjs --combined
+node --import ./engine/audit/preload-local.mjs audit/project-scale.ts
+```
+
+The first two checks run Codex → Claude Code and Claude Code → Codex. The third uses two Claude Code sessions. Each uses the combined launcher. The fixture scripts the model replies, checks the tool list and verifies the recovered text. The Codex harness checks each request against the expected tool and exact synthetic arguments before accepting it for that call. No global client settings change. These short conversations exercise routing and memory. They do not measure summarization accuracy or force a context overflow.
+
+The combined launcher uses native MCP for both clients. It requires a provider that accepts the client's tool format, including Codex namespaces. It rejects `BILI_LAUNCHER_PLUGIN=0` and Codex direct URL mode. In a separate Codex wire-mode run a proxy status call followed by a memory write triggered an identity check. The engine rejected the request. That path remains under investigation. Use separate proxy ports if pinning `ACP_PORT` across clients.
+
+The final command measures 512 synthetic 4,096-byte notes in a temporary project and emits JSON. It checks full pages, cited excerpts, duplicate handling, capacity and five reader restarts. On Windows x64 with Node 26 the median first search was 318 ms over five restarts. The next 20 searches had a median of 18.5 ms. An inactive in-memory index can be reused for three seconds after a successful read. Each read still checks the journal. Results depend on local storage and query timing.
+
+For the targeted engine selection run the following in `engine`.
 
 ```sh
 node --import ./audit/preload-local.mjs audit/mcp-smoke.mjs

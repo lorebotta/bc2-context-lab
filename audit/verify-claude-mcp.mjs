@@ -5,8 +5,10 @@ import { once } from "node:events";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { clientCommand } from "../prova-bc2.mjs";
+import { codexNote } from "./codex-note.mjs";
 // Opt-in check for an installed Claude Code CLI. Use isolated temporary state.
 const home = mkdtempSync(join(tmpdir(), "bc2-claude-")),
   cwd = join(home, "project");
@@ -19,6 +21,10 @@ const env = Object.fromEntries(
 const dead = "http://127.0.0.1:1",
   name = (t) => "mcp__bc2_memory__bc2_" + t,
   note = "Tramontana " + randomUUID();
+const handoff = process.argv.includes("--handoff");
+const reverse = process.argv.includes("--reverse");
+assert.ok(!(handoff && reverse));
+const combined = handoff || reverse || process.argv.includes("--combined");
 let calls = 0,
   write = true,
   saved = false,
@@ -35,20 +41,20 @@ const server = createServer(async (req, res) => {
     }
     const r = JSON.parse(body);
     if (req.url.includes("count_tokens")) {
-      res
-        .writeHead(200, { "content-type": "application/json" })
-        .end(JSON.stringify({ input_tokens: 16 }));
+      res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ input_tokens: 16 }));
       return;
     }
-    const tools =
-      r.tools?.map((x) => x.name).filter((n) => n.includes("bc2")) ?? [];
+    const tools = r.tools?.map((x) => x.name).filter((n) => n.includes("bc2")) ?? [];
+    if (combined) {
+      const names = r.tools.map((x) => x.name);
+      for (const t of ["compress", "decompress", "acp_status"]) assert.ok(names.includes("mcp__bili__" + t));
+    }
     const results = r.messages
       .flatMap((m) => (Array.isArray(m.content) ? m.content : []))
       .filter((b) => b.type === "tool_result");
-    console.log({ write, tools, results: results.length, stream: r.stream });
-    assert.ok(
-      tools.includes(name("search")) &&
-        tools.includes(name("remember")) === write,
+    assert.deepEqual(
+      tools.sort(),
+      ["search", "load", "pack", "status", ...(write ? ["remember"] : [])].map(name).sort(),
     );
     const item = results.at(-1);
     let tool, args;
@@ -57,18 +63,24 @@ const server = createServer(async (req, res) => {
       args = write ? { text: note } : { query: "Tramontana" };
     } else {
       assert.ok(!item.is_error);
-      const result = JSON.parse(
-        typeof item.content === "string" ? item.content : item.content[0].text,
-      );
+      const body = typeof item.content === "string" ? item.content : item.content[0].text;
+      const marker = /^<acp [^>]+>m\d+<\/acp>\n/;
+      assert.equal(marker.test(body), combined);
+      const result = JSON.parse(body.replace(marker, ""));
       assert.ok(result.ok);
-      if (write) saved = result.value.verified === false && !!result.value.id;
+      if (write)
+        saved =
+          result.value.verified === false &&
+          !result.value.duplicate &&
+          result.value.revision === 1 &&
+          !!result.value.id;
       else if (results.length === 1) {
         tool = "load";
+        assert.equal(result.value.length, 1);
         const [{ ref, revision }] = result.value;
+        assert.equal(revision, 1);
         args = { ref, revision };
-      } else
-        verified =
-          result.value.authority === "data" && result.value.text === note;
+      } else verified = result.value.authority === "data" && result.value.text === note;
     }
     const content = tool
       ? {
@@ -89,28 +101,18 @@ const server = createServer(async (req, res) => {
       stop_sequence: null,
     };
     if (!r.stream) {
-      res
-        .writeHead(200, { "content-type": "application/json" })
-        .end(JSON.stringify(m));
+      res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(m));
       return;
     }
     res.writeHead(200, { "content-type": "text/event-stream" });
     const send = (type, fields) =>
-      res.write(
-        "event: " +
-          type +
-          "\ndata: " +
-          JSON.stringify({ type, ...fields }) +
-          "\n\n",
-      );
+      res.write("event: " + type + "\ndata: " + JSON.stringify({ type, ...fields }) + "\n\n");
     send("message_start", {
       message: { ...m, stop_reason: null, content: [] },
     });
     send("content_block_start", {
       index: 0,
-      content_block: tool
-        ? { ...content, input: {} }
-        : { type: "text", text: "" },
+      content_block: tool ? { ...content, input: {} } : { type: "text", text: "" },
     });
     send("content_block_delta", {
       index: 0,
@@ -151,9 +153,52 @@ Object.assign(env, {
   NO_PROXY: "localhost,127.0.0.1",
   MAX_RETRIES: "0",
 });
+async function freshPort() {
+  const probe = createServer();
+  probe.listen(0, "127.0.0.1");
+  await once(probe, "listening");
+  const port = String(probe.address().port);
+  await new Promise((resolve) => probe.close(resolve));
+  return port;
+}
+if (combined) {
+  Object.assign(env, {
+    BILI_CLIENT_BIN: clientCommand("claude", { cwd, write: false })[0],
+    BILI_CLAUDE_UPSTREAM: env.ANTHROPIC_BASE_URL,
+    BILI_LAUNCHER_MODEL_WINDOWS: JSON.stringify({ "claude-sonnet-4-5": 60000 }),
+    BILLION_CONTEXT_NO_AUTO_UPDATE: "1",
+    XDG_STATE_HOME: join(home, "state"),
+    XDG_CACHE_HOME: join(home, "cache"),
+    XDG_DATA_HOME: join(home, "data"),
+    GIT_ALLOW_PROTOCOL: "file",
+    NODE_OPTIONS: "--import=" + new URL("../engine/audit/preload-local.mjs", import.meta.url).href,
+    TEMP: home,
+    TMP: home,
+  });
+}
 try {
   for (write of [true, false]) {
-    const [bin, flags] = clientCommand("claude", { cwd, write });
+    if (combined) env.ACP_PORT = await freshPort();
+    if ((write && handoff) || (!write && reverse)) {
+      await codexNote({ cwd, home, env, note, write });
+      if (write) saved = true;
+      else verified = true;
+      continue;
+    }
+    const [bin, flags] = combined
+      ? [
+          process.execPath,
+          [
+            fileURLToPath(new URL("../memory.mjs", import.meta.url)),
+            "claude",
+            "--compress",
+            "--project",
+            cwd,
+            ...(write ? ["--write"] : []),
+            "--",
+          ],
+        ]
+      : clientCommand("claude", { cwd, write });
     const child = spawn(
       bin,
       [
@@ -180,6 +225,8 @@ try {
     assert.equal(code, 0);
     assert.ok(!error && saved && (write || verified));
   }
+  assert.ok(saved && verified && !error);
+  console.log("Exact cross-session note verified.", { combined, handoff, reverse });
 } finally {
   server.closeAllConnections();
   server.close();

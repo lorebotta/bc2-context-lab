@@ -51,7 +51,7 @@ Hai appena deciso con Codex di usare SQLite per la cache. Il giorno dopo apri Cl
 **Durante una conversazione lunga**, puoi avviare il motore di compressione. L’agente può riassumere una parte della cronologia e recuperare i messaggi originali quando serve un dettaglio preciso.
 
 > [!NOTE]
-> Billion Context 2.0 è in fase iniziale di test. Memoria e compressione si attivano separatamente. [Risultati delle verifiche](TESTING.md) · [Segnala un problema](https://github.com/lorebotta/bc2-context-lab/issues/new/choose)
+> Billion Context 2.0 è in fase iniziale di test. Puoi usare la memoria da sola o [insieme alla compressione](#memoria-e-compressione) in Codex e Claude Code. [Risultati delle verifiche](TESTING.md) · [Segnala un problema](https://github.com/lorebotta/bc2-context-lab/issues/new/choose)
 
 ## Installazione
 
@@ -63,6 +63,21 @@ cd bc2-context-lab
 ```
 
 Per la memoria puoi iniziare subito. Per la compressione serve anche la compilazione descritta più avanti. Quando scrivi a un agente, il tuo account può inviare contenuti al provider e consumare credito.
+
+## Memoria e compressione
+
+Per usare entrambe le funzioni con **Codex** e **Claude Code**, compila il [motore di compressione](#compressione-e-agenti) una volta. Avvia un client alla volta nella stessa cartella di progetto. Il primo può salvare note. Il secondo può solo leggerle.
+
+```powershell
+npm run setup:engine
+node memory.mjs codex --compress --project "C:\Progetti\MiaApp" --write
+# Dopo aver chiuso Codex
+node memory.mjs claude --compress --project "C:\Progetti\MiaApp"
+```
+
+Chiedi a Codex di ricordare la scelta di SQLite [come nell’esempio qui sotto](#memoria-tra-chat). In una nuova chat di Claude Code chiedi di recuperare la nota originale. Puoi invertire i client. L’agente potrebbe chiederti di confermare l’uso dei singoli strumenti.
+
+Questa modalità avvia entrambi i server MCP e fa passare le richieste al modello attraverso il motore. Prima di iniziare controlla [le impostazioni del proxy](engine/docs/configuration.md). Può salvare conversazioni ed effettuare chiamate a pagamento. Usalo solo dove autorizzato. Su Windows il comando cerca gli eseguibili nativi nell’installazione globale standard di npm. Per altri percorsi imposta `BILI_CLIENT_BIN` sul percorso assoluto dell’eseguibile `.exe` del client scelto per quell’avvio.
 
 ## Memoria tra chat
 
@@ -143,7 +158,7 @@ node bili.mjs pi
 
 Per lavorare in un altro progetto, apri il terminale nella sua cartella e indica il percorso assoluto di `bili.mjs`. Sono presenti anche adattatori per altri agenti. Consulta [l'elenco](README.md#compression-engine), [le istruzioni per client](engine/docs/clients.md) e [la configurazione](engine/docs/configuration.md). Il comando locale esegue questo fork con aggiornamenti automatici disattivati. Installando il pacchetto npm billion-context si ottiene invece il progetto originale.
 
-Il motore può leggere richieste e risposte, salvare conversazioni ed effettuare chiamate di compressione. Alcuni client passano per un proxy HTTPS locale con certificato, altri usano un URL alternativo. Usa il proxy solo dove autorizzato. Chiudi il client avviato e riapri quello abituale per tornare all'uso ordinario. La memoria di progetto e il proxy si attivano separatamente. Le funzioni avanzate richiedono un host configurato. La finestra nativa del modello resta quella del provider.
+Il motore può leggere richieste e risposte, salvare conversazioni ed effettuare chiamate di compressione. Alcuni client passano per un proxy HTTPS locale con certificato, altri usano un URL alternativo. Usa il proxy solo dove autorizzato. Chiudi il client avviato e riapri quello abituale per tornare all'uso ordinario. Senza `--compress`, `memory.mjs` attiva solo la memoria. Con `bili.mjs` avvii il motore senza dare accesso alle note. Le funzioni avanzate richiedono un host configurato. La finestra nativa del modello resta quella del provider.
 
 ## Feedback
 
