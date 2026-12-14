@@ -1,15 +1,25 @@
 ---
-name: Preview feedback
-about: Report a result or suggest an improvement
-title: "[Preview] "
+name: Agent results and feedback
+about: Compare the same task with and without Billion Context 2.0
+title: "[Feedback] "
 ---
 
-Please use the sample notes only. Remove personal data, tokens, local paths and chat history.
+English and Italian welcome. Do not paste credentials, private prompts, note contents, local paths or raw logs.
 
-**Environment** OS, Node version, client name and version
+**Environment** OS, Node, BC2 commit, client and model versions
 
-**Steps** Which command did you run? Which BC2 tools were visible?
+**Mode** Project memory, compression, native plugin or host API
 
-**Expected and actual result** Did the Girasole example return 17:40 and a verification code?
+**Task** Describe a reproducible task using anonymized inputs. Which details mattered?
 
-**Feedback** What would you like to do with this next? English and Italian are welcome.
+| Measure | Usual client | With BC2 |
+|---|---|---|
+| Correct details recovered | | |
+| Missing or invented details | | |
+| Time to finish | | |
+| Input / output tokens if available | | |
+| Cost if available | | |
+
+**What changed?** Did the agent use the right source? Did it retain a stale decision? Did your session resume correctly?
+
+**Failures and suggestions** What would you change first?
