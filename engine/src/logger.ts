@@ -40,6 +40,7 @@
 import { closeSync, createWriteStream, fstatSync, mkdirSync, openSync, statSync, type WriteStream } from "node:fs";
 import path from "node:path";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { constants as osConstants } from "node:os";
 import { VERSION } from "./version.js";
 import { maskIpsInText, redactSecretsInText } from "./log-mask.js";
 import {
@@ -73,11 +74,22 @@ export type Logger = (level: string, msg: string) => void;
 const sessionCtx = new AsyncLocalStorage<string>();
 
 const SESSION_TAG_MAX = 160;
+const SESSION_TAG_SCAN_MAX = 1024;
+
+// Check the original spelling. Replacing whitespace or truncating first can
+// turn a bearer token into an ordinary-looking tag. Session names commonly
+// use an underscore after an address, which isn't a word boundary in JS.
+export function sensitiveSessionLabel(id: string): boolean {
+    if (id.length > SESSION_TAG_SCAN_MAX || id.includes("://") || redactSecretsInText(id) !== id) return true;
+    const separated = id.replaceAll("_", " ");
+    return maskIpsInText(separated) !== separated;
+}
 
 /** Keep only [A-Za-z0-9._:-], collapse every other run (whitespace, brackets,
  *  control chars) to a single underscore, cap length — the tag must never break
  *  the `[sess=...]` token grammar that filters match against. */
 function sanitizeSessionTag(id: string): string | undefined {
+    if (sensitiveSessionLabel(id)) return "redacted";
     const s = id.replace(/[^A-Za-z0-9._:-]+/g, "_").slice(0, SESSION_TAG_MAX);
     return s.length > 0 ? s : undefined;
 }
@@ -295,14 +307,19 @@ function warnReopenFailed(err: unknown): void {
     stderrMuted = false;
     if (reopenWarned) return;
     reopenWarned = true;
-    const reason = err instanceof Error ? err.message : String(err);
-    const msg = `log file ${logPath ?? "?"} unavailable (${reason}); continuing with stderr-only logging`;
     if (capture) {
-        try { capture("warn", msg); } catch { /* best-effort */ }
+        try {
+            const reason = err instanceof Error ? err.message : String(err);
+            capture("warn", `log file ${logPath ?? "?"} unavailable (${reason}); continuing with stderr-only logging`);
+        } catch { /* best-effort */ }
     }
     if (!stderrDead) {
         try {
-            process.stderr.write(`${logTimestamp()} [warn] ${msg}\n`);
+            // Both the configured path and the OS message can contain private
+            // names. Keep the system error code without re-entering log().
+            const code = (err as NodeJS.ErrnoException | null)?.code;
+            const cause = typeof code === "string" && Object.hasOwn(osConstants.errno, code) ? ` (${code})` : "";
+            process.stderr.write(`${logTimestamp()} [warn] log file unavailable${cause}; continuing with stderr-only logging\n`);
         } catch { /* stderr gone */ }
     }
 }

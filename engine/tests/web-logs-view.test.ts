@@ -109,6 +109,8 @@ test("e2e: session requests are log-tagged; /__bili/logs serves ctx + win views"
             await sleep(50);
         }
 
+        assert.ok(!txt.includes(dir), "the proxy must not copy its private log path into the log body");
+        assert.match(txt, /\[log\] file logging configured/);
         const base = `http://127.0.0.1:${proxyPort}/__bili/logs`;
         const qenc = encodeURIComponent(SID);
 

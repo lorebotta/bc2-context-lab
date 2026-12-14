@@ -658,7 +658,9 @@ export async function createEngineContext(opts: ProxyOptions): Promise<EngineCon
     const tunnelAllowlist = tunnelAllowlistFromEnv();
     if (tunnelAllowlist.length > 0) log("info", `[tunnel] remote-client allowlist: ${tunnelAllowlist.join(", ")}`);
     if (filePath) {
-        log("info", `[log] writing to ${filePath}`);
+        // A configured destination need not be writable. Avoid echoing its
+        // private path, especially when the logger fell back to stderr.
+        log("info", "[log] file logging configured");
     }
     // Pre-fetch the models.dev registry in the background (non-blocking). Used
     // as the context-window source for zero-config `/p/` routes that have no

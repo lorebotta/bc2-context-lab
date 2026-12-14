@@ -2,12 +2,13 @@
 
 These results cover specific paths. They do not measure the effect on a particular model's answer quality.
 
-[GitHub Actions](https://github.com/lorebotta/bc2-context-lab/actions/workflows/checks.yml) runs the offline checks on Windows and Ubuntu with Node 24 and 26. The [first passing matrix](https://github.com/lorebotta/bc2-context-lab/actions/runs/49210712209) covered 429 tests per combination. The installed-client checks below run separately.
+[GitHub Actions](https://github.com/lorebotta/bc2-context-lab/actions/workflows/checks.yml) runs the offline checks on Windows and Ubuntu with Node 24 and 26. The [project memory checks at cc42da2](https://github.com/lorebotta/bc2-context-lab/actions/runs/49214496272) passed 947 tests on Windows and 953 on Ubuntu per Node version. The installed-client checks below run separately.
 
 | Check | Result | Scope |
 |---|---|---|
 | Clean clone, locked engine setup and build | Passed with Node 26.13.1 on Windows x64 | Root `npm run setup:engine` with a populated offline npm cache. Proxy, kernel, Pi subagents and declarations built. |
 | TypeScript strict | Passed in root and engine | Separate packages. Root development dependencies are optional for users of the memory server. |
+| Proxy logs | 122 passed locally on Windows per Node version, two Unix permission tests skipped | [Delivery checks](engine/tests/bc2-log-delivery.test.ts) cover failed opens and session tags. [The proxy test](engine/tests/web-logs-view.test.ts) checks that the startup line omits the private log path. Logs can still contain project data. Review them before sharing. |
 | Project memory, CLI and stdio | 16/16 on Node 24.24.0 and 26.13.1 | Process restart, separate directories, deletion, concurrent reads, cancellation, external SQLite edits, idle index reuse, rejected routes, linked storage and project replacement during a request. |
 | Codex → Claude Code and Claude Code → Codex | Exact note recovered in both directions on both Node versions | Installed clients, two separate processes, a read-only recipient, native MCP tools and a local proxy with simulated Responses and Messages endpoints. Codex also called `acp_status`. |
 | Codex CLI 0.171.0 | Five memory tools discovered, note appended, searched, loaded and verified | App server and ephemeral thread. No model turn. |

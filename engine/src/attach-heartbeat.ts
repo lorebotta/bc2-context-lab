@@ -14,7 +14,7 @@
  * Constants are hardcoded on purpose: this is observability, not a behavior
  * knob (no config surface per the env-var discipline).
  */
-import { log as loggerLog } from "./logger.js";
+import { log as loggerLog, sensitiveSessionLabel } from "./logger.js";
 
 /** A cold load whose savedAt is within this window means the session was
  *  actively saving moments ago — silence afterwards is abnormal. */
@@ -37,7 +37,7 @@ const armed = new Map<string, Armed>();
 // Client-supplied names are opaque keys. Never truncate or rewrite one into
 // a different session's name for a diagnostic or a CLI suggestion.
 export function simpleSessionLabel(id: string): string | undefined {
-    return /^[A-Za-z0-9_][A-Za-z0-9._-]{0,159}$/.test(id) ? id : undefined;
+    return /^[A-Za-z0-9_][A-Za-z0-9._-]{0,159}$/.test(id) && !sensitiveSessionLabel(id) ? id : undefined;
 }
 
 function disarm(id: string): void {
