@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { readdirSync, symlinkSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { connect, isolatedProject } from "./project-fixture.ts";
+import { setTimeout as wait } from "node:timers/promises";
 
 const script = fileURLToPath(new URL("../memory.mjs", import.meta.url));
 const project = () => {
@@ -132,6 +133,26 @@ test("local archive refuses altered notes and linked storage", async () => {
     const second = project();
     symlinkSync(root, join(second.home, ".bc2-context-lab"), process.platform === "win32" ? "junction" : "dir");
     assert.equal(list(second).status, 1);
+});
+
+test("the writer sees its own commits, expires idle indexes and rejects old citations", async t => {
+    const p = isolatedProject();
+    const client = await connect(p.writer);
+    t.after(() => { client.close(); p.restore(); });
+    const query = "Atlas";
+    const saved = await client.call("bc2_remember", { text: "Atlas local" });
+    const [hit] = (await client.call("bc2_search", { query })).value;
+    const page = { ref: hit.ref, revision: hit.revision };
+    assert.equal((await client.call("bc2_load", page)).value.text, "Atlas local");
+    await wait(3100);
+    assert.equal((await client.call("bc2_load", page)).value.text, "Atlas local");
+    await client.call("bc2_remember", { text: "Atlas remote" });
+    assert.equal((await client.call("bc2_load", page)).code, "STALE_REVISION");
+    assert.equal((await client.call("bc2_search", { query })).value.length, 2);
+    p.writer.forget(saved.value.id);
+    const [remaining] = (await client.call("bc2_search", { query })).value;
+    assert.notEqual(remaining.ref, hit.ref);
+    assert.equal((await client.call("bc2_load", { ref: hit.ref })).code, "SOURCE_GONE");
 });
 
 for (const action of ["forget", "modify", "cancel", "append"] as const) {

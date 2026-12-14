@@ -137,6 +137,7 @@ export function projectMemory(folder: string, writable: boolean) {
             const result = db.prepare("INSERT INTO events VALUES(?,?,?,?,?,?,?)")
                 .run(seq, note.id, stamp, note.digest, link(prior, note, removed), removed, removed ? null : note.body);
             if (result.changes !== 1) fail("INTEGRITY_ERROR");
+            discard();
             db.exec("COMMIT");
             return { id: note.id, revision: seq, verified: false, duplicate: false };
         } catch (error) {
@@ -147,56 +148,98 @@ export function projectMemory(folder: string, writable: boolean) {
 
     const signals = new WeakMap<AbortSignal, () => void>();
     const allowed = new Set(["open", "ingest", "load", "index", "pack", "search", "status"]);
+    // At most one idle index, never shared by concurrent calls. Keep the
+    // request's cancellation signal and deadline out of the reusable host.
+    type Index = ReturnType<typeof openContextIndex>;
+    let idle: { index: Index; rev: number; epoch: number; timer: NodeJS.Timeout } | undefined;
+    function discard() {
+        if (!idle) return;
+        clearTimeout(idle.timer);
+        idle.index.close();
+        idle = undefined;
+    }
+    function makeIndex(notes: Map<string, Note>, rev: number, epoch: number) {
+        return openContextIndex({
+            authorize: action => allowed.has(action)
+                ? { principalId: "os-owner", scopeId: scope, sessionId: "memory", version: 1 } : null,
+            localElisions: true, localTypos: true,
+            localTokenizer: { revision: "bytes-v1", count: text => ({ revision: "bytes-v1", upper: Buffer.byteLength(text) }) },
+            async readSource(s, originRef, active) {
+                if (active.aborted) fail("CANCELLED");
+                current(rev, epoch);
+                const n = notes.get(originRef);
+                return n ? { ...s, originRef, seq: n.seq, occurredAt: n.stamp, visibility: "indexable", bytes: Buffer.from(n.body) } : null;
+            },
+        });
+    }
     async function read(kind: "search" | "load" | "pack", args: PageRequest | PackRequest | { query: string }, signal: AbortSignal) {
         const start = performance.now();
         try {
             check();
             const epoch = version();
+            if (idle && idle.epoch !== epoch) discard();
             const { rev, notes } = snapshot();
-            const guard = () => {
+            const checkRequest = () => {
                 if (signal.aborted) fail("CANCELLED");
                 if (performance.now() - start > 3000) fail("BUDGET_EXCEEDED");
+            };
+            const guard = () => {
+                checkRequest();
                 current(rev, epoch);
             };
             signals.set(signal, guard);
             if ("revision" in args && args.revision !== undefined && args.revision !== rev) fail("STALE_REVISION");
-            const dbIndex = openContextIndex({
-                authorize: action => allowed.has(action)
-                    ? { principalId: "os-owner", scopeId: scope, sessionId: "memory", version: 1 } : null,
-                localElisions: true, localTypos: true,
-                localTokenizer: { revision: "bytes-v1", count: text => ({ revision: "bytes-v1", upper: Buffer.byteLength(text) }) },
-                async readSource(s, originRef) {
-                    guard();
-                    const n = notes.get(originRef);
-                    return n ? { ...s, originRef, seq: n.seq, occurredAt: n.stamp, visibility: "indexable", bytes: Buffer.from(n.body) } : null;
-                },
-            });
+            guard();
+            if (idle && idle.rev !== rev) discard();
+            const cached = idle;
+            if (cached) {
+                clearTimeout(cached.timer);
+                idle = undefined;
+            }
+            const dbIndex = cached?.index ?? makeIndex(notes, rev, epoch);
+            let reusable = false;
             try {
-                for (const originRef of notes.keys()) {
-                    guard();
-                    const added = await dbIndex.ingest({ originRef }, signal);
-                    if (!added.ok) return added;
+                if (!cached) {
+                    for (const originRef of notes.keys()) {
+                        // readSource checks the archive at each actual access.
+                        checkRequest();
+                        const added = await dbIndex.ingest({ originRef }, signal);
+                        if (!added.ok) {
+                            guard();
+                            return added;
+                        }
+                    }
                 }
                 guard();
                 if (kind === "load") {
                     const page = await dbIndex.load({ ...args as PageRequest, revision: notes.size || undefined }, signal);
+                    guard();
                     if (!page.ok) return page;
+                    reusable = true;
                     return ok({ ...page.value, receipt: { ...page.value.receipt, revision: rev } });
                 }
                 if (kind === "pack") {
                     const pack = await dbIndex.pack(args as PackRequest, signal);
+                    guard();
                     if (!pack.ok) return pack;
                     const json = JSON.stringify({ ...JSON.parse(pack.value.json), revision: rev });
                     const bytes = Buffer.byteLength(json);
                     if (bytes > (args as PackRequest).maxTokens! || bytes > ((args as PackRequest).maxBytes ?? 65536))
                         fail("BUDGET_EXCEEDED");
+                    reusable = true;
                     return { ...pack, value: { ...pack.value, json, bytes, revision: rev,
                         tokens: { ...pack.value.tokens, upper: bytes } } };
                 }
                 const hits = await dbIndex.search(args as { query: string }, signal);
+                guard();
                 if (!hits.ok) return hits;
+                reusable = true;
                 return { ...hits, value: hits.value.map(hit => ({ ...hit, revision: rev })) };
-            } finally { dbIndex.close(); }
+            } finally {
+                if (reusable && !idle) {
+                    idle = { index: dbIndex, rev, epoch, timer: setTimeout(discard, 3000).unref() };
+                } else dbIndex.close();
+            }
         } catch (error) { return failure(error); }
     }
     const port = {
@@ -226,6 +269,6 @@ export function projectMemory(folder: string, writable: boolean) {
         remember: (text: string) => change({ text }),
         forget: (remove: string) => change({ remove }),
         connect: () => readSession(port, true, check, signals, () => {}),
-        close() { closed = true; db.close(); },
+        close() { closed = true; discard(); db.close(); },
     };
 }
